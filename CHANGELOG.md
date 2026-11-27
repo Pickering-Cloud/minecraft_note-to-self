@@ -1,0 +1,20 @@
+# Changelog
+
+All notable changes to Remind Me! are documented in this file.
+
+The format is based on [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/), and this project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Versions below 1.0.0 are pre-release development builds and may change without notice.
+
+## [Unreleased]
+
+### Added
+
+- Project skeleton for Minecraft 1.21.1 and NeoForge 21.1, based on the official NeoForge ModDevGradle MDK.
+- Gradle multi-project build: a pure Java `core` module (no Minecraft imports) and a `neoforge` adapter module that produces a single mod jar.
+- Client-only entry point that logs one line on start-up: `Remind Me! <version> loaded (client-side only)`.
+- Mod metadata, with the NeoForge and Minecraft dependencies declared client side.
+- `en_us` and `en_gb` language files.
+- Unit test setup for `core` using JUnit 5.
+- GitHub Actions workflow that builds, tests and uploads the mod jar on every push and pull request.
+- Project documentation: README, CHANGELOG, SECURITY, LICENSE, `docs/decisions.md` and `docs/testing.md`.
+
+[Unreleased]: https://github.com/BPickering2108/minecraft_remind-me/commits/main
