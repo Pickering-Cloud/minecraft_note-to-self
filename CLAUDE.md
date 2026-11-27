@@ -10,9 +10,11 @@ Remind Me! is a **client-side-only Minecraft mod**: a per-world notebook plus co
 
 Update this section at the end of each milestone.
 
-- Current milestone: M0 (not started)
+- Current milestone: M0 (code complete on branch `m0-skeleton`, PR awaiting review; not done until the manual tests below pass and CI is green)
 - Last completed milestone: none
-- Known issues: none
+- Known issues: the build fails if the project folder name contains `!` (see `docs/decisions.md`). The local folder must be `Remind-Me`, not `Remind-Me!`.
+- Manual tests outstanding: M0 checklist in `docs/testing.md` (dev client log line, real modpack instance, joining a server without the mod).
+- Pull requests: `gh` is not installed. Push the branch and give the author a compare link; the author opens and merges the PR.
 
 ## Locked decisions
 
@@ -23,26 +25,28 @@ Update this section at the end of each milestone.
 - Pure logic lives in `core`, which contains **no Minecraft or loader imports**. Loader modules are thin adapters.
 - Failure policy: any error inside the mod degrades to "mod does nothing" and logs once. It must never crash the game or corrupt saved data.
 
-## To be decided in M0 (record the answers in `docs/decisions.md`, then update this file)
+## Decided in M0 (details and reasons in `docs/decisions.md`)
 
 - Minecraft version: 1.21.1
-- Loader (Fabric or NeoForge): NeoForge
-- Mappings: TBD
-- Java version: TBD (dictated by the Minecraft version)
-- Mod ID and base package: TBD
-- Licence: TBD
-
-Do not assume the answers. Ask the author if they are not yet recorded.
+- Loader: NeoForge 21.1.267 (ModDevGradle 2.0.148, Gradle 9.2.1, from the official 1.21.1 MDK)
+- Mappings: Mojang official, plus Parchment 2024.11.17 (build time only)
+- Java version: 21 (Gradle toolchain downloads it; Gradle itself runs on JDK 17+)
+- Mod ID and base package: `remindme`, `io.github.bpickering2108.remindme` (core code in `...remindme.core`)
+- Licence: All Rights Reserved
+- Version: semantic versioning, `0.x.y` until the M7 release of `1.0.0`. Set in `gradle.properties` (`mod_version`).
+- Client-side only: `@Mod(dist = Dist.CLIENT)` and client-side dependencies. `displayTest` does not exist in NeoForge 21.1, so do not add it.
 
 ## Architecture
 
 ```
-logbook/
+(repository root)
   core/            pure Java: model, storage, migrations, condition evaluators, scoring (v2)
-  <loader>/        adapter: events, screens, keybinds, commands, snapshot builder
+  neoforge/        adapter: events, screens, keybinds, commands, snapshot builder; builds the mod jar
   docs/            decisions.md, testing.md
   BRIEF.md  MILESTONES.md  ROADMAP.md  CLAUDE.md
 ```
+
+`core` has no Minecraft or NeoForge on its classpath, so forbidden imports fail to compile. The `neoforge` jar task copies `core`'s classes into the single mod jar.
 
 Data flow for reminders: the loader adapter builds a `PlayerSnapshot` (plain data) on inventory change and on a throttled interval, passes it to `core` evaluators, and receives a list of reminders that fired. The adapter handles display only.
 
@@ -60,12 +64,12 @@ Unknown or missing IDs (for example a removed mod) are data, not errors. Display
 
 ## Commands
 
-Confirm these in M0 and correct them here.
+Confirmed in M0. Run from the repository root.
 
 ```
-./gradlew build          # compile, test, produce jar
+./gradlew build          # compile, test, produce neoforge/build/libs/remindme-<version>.jar
 ./gradlew test           # unit tests (core)
-./gradlew runClient      # dev client (task name may differ by loader template)
+./gradlew runClient      # dev client (game folder: neoforge/run/)
 ```
 
 ## Conventions
