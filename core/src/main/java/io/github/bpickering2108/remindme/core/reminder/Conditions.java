@@ -43,13 +43,56 @@ public final class Conditions {
 
     /** A count below 1 is treated as 1, so "at least 0 diamonds" still means "has a diamond". */
     private static boolean inventory(Condition.Inventory condition, PlayerSnapshot player) {
-        int needed = Math.max(1, condition.minCount());
-        String item = condition.item();
-        if (condition.isTag()) {
+        int have = inventoryCount(condition, player);
+        return have >= 0 && have >= Math.max(1, condition.minCount());
+    }
+
+    /**
+     * How many of the condition's item (or tag) the player has, or -1 if the condition names no
+     * item. IDs without a namespace count as {@code minecraft:}.
+     */
+    public static int inventoryCount(Condition.Inventory condition, PlayerSnapshot player) {
+        String item = Ids.full(condition.item());
+        if (item.startsWith("#")) {
             String tag = item.substring(1);
-            return !tag.isEmpty() && player.tagCount(tag) >= needed;
+            return tag.isEmpty() ? -1 : player.tagCount(tag);
         }
-        return !item.isEmpty() && player.itemCount(item) >= needed;
+        return item.isEmpty() ? -1 : player.itemCount(item);
+    }
+
+    /**
+     * How far a list of conditions is from holding. "On joining" conditions are left out, because
+     * they only hold for the moment of joining; {@link Progress#total()} is 0 if nothing else is left.
+     */
+    public static Progress progress(List<Condition> conditions, PlayerSnapshot player) {
+        int met = 0;
+        int total = 0;
+        if (conditions != null && player != null) {
+            for (Condition condition : conditions) {
+                if (condition instanceof Condition.OnLogin) {
+                    continue;
+                }
+                total++;
+                if (holds(condition, player)) {
+                    met++;
+                }
+            }
+        }
+        return new Progress(met, total);
+    }
+
+    /**
+     * How many conditions currently hold, out of how many can be checked.
+     *
+     * @param met   conditions that hold now
+     * @param total conditions that can be checked (all except "on joining")
+     */
+    public record Progress(int met, int total) {
+
+        /** Whole percentage of conditions met, rounded down; 0 when there is nothing to check. */
+        public int percent() {
+            return total == 0 ? 0 : met * 100 / total;
+        }
     }
 
     /** Straight-line distance from the centre of the saved block, in the same dimension only. */
@@ -65,6 +108,7 @@ public final class Conditions {
     }
 
     private static boolean sameId(String wanted, String actual) {
-        return !wanted.isEmpty() && wanted.equals(actual);
+        String full = Ids.full(wanted);
+        return !full.isEmpty() && full.equals(Ids.full(actual));
     }
 }

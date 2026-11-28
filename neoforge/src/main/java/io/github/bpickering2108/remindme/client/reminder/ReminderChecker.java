@@ -10,6 +10,7 @@ import io.github.bpickering2108.remindme.core.reminder.PlayerSnapshot;
 import io.github.bpickering2108.remindme.core.reminder.ReminderEngine;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.player.LocalPlayer;
@@ -76,6 +77,21 @@ public final class ReminderChecker {
         ticksSinceCheck = 0;
         lastInventoryChange = inventoryChange;
         Guard.run("checking reminders", () -> ReminderToasts.show(minecraft, check(minecraft, false), true));
+    }
+
+    /**
+     * A snapshot of the player right now, for showing progress in screens, or null when not in a
+     * world.
+     *
+     * @param tags item tags (without {@code #}) to count
+     */
+    public static PlayerSnapshot snapshotNow(Minecraft minecraft, Set<String> tags) {
+        LocalPlayer player = minecraft.player;
+        ClientLevel level = minecraft.level;
+        if (player == null || level == null) {
+            return null;
+        }
+        return SnapshotBuilder.build(player, level, tags, false);
     }
 
     private static List<Reminder> check(Minecraft minecraft, boolean login) {

@@ -1,7 +1,10 @@
 package io.github.bpickering2108.remindme.client.screen;
 
 import io.github.bpickering2108.remindme.core.model.Condition;
+import io.github.bpickering2108.remindme.core.reminder.Conditions;
+import io.github.bpickering2108.remindme.core.reminder.PlayerSnapshot;
 import java.util.List;
+import net.minecraft.ChatFormatting;
 import net.minecraft.Util;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
@@ -9,8 +12,12 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.ObjectSelectionList;
 import net.minecraft.client.gui.navigation.CommonInputs;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
 
-/** The conditions of the reminder being edited, one line each. */
+/**
+ * The conditions of the reminder being edited, one line each, marked with whether each holds
+ * right now and, for item conditions, how many the player has.
+ */
 final class ConditionList extends ObjectSelectionList<ConditionList.Entry> {
 
     private static final int ROW_HEIGHT = 16;
@@ -24,13 +31,46 @@ final class ConditionList extends ObjectSelectionList<ConditionList.Entry> {
         this.screen = screen;
     }
 
-    void setConditions(List<Condition> conditions, int selectedIndex) {
+    /**
+     * @param player the player now, for the status marks; null to leave them out
+     */
+    void setConditions(List<Condition> conditions, int selectedIndex, PlayerSnapshot player) {
         clearEntries();
         for (int i = 0; i < conditions.size(); i++) {
-            addEntry(new Entry(i, conditions.get(i)));
+            Entry entry = new Entry(i, conditions.get(i));
+            entry.status = status(conditions.get(i), player);
+            addEntry(entry);
         }
         Entry selected = selectedIndex >= 0 && selectedIndex < children().size() ? children().get(selectedIndex) : null;
         super.setSelected(selected);
+    }
+
+    /** Recalculates the status marks without rebuilding the rows. */
+    void updateProgress(PlayerSnapshot player) {
+        for (Entry entry : children()) {
+            entry.status = status(entry.condition, player);
+        }
+    }
+
+    /** "[Met]" or "[Not yet]", plus the count for item conditions; empty for "on joining". */
+    private static Component status(Condition condition, PlayerSnapshot player) {
+        if (player == null || condition instanceof Condition.OnLogin) {
+            return Component.empty();
+        }
+        if (condition instanceof Condition.Unknown) {
+            return Component.translatable("remindme.condition.never").withStyle(ChatFormatting.DARK_GRAY);
+        }
+        boolean met = Conditions.holds(condition, player);
+        MutableComponent status = Component.translatable(met ? "remindme.condition.met" : "remindme.condition.not_met")
+                .withStyle(met ? ChatFormatting.GREEN : ChatFormatting.RED);
+        if (condition instanceof Condition.Inventory inventory) {
+            int have = Conditions.inventoryCount(inventory, player);
+            if (have >= 0) {
+                status.append(Component.translatable("remindme.condition.have", have,
+                        Math.max(1, inventory.minCount())).withStyle(ChatFormatting.GRAY));
+            }
+        }
+        return status;
     }
 
     int selectedIndex() {
@@ -57,11 +97,14 @@ final class ConditionList extends ObjectSelectionList<ConditionList.Entry> {
     final class Entry extends ObjectSelectionList.Entry<Entry> {
 
         final int index;
+        final Condition condition;
         private final Component text;
+        private Component status = Component.empty();
         private long lastClickTime;
 
         Entry(int index, Condition condition) {
             this.index = index;
+            this.condition = condition;
             this.text = ConditionText.describe(condition);
         }
 
@@ -69,8 +112,13 @@ final class ConditionList extends ObjectSelectionList<ConditionList.Entry> {
         public void render(GuiGraphics graphics, int rowIndex, int top, int left, int width, int height,
                 int mouseX, int mouseY, boolean hovering, float partialTick) {
             Font font = minecraft.font;
-            String shown = font.plainSubstrByWidth(text.getString(), width - 4);
-            graphics.drawString(font, shown, left + 2, top + (height - font.lineHeight) / 2, -1);
+            int y = top + (height - font.lineHeight) / 2;
+            int x = left + 2;
+            if (!status.getString().isEmpty()) {
+                x = graphics.drawString(font, status, x, y, -1) + font.width(" ");
+            }
+            String shown = font.plainSubstrByWidth(text.getString(), Math.max(0, left + width - 2 - x));
+            graphics.drawString(font, shown, x, y, -1);
         }
 
         @Override

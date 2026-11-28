@@ -138,4 +138,40 @@ class ConditionsTest {
         assertEquals("", snapshot.dimension());
         assertEquals("", snapshot.biome());
     }
+
+    @Test
+    void idsWithoutANamespaceMeanMinecraft() {
+        assertTrue(Conditions.holds(new Condition.Inventory("stick", 2), player().item("minecraft:stick", 2).build()));
+        assertTrue(Conditions.holds(new Condition.Inventory("#logs", 1), player().tag("minecraft:logs", 1).build()));
+        assertTrue(Conditions.holds(new Condition.Dimension("the_nether"),
+                player().dimension("minecraft:the_nether").build()));
+        assertTrue(Conditions.holds(new Condition.Biome("desert"), player().biome("minecraft:desert").build()));
+        assertTrue(Conditions.holds(new Condition.Proximity("overworld", 0, 64, 0, 4),
+                player().at(0.5, 64.5, 0.5).build()));
+    }
+
+    @Test
+    void inventoryCountReportsWhatThePlayerHas() {
+        PlayerSnapshot snapshot = player().item("minecraft:stick", 2).tag("minecraft:logs", 7).build();
+        assertEquals(2, Conditions.inventoryCount(new Condition.Inventory("stick", 5), snapshot));
+        assertEquals(7, Conditions.inventoryCount(new Condition.Inventory("#minecraft:logs", 1), snapshot));
+        assertEquals(0, Conditions.inventoryCount(new Condition.Inventory("minecraft:diamond", 1), snapshot));
+        assertEquals(-1, Conditions.inventoryCount(new Condition.Inventory("", 1), snapshot));
+    }
+
+    @Test
+    void progressCountsMetConditionsAndSkipsOnLogin() {
+        List<Condition> conditions = List.of(THREE_DIAMONDS, new Condition.XpLevel(5), new Condition.OnLogin(),
+                new Condition.Dimension("minecraft:the_nether"));
+        Conditions.Progress none = Conditions.progress(conditions, player().build());
+        assertEquals(new Conditions.Progress(0, 3), none);
+        assertEquals(0, none.percent());
+        Conditions.Progress some = Conditions.progress(conditions, player().xp(5).item("minecraft:diamond", 3).build());
+        assertEquals(new Conditions.Progress(2, 3), some);
+        assertEquals(66, some.percent());
+        assertEquals(100, Conditions.progress(List.of(new Condition.XpLevel(1)), player().xp(1).build()).percent());
+        assertEquals(new Conditions.Progress(0, 0), Conditions.progress(List.of(new Condition.OnLogin()),
+                player().login().build()));
+        assertEquals(new Conditions.Progress(0, 0), Conditions.progress(null, player().build()));
+    }
 }

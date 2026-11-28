@@ -2,10 +2,16 @@ package io.github.bpickering2108.remindme.client.screen;
 
 import io.github.bpickering2108.remindme.client.Guard;
 import io.github.bpickering2108.remindme.client.Messages;
+import io.github.bpickering2108.remindme.client.reminder.ReminderChecker;
 import io.github.bpickering2108.remindme.core.model.Reminder;
 import io.github.bpickering2108.remindme.core.model.WorldData;
+import io.github.bpickering2108.remindme.core.model.Condition;
 import io.github.bpickering2108.remindme.core.notebook.NotebookSession;
+import io.github.bpickering2108.remindme.core.reminder.PlayerSnapshot;
+import io.github.bpickering2108.remindme.core.reminder.ReminderEngine;
 import io.github.bpickering2108.remindme.core.reminder.Reminders;
+import java.util.ArrayList;
+import java.util.List;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.Tooltip;
@@ -26,11 +32,14 @@ public final class ReminderListScreen extends Screen {
     private static final int LIST_TOP = 24;
     private static final int FOOTER_HEIGHT = 2 * BUTTON_HEIGHT + 3 * GAP;
     private static final int DELETE_PREVIEW_LENGTH = 40;
+    /** How often progress is recalculated while the screen is open (once a second). */
+    private static final int PROGRESS_TICKS = 20;
 
     private final Screen parent;
     private final NotebookSession session;
     private String selectedId;
     private WorldData shownData;
+    private int ticksSinceRefresh;
 
     private ReminderList list;
     private Button newButton;
@@ -90,10 +99,16 @@ public final class ReminderListScreen extends Screen {
 
     @Override
     public void tick() {
-        // Reminders can fire while this screen is open; keep their status current.
+        // Reminders can fire, and progress can change, while this screen is open.
         Guard.run("refreshing the reminder list", () -> {
-            if (list != null && session.data() != shownData) {
+            if (list == null) {
+                return;
+            }
+            if (session.data() != shownData) {
                 refresh();
+            } else if (++ticksSinceRefresh >= PROGRESS_TICKS) {
+                ticksSinceRefresh = 0;
+                list.updateProgress(shownData, snapshot());
             }
         });
     }
@@ -156,9 +171,17 @@ public final class ReminderListScreen extends Screen {
     }
 
     private void refresh() {
+        ticksSinceRefresh = 0;
         shownData = session.data();
-        list.setReminders(session.data(), selectedId);
+        list.setReminders(shownData, selectedId, snapshot());
         updateButtons();
+    }
+
+    /** The player now, counting every tag the listed reminders use (including turned-off ones). */
+    private PlayerSnapshot snapshot() {
+        List<Condition> all = new ArrayList<>();
+        shownData.reminders().forEach(reminder -> all.addAll(reminder.conditions()));
+        return ReminderChecker.snapshotNow(minecraft, ReminderEngine.tagsIn(all));
     }
 
     private void updateButtons() {

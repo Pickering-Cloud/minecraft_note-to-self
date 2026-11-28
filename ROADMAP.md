@@ -22,6 +22,7 @@ Pick only what real use or feedback justifies.
 - Note categories or tags, and search.
 - Mod Menu or in-game config screen integration.
 - Additional languages via community contributions.
+- Crafting table integration: show relevant notes or reminders (for example "craft a diamond pickaxe") in or next to the crafting screen. Suggested by the author during M5 testing (2026-11-28).
 
 Explicitly avoid: waypoints and maps, cloud sync, sharing between players, anything needing a server component.
 

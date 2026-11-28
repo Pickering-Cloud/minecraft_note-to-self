@@ -10,7 +10,7 @@ Remind Me! is a **client-side-only Minecraft mod**: a per-world notebook plus co
 
 Update this section at the end of each milestone.
 
-- Current milestone: M5 (code complete on branch `m5-reminder-ui`, which is based on `m4-reminder-engine`; 143 core tests pass and the jar builds locally; untested in game; awaiting the author's manual tests, review and CI)
+- Current milestone: M5 (code complete on branch `m5-reminder-ui`, which is based on `m4-reminder-engine`; 150 core tests pass and the jar builds locally; untested in game; awaiting the author's manual tests, review and CI)
 - M4: code complete on branch `m4-reminder-engine` (128 core tests); untested in game; awaiting manual tests, review and CI. Merge M4 before M5.
 - M0 and M1: done (tags `m0-done`, `m1-done` on `874b397`).
 - M2: done (tag `m2-done` on `d9c0a92`). PR #4 merged, CI green, manual tests passed on 2026-11-28.
@@ -35,7 +35,7 @@ Update this section at the end of each milestone.
 ## Decided in M0 (details and reasons in `docs/decisions.md`)
 
 - Minecraft version: 1.21.1
-- Loader: NeoForge 21.1.267 (ModDevGradle 2.0.148, Gradle 9.2.1, from the official 1.21.1 MDK)
+- Loader: NeoForge 21.1.267 (ModDevGradle 2.0.148, Gradle 9.2.1, from the official 1.21.1 MDK). Built against 21.1.267 but accepts any 21.1 build (`neo_version_range=[21.1.1,)`); after using a new NeoForge API, check `./gradlew :neoforge:compileJava -Pneo_version=21.1.1` still compiles.
 - Mappings: Mojang official, plus Parchment 2024.11.17 (build time only)
 - Java version: 21 (Gradle toolchain downloads it; Gradle itself runs on JDK 17+)
 - Mod ID and base package: `remindme`, `io.github.bpickering2108.remindme` (core code in `...remindme.core`)
@@ -65,6 +65,8 @@ Update this section at the end of each milestone.
 
 - Reminder operations in `core.reminder.Reminders` (save, delete, setEnabled, rearm; changing conditions or policy re-arms). Message 256 characters, one line; 8 conditions at most.
 - Screens: `ReminderListScreen` (from the notebook's Reminders button), `ReminderEditScreen`, `ConditionEditScreen`, `PickerScreen` (500 rows at most). Registry reads in `client.GameIds`.
+- IDs are compared and saved in full form (`core.reminder.Ids.full`: no namespace means `minecraft:`).
+- Progress: `Conditions.progress` (met of total, "on joining" excluded) shown as a percentage in the list and as per-condition marks in the editor; recalculated once a second via `ReminderChecker.snapshotNow`.
 - `/remind` subcommands: `item`, `tag`, `dimension`, `biome`, `level`, `here`, `login`; unknown IDs are refused.
 - Fired-at-login reminders are `FIRED_REMINDER` welcome cards, marked seen when the welcome screen closes; toasts if it does not open.
 

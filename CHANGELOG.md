@@ -31,9 +31,13 @@ The format is based on [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.
 - Searchable pickers for items and item tags (including modded ones), dimensions and biomes, and a "Use my position" button for proximity conditions.
 - `/remind` client command for quick one-shot reminders: `/remind item <item> <count> <message>`, and likewise `tag`, `dimension`, `biome`, `level`, `here <radius>` and `login`, with tab completion.
 - Reminders that fire as you join appear as cards on the welcome-back screen.
+- Progress for reminders: the list shows the percentage of conditions currently met, and the editor marks each condition as met or not yet, with item counts.
 - Notes and the goal load when joining a world and save automatically after each change, on leaving the world and on closing the game. Singleplayer worlds and multiplayer servers each have their own notebook.
 
 ### Fixed
+
+- The mod required NeoForge 21.1.267 or newer, so it would not load in modpacks on older builds (for example All the Mods 10 on 21.1.266). It now accepts any NeoForge 21.1 build.
+- An item, tag, dimension or biome ID typed without a namespace (for example `stick`) was accepted but never matched. Such IDs now mean `minecraft:` as in the rest of the game, and are saved in full.
 
 - CI failed on Linux because the Gradle wrapper script had Windows line endings.
 

@@ -1,5 +1,6 @@
 package io.github.bpickering2108.remindme.client;
 
+import io.github.bpickering2108.remindme.core.reminder.Ids;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
@@ -113,7 +114,8 @@ public final class GameIds {
     }
 
     /** The item's name, or "unknown item (id)" if it is not installed. Tags are shown as written. */
-    public static Component itemName(String id) {
+    public static Component itemName(String rawId) {
+        String id = Ids.full(rawId);
         if (id.startsWith("#")) {
             return Component.literal(id);
         }
@@ -125,7 +127,7 @@ public final class GameIds {
 
     /** The biome's translated name if there is one, otherwise its ID. */
     public static Component biomeName(String id) {
-        ResourceLocation location = ResourceLocation.tryParse(id);
+        ResourceLocation location = ResourceLocation.tryParse(Ids.full(id));
         if (location == null) {
             return Component.literal(id);
         }

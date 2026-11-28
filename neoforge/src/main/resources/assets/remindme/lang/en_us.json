@@ -133,5 +133,12 @@
   "remindme.command.remind.unknown_tag": "Unknown item tag: %s",
   "remindme.command.remind.unknown_dimension": "This world has no dimension %s",
   "remindme.command.remind.unknown_biome": "This world has no biome %s",
+  "remindme.reminders.status.waiting.progress": "[Waiting %s%%]",
+  "remindme.reminders.status.repeats.progress": "[Repeats %s%%]",
+  "remindme.reminder.progress": "%s of %s met (%s%%)",
+  "remindme.condition.met": "[Met]",
+  "remindme.condition.not_met": "[Not yet]",
+  "remindme.condition.never": "[Never]",
+  "remindme.condition.have": " (%s/%s)",
   "remindme.error.generic": "Remind Me! is not working right now. See the game log."
 }

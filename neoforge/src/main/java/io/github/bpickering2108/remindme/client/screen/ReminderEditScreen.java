@@ -1,10 +1,14 @@
 package io.github.bpickering2108.remindme.client.screen;
 
 import io.github.bpickering2108.remindme.client.Guard;
+import io.github.bpickering2108.remindme.client.reminder.ReminderChecker;
 import io.github.bpickering2108.remindme.core.model.Condition;
 import io.github.bpickering2108.remindme.core.model.FiringPolicy;
 import io.github.bpickering2108.remindme.core.model.Reminder;
 import io.github.bpickering2108.remindme.core.notebook.NotebookSession;
+import io.github.bpickering2108.remindme.core.reminder.Conditions;
+import io.github.bpickering2108.remindme.core.reminder.PlayerSnapshot;
+import io.github.bpickering2108.remindme.core.reminder.ReminderEngine;
 import io.github.bpickering2108.remindme.core.reminder.Reminders;
 import java.util.ArrayList;
 import java.util.List;
@@ -21,6 +25,8 @@ import net.minecraft.network.chat.Component;
 /**
  * Creates or edits a reminder: its message, its conditions (all must hold) and how often it may
  * fire. Changes are kept in a draft and only saved with Save, so Cancel or Escape discards them.
+ * Each condition shows whether it holds right now, and the heading shows the overall progress,
+ * updated once a second.
  */
 final class ReminderEditScreen extends Screen {
 
@@ -34,6 +40,7 @@ final class ReminderEditScreen extends Screen {
     private static final int FOOTER_HEIGHT = 3 * BUTTON_HEIGHT + 4 * GAP;
     private static final int LABEL_COLOUR = 0xFFA0A0A0;
     private static final int COOLDOWN_WIDTH = 60;
+    private static final int PROGRESS_TICKS = 20;
 
     private final Screen parent;
     private final NotebookSession session;
@@ -44,6 +51,8 @@ final class ReminderEditScreen extends Screen {
     private boolean repeating;
     private long cooldownSeconds;
     private int selectedIndex = -1;
+    private PlayerSnapshot player;
+    private int ticksSinceProgress;
 
     private ConditionList list;
     private Button addButton;
@@ -125,7 +134,8 @@ final class ReminderEditScreen extends Screen {
         addRenderableWidget(Button.builder(CommonComponents.GUI_CANCEL, b -> onClose())
                 .bounds(left + half + GAP, row3, half, BUTTON_HEIGHT).build());
 
-        list.setConditions(conditions, selectedIndex);
+        player = snapshot();
+        list.setConditions(conditions, selectedIndex, player);
         setInitialFocus(messageBox);
         updateButtons();
     }
@@ -145,11 +155,34 @@ final class ReminderEditScreen extends Screen {
                 LABEL_COLOUR);
         graphics.drawString(font, Component.translatable("remindme.reminder.conditions"), left, CONDITIONS_LABEL_Y,
                 LABEL_COLOUR);
+        Conditions.Progress progress = player == null ? null : Conditions.progress(conditions, player);
+        if (progress != null && progress.total() > 0) {
+            Component text = Component.translatable("remindme.reminder.progress", progress.met(), progress.total(),
+                    progress.percent());
+            int right = left + Math.min(MAX_CONTENT_WIDTH, width - 20);
+            int colour = progress.met() == progress.total() ? 0xFF55FF55 : 0xFFFFFF55;
+            graphics.drawString(font, text, right - font.width(text), CONDITIONS_LABEL_Y, colour);
+        }
         if (conditions.isEmpty()) {
             int middleY = LIST_TOP + (height - FOOTER_HEIGHT - LIST_TOP) / 2 - font.lineHeight / 2;
             graphics.drawCenteredString(font, Component.translatable("remindme.reminder.conditions.empty"),
                     width / 2, middleY, LABEL_COLOUR);
         }
+    }
+
+    @Override
+    public void tick() {
+        Guard.run("updating condition progress", () -> {
+            if (list != null && ++ticksSinceProgress >= PROGRESS_TICKS) {
+                ticksSinceProgress = 0;
+                player = snapshot();
+                list.updateProgress(player);
+            }
+        });
+    }
+
+    private PlayerSnapshot snapshot() {
+        return ReminderChecker.snapshotNow(minecraft, ReminderEngine.tagsIn(conditions));
     }
 
     void onConditionSelected() {
@@ -180,7 +213,8 @@ final class ReminderEditScreen extends Screen {
         if (selectedIndex >= 0 && selectedIndex < conditions.size()) {
             conditions.remove(selectedIndex);
             selectedIndex = Math.min(selectedIndex, conditions.size() - 1);
-            list.setConditions(conditions, selectedIndex);
+            player = snapshot();
+            list.setConditions(conditions, selectedIndex, player);
             updateButtons();
         }
     }

@@ -249,7 +249,7 @@ Leave the world before each step and replace the reminder list with one reminder
 
 ## M5: Reminder UI and delivery
 
-Automated: `./gradlew build` runs 143 `core` tests, including `RemindersTest` (saving, validation, deleting, turning on and off, re-arming) and the fired-reminder card in `LoginCardsTest`.
+Automated: `./gradlew build` runs 150 `core` tests, including `IdsTest` (short IDs), progress in `ConditionsTest`, `RemindersTest` (saving, validation, deleting, turning on and off, re-arming) and the fired-reminder card in `LoginCardsTest`.
 
 Use the dev client, ideally with at least one content mod installed as well (for modded items, tags, dimensions and biomes). Settings are at their defaults. After each section, check `latest.log` for `WARN` or `ERROR` lines mentioning Remind Me! or `remindme`.
 
@@ -287,6 +287,15 @@ Create one reminder per type (or several conditions on one reminder) and check t
 6. Set Welcome screen to `NEVER` in the config and repeat step 5 with a new reminder. Expected: a toast instead of the card. Set it back to `IF_CONTENT`.
 7. Delete a reminder (with confirmation). Expected: it disappears, and leaving and checking the world file shows no `firedState` entry for it.
 
+### Short IDs and progress
+
+1. Create a reminder with an item condition and type `stick` (not `minecraft:stick`) in the ID box, count 2. Expected: the preview reads "2 x Stick". Save, then edit the reminder and open the condition. Expected: the ID box now shows `minecraft:stick`. Collect 2 sticks. Expected: the toast.
+2. If you still have a reminder saved with a short ID from before this fix, it should now fire as well.
+3. Create a reminder with three conditions: 3 diamonds, level 5, and in the Nether. Open it in the editor with no diamonds, level 0, in the Overworld. Expected: each condition is marked "[Not yet]" in red, the diamond one shows "(0/3)", and the heading shows "0 of 3 met (0%)".
+4. Close the editor, run `/xp add @s 5 levels`, and reopen it. Expected: the level condition shows "[Met]" in green and the heading "1 of 3 met (33%)".
+5. Go back to the Reminders list. Expected: the reminder shows "[Waiting 33%]". Close it, take 3 diamonds and reopen. Expected: "[Waiting 66%]". Live update: in a multiplayer world (which does not pause), stand on dropped diamonds with the list open. Expected: the percentage changes within a second.
+6. Add an On joining condition to a reminder. Expected: it has no mark and does not count towards the percentage. A reminder with only an On joining condition shows "[Waiting]" with no percentage.
+
 ### /remind
 
 1. Type `/remind ` and press Tab. Expected: suggestions `biome`, `dimension`, `here`, `item`, `level`, `login`, `tag`.
@@ -305,7 +314,7 @@ Create one reminder per type (or several conditions on one reminder) and check t
 
 | Date | Version | Environment | Result | Notes |
 | --- | --- | --- | --- | --- |
-| 2026-11-28 | 0.1.0 | `./gradlew build` on Windows 11, JDK 21 | Pass (143 tests) | Run by Claude Code |
+| 2026-11-28 | 0.1.0 | `./gradlew build` on Windows 11, JDK 21 | Pass (150 tests) | Run by Claude Code. Rerun after the short ID fix and progress display |
 | | 0.1.0 | Dev client, singleplayer | Not yet run | |
 | | 0.1.0 | Modded instance | Not yet run | |
 | | 0.1.0 | Multiplayer server without the mod | Not yet run | |

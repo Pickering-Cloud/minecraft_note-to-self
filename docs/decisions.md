@@ -133,7 +133,20 @@ Further details, decided while implementing:
 - **Pickers.** One searchable picker for items and item tags (from the registries, so every installed mod's items are included), dimensions (from the server's level list) and biomes (from the world's biome registry). Search matches the ID or the displayed name. At most 500 rows are shown at once, with a note to type more, so very large modpacks stay responsive. The ID boxes also accept typed IDs, including ones that do not exist (for a mod you plan to add back), while `/remind` refuses unknown IDs to catch typos.
 - **Limits.** Messages are one line of at most 256 characters (they are shown in a toast). At most 8 conditions per reminder. Counts, levels and radii are 0 to 1,000,000 (counts and radii at least 1); coordinates within the world border range. The cooldown is entered in whole minutes (stored in seconds, at most one year).
 - **Re-arming.** Saving a reminder with different conditions or a different firing policy clears its firing state, because the old state described other conditions. Changing only the message keeps it. Re-arm clears it on request. Turning a reminder on forgets whether its conditions held, so it fires at the next check if they hold now (a fired one-shot reminder still needs Re-arm). A new reminder whose conditions already hold fires at the next check.
+- **Short IDs.** Minecraft reads an ID without a namespace as `minecraft:` (`stick` is `minecraft:stick`). The editor now saves IDs in that full form, and the engine compares IDs in full form too, so reminders saved with a short ID before this fix also work. Found by the author in M5 testing (2026-11-28). No change to the data format.
+- **Progress** (requested by the author during M5 testing, 2026-11-28). The reminder list shows, for reminders still waiting to fire, the percentage of their conditions that hold right now, for example "[Waiting 50%]". The editor marks each condition "[Met]" or "[Not yet]", shows "have/need" counts for item conditions, and shows "1 of 2 met (50%)" by the conditions heading. "On joining" conditions only hold at the moment of joining, so they are left out of the percentage and have no mark. Progress is recalculated once a second while these screens are open, from the same snapshot the reminder engine uses. The percentage counts whole conditions (2 of 3 diamonds is still "not met"); the item count shows the partial progress.
 - **Delivery.** Reminders that fire during play show a toast (M4). Reminders that fire in the login check, or that fired earlier without being seen, appear as purple "Reminder" cards at the top of the welcome screen (after the tutorial) and count as seen when it closes. A fired reminder is a reason to open the screen under `IF_CONTENT`. If the screen does not open (`NEVER`), they are shown as toasts instead.
+
+## NeoForge version range (2026-11-28)
+
+Found by the author: All the Mods 10 ships NeoForge 21.1.266, and the mod refused to load because it required 21.1.267 or newer. The MDK template sets the minimum to the exact version the mod is built against, which is stricter than needed.
+
+| Decision | Value | Reason |
+| --- | --- | --- |
+| Build version | `neo_version=21.1.267` (unchanged) | Latest fixes in development. |
+| Accepted at runtime | `neo_version_range=[21.1.1,)`, any NeoForge 21.1 build | The mod compiles unchanged against NeoForge 21.1.1, the first 21.1 release, so every NeoForge API it uses exists in all 21.1 builds. Modpacks often lag behind the latest NeoForge build. |
+
+Compiling against 21.1.1 shows the APIs exist; it does not prove identical behaviour in every build. Only 21.1.267 (dev client) and the versions used in real modpack tests are tested in game. Before raising the minimum, or after using a NeoForge API not used before, check it still compiles with `./gradlew :neoforge:compileJava -Pneo_version=21.1.1`.
 
 ## Open questions (to settle in later milestones)
 

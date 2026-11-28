@@ -3,6 +3,8 @@ package io.github.bpickering2108.remindme.client.screen;
 import io.github.bpickering2108.remindme.core.model.FiringPolicy;
 import io.github.bpickering2108.remindme.core.model.Reminder;
 import io.github.bpickering2108.remindme.core.model.WorldData;
+import io.github.bpickering2108.remindme.core.reminder.Conditions;
+import io.github.bpickering2108.remindme.core.reminder.PlayerSnapshot;
 import io.github.bpickering2108.remindme.core.reminder.Reminders;
 import net.minecraft.ChatFormatting;
 import net.minecraft.Util;
@@ -13,7 +15,10 @@ import net.minecraft.client.gui.components.ObjectSelectionList;
 import net.minecraft.client.gui.navigation.CommonInputs;
 import net.minecraft.network.chat.Component;
 
-/** The world's reminders: the message on the first line, the status and conditions on the second. */
+/**
+ * The world's reminders: the message on the first line, the status and conditions on the second.
+ * Reminders still waiting to fire show how many of their conditions hold right now, as a percentage.
+ */
 final class ReminderList extends ObjectSelectionList<ReminderList.Entry> {
 
     private static final int ROW_HEIGHT = 24;
@@ -29,33 +34,47 @@ final class ReminderList extends ObjectSelectionList<ReminderList.Entry> {
         this.screen = screen;
     }
 
-    void setReminders(WorldData data, String selectedId) {
+    /**
+     * @param player the player now, for progress; null to leave progress out
+     */
+    void setReminders(WorldData data, String selectedId, PlayerSnapshot player) {
+        double scroll = getScrollAmount();
         clearEntries();
         Entry selected = null;
         for (Reminder reminder : data.reminders()) {
-            Entry entry = new Entry(reminder, status(data, reminder), ConditionText.summary(reminder.conditions()));
+            Entry entry = new Entry(reminder, status(data, reminder, player),
+                    ConditionText.summary(reminder.conditions()));
             addEntry(entry);
             if (reminder.id().equals(selectedId)) {
                 selected = entry;
             }
         }
         super.setSelected(selected);
-        if (selected != null) {
-            ensureVisible(selected);
+        setScrollAmount(scroll);
+    }
+
+    /** Recalculates each row's status and progress without rebuilding the rows. */
+    void updateProgress(WorldData data, PlayerSnapshot player) {
+        for (Entry entry : children()) {
+            entry.status = status(data, entry.reminder, player);
         }
     }
 
-    private static Component status(WorldData data, Reminder reminder) {
+    private static Component status(WorldData data, Reminder reminder, PlayerSnapshot player) {
         if (!reminder.enabled()) {
             return Component.translatable("remindme.reminders.status.off").withStyle(ChatFormatting.DARK_GRAY);
         }
         if (Reminders.isSpent(data, reminder)) {
             return Component.translatable("remindme.reminders.status.fired").withStyle(ChatFormatting.GREEN);
         }
-        if (reminder.policy().mode() == FiringPolicy.Mode.REPEATING) {
-            return Component.translatable("remindme.reminders.status.repeats").withStyle(ChatFormatting.AQUA);
+        boolean repeating = reminder.policy().mode() == FiringPolicy.Mode.REPEATING;
+        String key = repeating ? "remindme.reminders.status.repeats" : "remindme.reminders.status.waiting";
+        ChatFormatting colour = repeating ? ChatFormatting.AQUA : ChatFormatting.YELLOW;
+        Conditions.Progress progress = player == null ? null : Conditions.progress(reminder.conditions(), player);
+        if (progress == null || progress.total() == 0) {
+            return Component.translatable(key).withStyle(colour);
         }
-        return Component.translatable("remindme.reminders.status.waiting").withStyle(ChatFormatting.YELLOW);
+        return Component.translatable(key + ".progress", progress.percent()).withStyle(colour);
     }
 
     int size() {
@@ -77,7 +96,7 @@ final class ReminderList extends ObjectSelectionList<ReminderList.Entry> {
     final class Entry extends ObjectSelectionList.Entry<Entry> {
 
         final Reminder reminder;
-        private final Component status;
+        private Component status;
         private final String details;
         private long lastClickTime;
 
