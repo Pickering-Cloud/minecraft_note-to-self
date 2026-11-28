@@ -15,8 +15,8 @@ Text and settings for the CurseForge and Modrinth pages. Copy from here so both 
 | Licence | All Rights Reserved (Modrinth: "Custom", linking to the LICENSE file, or "All Rights Reserved" if offered) |
 | Category | Utility / quality of life (pick the closest on each site; the exact names differ) |
 | Release type for 0.9.0 | Beta |
-| Source and issues links | Only if the GitHub repository is public (see the note at the end) |
-| Icon | Square PNG, at least 256 x 256. Not made yet. |
+| Source and issues links | https://github.com/Pickering-Cloud/minecraft_remind-me and https://github.com/Pickering-Cloud/minecraft_remind-me/issues |
+| Icon | `docs/icon/icon-512.png` (512 x 512 pixel art; redraw with `python docs/icon/make_icon.py docs/icon`) |
 | Screenshots | Welcome-back screen, notebook, reminder editor with progress marks, item picker, a reminder toast. |
 
 ## Description
@@ -92,7 +92,3 @@ First public beta.
 - Client-side only; works with any NeoForge 21.1 build on Minecraft 1.21.1.
 
 ---
-
-## Before publishing: GitHub links
-
-The README, the mod's metadata (`issueTrackerURL`, `displayURL`) and the bug report form point to the GitHub repository. If the repository is private, players cannot open those links or report issues there. Either make the repository public before publishing, or point the issue link somewhere players can reach (for example the CurseForge or Modrinth comments, or a Discord) and leave the source link off the listings.

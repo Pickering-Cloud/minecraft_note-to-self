@@ -2,14 +2,17 @@
 modLoader="javafml"
 loaderVersion="${loader_version_range}"
 license="${mod_license}"
-issueTrackerURL="https://github.com/BPickering2108/minecraft_remind-me/issues"
+issueTrackerURL="https://github.com/Pickering-Cloud/minecraft_remind-me/issues"
 
 [[mods]]
 modId="${mod_id}"
 version="${mod_version}"
 displayName="${mod_name}"
 authors="${mod_authors}"
-displayURL="https://github.com/BPickering2108/minecraft_remind-me"
+displayURL="https://github.com/Pickering-Cloud/minecraft_remind-me"
+# Shown in the Mods screen. Pixel art, so no blur (nearest-neighbour scaling).
+logoFile="remindme_logo.png"
+logoBlur=false
 description='''
 A per-world notebook and condition-based reminders, shown on a "welcome back" screen when you join a world.
 Client-side only: it does not need to be installed on the server.

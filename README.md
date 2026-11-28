@@ -4,7 +4,7 @@ A client-side Minecraft mod that helps you remember what you were doing between 
 
 > **Status: beta (0.9.0).** Every v1 feature is in and tested in singleplayer and in All the Mods 10. Version 1.0.0 follows after a week of long-running testing. Please [report](#reporting-bugs) anything odd.
 
-[![Build](https://github.com/BPickering2108/minecraft_remind-me/actions/workflows/build.yml/badge.svg)](https://github.com/BPickering2108/minecraft_remind-me/actions/workflows/build.yml)
+[![Build](https://github.com/Pickering-Cloud/minecraft_remind-me/actions/workflows/build.yml/badge.svg)](https://github.com/Pickering-Cloud/minecraft_remind-me/actions/workflows/build.yml)
 
 ---
 
@@ -164,7 +164,7 @@ Remind Me! makes **no network connections of any kind**: no telemetry, no analyt
 
 ## Reporting bugs
 
-Open an issue on [GitHub](https://github.com/BPickering2108/minecraft_remind-me/issues) using the bug report form. It asks for:
+Open an issue on [GitHub](https://github.com/Pickering-Cloud/minecraft_remind-me/issues) using the bug report form. It asks for:
 
 - Minecraft, NeoForge and Remind Me! versions.
 - The modpack name and version, or your mod list.
@@ -190,7 +190,7 @@ You are welcome to include Remind Me! in a modpack, public or private, without a
 Run these from the repository root. On Windows, use `gradlew.bat` (or `.\gradlew` in PowerShell) instead of `./gradlew`.
 
 ```sh
-git clone https://github.com/BPickering2108/minecraft_remind-me.git
+git clone https://github.com/Pickering-Cloud/minecraft_remind-me.git
 cd minecraft_remind-me
 
 ./gradlew build       # compile, run the unit tests and build the mod jar
@@ -224,3 +224,7 @@ Changes are listed in [CHANGELOG.md](CHANGELOG.md). Ideas beyond v1 are in [ROAD
 Copyright (c) 2026 BPickering2108. All rights reserved, with permission to include the unmodified mod in modpacks. See [LICENSE](LICENSE).
 
 Remind Me! is not an official Minecraft product and is not approved by or associated with Mojang or Microsoft.
+
+## Buy Me A Coffee
+
+[Buy me a coffee](https://pckr.ing/bmac)
