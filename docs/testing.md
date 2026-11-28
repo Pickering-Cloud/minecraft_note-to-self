@@ -117,3 +117,55 @@ Use any NeoForge 1.21.1 or vanilla 1.21.1 server that does not have Remind Me! i
 | 2026-11-28 | 0.1.0 | `./gradlew build` on Windows 11, JDK 21 | Pass (86 tests) | Run by Claude Code |
 | 2026-11-28 | 0.1.0 | Dev client, singleplayer | Pass | Reported by author. Includes the Gson in-game check deferred from M1 |
 | 2026-11-28 | 0.1.0 | Multiplayer server without the mod | Pass | Reported by author |
+
+## M3: Login screen
+
+Automated: `./gradlew build` runs 94 `core` tests, including `LoginCardsTest` (which cards appear, their order and when the screen opens) and the new-world tests in `NotebookSessionTest`.
+
+Use the dev client. Settings are in Mods, Remind Me!, Config (file: `neoforge/run/config/remindme-client.toml`). Start with the defaults: Welcome screen `IF_CONTENT`, Show tutorial on. After each section, check `latest.log` for `WARN` or `ERROR` lines mentioning Remind Me! or `remindme`.
+
+### First join and tutorial
+
+1. Create a new singleplayer world. Expected: once the terrain has loaded, a "Welcome" screen opens with one green card, "Getting started with Remind Me!". Its text names your actual keys (N and Shift + N by default). The game is paused.
+2. Press Escape. Expected: the screen closes and you can play normally.
+3. Leave and rejoin the same world without adding anything. Expected: no welcome screen (nothing to show, and the tutorial only shows once per world).
+4. Check `neoforge/run/remindme/worlds/`. Expected: the world has a file even though it has no notes. This is how the mod remembers it has seen the world.
+
+### Rejoin with content
+
+1. In that world, open the notebook (N). Set a goal, add three notes, pin two of them and put one of the pinned ones first. Leave and rejoin.
+2. Expected: a "Welcome back" screen with, in order: a gold "Current goal" card, two aqua "Pinned note" cards in your order, then a grey "Other notes (1)" card that says the notes are hidden.
+3. Press Show notes. Expected: the grey card lists the unpinned note and the button changes to Hide notes. Press it again to collapse.
+4. Press N. Expected: the welcome screen closes and the notebook opens.
+5. Rejoin, then press Close. Expected: the screen closes.
+6. Rejoin, then press Shift + N and some other keys (for example E, T, Space). Expected: none of them close the screen or open anything.
+7. Unpin both notes and clear the goal, leaving only unpinned notes. Rejoin. Expected: no welcome screen (unpinned notes alone are not a reason to open it).
+
+### Long content and window size
+
+1. Pin a note with a very long text (several paragraphs, plus one very long word with no spaces). Rejoin. Expected: the card wraps the text, line breaks are kept, nothing runs off the card, and the list scrolls with the mouse wheel and the arrow keys. A scrollbar appears on the right.
+2. With the welcome screen open, resize the window, including very small, and change GUI Scale to the largest. Expected: no crash; cards rewrap to the new width.
+
+### Settings
+
+1. Set Welcome screen to `NEVER`. Rejoin the world with a goal. Expected: no welcome screen.
+2. Set it to `ALWAYS`. Join a world with no notes or goal (not a brand new one). Expected: a "Welcome back" screen that says "Nothing to remind you about yet."
+3. Set it back to `IF_CONTENT`. Create another new world. On the tutorial card, press Don't show again. Expected: the tutorial disappears (the screen closes if nothing else is on it), and Show tutorial is now off in Config. Create a third new world. Expected: no tutorial.
+4. Turn Show tutorial back on in Config.
+
+### Multiplayer
+
+1. Join a server without the mod for the first time (or one whose `mp-...json` you have deleted). Expected: the tutorial appears, as it is a new world for Remind Me!.
+2. Add a goal, leave and rejoin. Expected: the welcome screen shows the goal. The game does not pause on a server (normal for multiplayer).
+
+### Other screens on join
+
+1. Join a world where you died on your last visit, or where another mod opens its own screen on join. Expected: the welcome screen waits until that screen is closed, then opens.
+
+### Results
+
+| Date | Version | Environment | Result | Notes |
+| --- | --- | --- | --- | --- |
+| 2026-11-28 | 0.1.0 | `./gradlew build` on Windows 11, JDK 21 | Pass (94 tests) | Run by Claude Code |
+| | 0.1.0 | Dev client, singleplayer | Not yet run | |
+| | 0.1.0 | Multiplayer server without the mod | Not yet run | |
