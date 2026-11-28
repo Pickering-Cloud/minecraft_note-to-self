@@ -25,8 +25,12 @@ The format is based on [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.
 - Welcome-back screen on joining a world, built from cards: current goal, pinned notes, and the other notes (collapsed). Close it with Escape or Close, or press the notebook key to go straight to the notebook.
 - Tutorial card on the first join of each new world, with a "Don't show again" button.
 - Client config (`config/remindme-client.toml`, also in Mods, Remind Me!, Config): when the welcome screen appears (always, only if there is something to show, or never) and whether to show the tutorial.
-- Reminders now fire in game. Conditions are checked when the inventory changes and once a second, and a reminder fires when its conditions become true: once for one-shot reminders, or at most once per cooldown for repeating ones. Each one shows a toast. There is no screen to create reminders yet; they can be added to the world file by hand (see `docs/data-format.md`).
+- Reminders now fire in game. Conditions are checked when the inventory changes and once a second, and a reminder fires when its conditions become true: once for one-shot reminders, or at most once per cooldown for repeating ones. Each one shows a toast.
 - Config options for the reminder toast duration and the reminder check interval.
+- Reminders screen, opened from the notebook: create, edit, delete, turn on or off and re-arm reminders. The editor has a message, any number of conditions (up to 8, all must be true) and a choice between firing once or every time with a cooldown in minutes.
+- Searchable pickers for items and item tags (including modded ones), dimensions and biomes, and a "Use my position" button for proximity conditions.
+- `/remind` client command for quick one-shot reminders: `/remind item <item> <count> <message>`, and likewise `tag`, `dimension`, `biome`, `level`, `here <radius>` and `login`, with tab completion.
+- Reminders that fire as you join appear as cards on the welcome-back screen.
 - Notes and the goal load when joining a world and save automatically after each change, on leaving the world and on closing the game. Singleplayer worlds and multiplayer servers each have their own notebook.
 
 ### Fixed

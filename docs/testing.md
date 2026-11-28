@@ -246,3 +246,66 @@ Leave the world before each step and replace the reminder list with one reminder
 | 2026-11-28 | 0.1.0 | `./gradlew build` on Windows 11, JDK 21 | Pass (128 tests) | Run by Claude Code |
 | | 0.1.0 | Dev client, singleplayer | Not yet run | |
 | | 0.1.0 | Multiplayer server without the mod | Not yet run | |
+
+## M5: Reminder UI and delivery
+
+Automated: `./gradlew build` runs 143 `core` tests, including `RemindersTest` (saving, validation, deleting, turning on and off, re-arming) and the fired-reminder card in `LoginCardsTest`.
+
+Use the dev client, ideally with at least one content mod installed as well (for modded items, tags, dimensions and biomes). Settings are at their defaults. After each section, check `latest.log` for `WARN` or `ERROR` lines mentioning Remind Me! or `remindme`.
+
+### Reminder list and editor
+
+1. Join a world and press N. Expected: the notebook has a Reminders button next to Done. Press it. Expected: a "Reminders" screen saying there are no reminders yet.
+2. Press New. Expected: a "New reminder" screen with a Message box, an empty condition list ("Add at least one condition"), Add condition, Edit condition and Remove buttons, a "Fires: Once" button, and Save (greyed out) and Cancel.
+3. Type a message. Expected: Save is still greyed out (no condition yet).
+4. Press Add condition. Expected: a condition screen with a Type button showing "Has items", an item ID box with Choose..., and an "At least" box.
+5. Press Choose.... Expected: a searchable list of every item, with icons, names and IDs, followed by item tags. Type `diamond`. Expected: the list narrows to matching items and tags, and the count below updates. Select Diamond (double click, or select and press Select). Expected: back on the condition screen with `minecraft:diamond` filled in, and a green preview line such as "3 x Diamond" once the count is 3.
+6. Press Done, then Save. Expected: back on the Reminders list, with the reminder shown as "[Waiting] 3 x Diamond" under its message.
+7. Select the reminder and press Edit. Change the message only and save. Then edit again and press Cancel after changing something. Expected: the first change is kept and the second is discarded.
+8. Press Escape on any reminder screen. Expected: it goes back one screen without saving.
+
+### Every condition type in the editor
+
+Create one reminder per type (or several conditions on one reminder) and check that each saves and is described correctly in the list:
+
+1. Has items with a tag: use Choose... and pick a tag such as `#minecraft:logs` (tags are listed after the items). Expected: "5 x #minecraft:logs".
+2. In a dimension: Choose... lists the world's dimensions (including modded ones). Expected: "in minecraft:the_nether".
+3. In a biome: Choose... lists the world's biomes with their names. Expected: "in biome Desert".
+4. Experience level: Expected: "level 5 or higher".
+5. Near a place: the X, Y, Z and dimension are filled in with your position. Walk somewhere else and press Use my position. Expected: the fields update. Expected list text: "within 16 blocks of X, Y, Z in minecraft:overworld".
+6. On joining: Expected: "on joining".
+7. Type an invalid ID (for example `Not An ID`) or clear a number. Expected: no preview line and Done is greyed out.
+8. Add 8 conditions to one reminder. Expected: Add condition is then greyed out.
+
+### Firing, toasts and the welcome screen
+
+1. With the diamond reminder, collect 3 diamonds. Expected: a "Remind Me!" toast with the message. The list now shows "[Fired]".
+2. Select it and press Re-arm. Expected: "[Waiting]" again. Drop the diamonds and pick them up. Expected: the toast again.
+3. Create a repeating reminder: set Fires to "Every time" (a cooldown box appears; set it to 1 minute) with "In a dimension: the Nether". Expected: it shows as "[Repeats]" and behaves as in the M4 cooldown test.
+4. Press Turn off on a reminder. Expected: "[Off]", greyed message, and it no longer fires. Press Turn on while its conditions are true (for a repeating reminder). Expected: it fires at the next check.
+5. Create an On joining reminder (Fires: Once). Leave and rejoin. Expected: the welcome screen opens (even with no goal or pinned notes) with a purple "Reminder" card at the top showing the message, and no toast. Close it and rejoin. Expected: no card (one-shot, already seen).
+6. Set Welcome screen to `NEVER` in the config and repeat step 5 with a new reminder. Expected: a toast instead of the card. Set it back to `IF_CONTENT`.
+7. Delete a reminder (with confirmation). Expected: it disappears, and leaving and checking the world file shows no `firedState` entry for it.
+
+### /remind
+
+1. Type `/remind ` and press Tab. Expected: suggestions `biome`, `dimension`, `here`, `item`, `level`, `login`, `tag`.
+2. `/remind item minecraft:diamond 3 Craft a pickaxe`. Tab completion should suggest item IDs. Expected: "Reminder added: Craft a pickaxe", and the reminder appears in the list as one-shot.
+3. `/remind tag minecraft:logs 5 Build a crafting table`, `/remind dimension minecraft:the_nether Bring flint`, `/remind biome minecraft:desert Look for temples`, `/remind level 30 Enchant the sword`, `/remind here 16 Refill the furnaces`, `/remind login Check the wheat farm`. Expected: each is added with the matching condition; `here` uses your current position.
+4. `/remind item minecraft:not_a_thing 1 test` and `/remind dimension minecraft:nowhere test`. Expected: a red "Unknown item" or "This world has no dimension" message and nothing added.
+5. `/remind level 30` with no message. Expected: Minecraft's usual incomplete-command error.
+
+### Modded world and multiplayer
+
+1. In a world with content mods, pick a modded item, a modded tag and (if the mod adds one) a modded dimension or biome. Expected: they appear in the pickers and fire like vanilla ones.
+2. Remove the mod that added an item used by a reminder (or edit the file to use `removedmod:widget`). Rejoin. Expected: the list shows "unknown item (removedmod:widget)", nothing fires, there are no errors, and the reminder is kept.
+3. Join a server without the mod and repeat the diamond test. Expected: the same behaviour as in singleplayer.
+
+### Results
+
+| Date | Version | Environment | Result | Notes |
+| --- | --- | --- | --- | --- |
+| 2026-11-28 | 0.1.0 | `./gradlew build` on Windows 11, JDK 21 | Pass (143 tests) | Run by Claude Code |
+| | 0.1.0 | Dev client, singleplayer | Not yet run | |
+| | 0.1.0 | Modded instance | Not yet run | |
+| | 0.1.0 | Multiplayer server without the mod | Not yet run | |

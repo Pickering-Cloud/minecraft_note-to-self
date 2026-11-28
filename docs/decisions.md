@@ -118,6 +118,23 @@ Further details, decided while implementing:
 - **Read-only worlds.** If a world's file could not be loaded safely (newer version or unreadable), reminders are not checked, because their state could not be saved.
 - **Config.** `toastDurationSeconds` (1 to 30) and `checkIntervalTicks` (5 to 200) are now in `config/remindme-client.toml` and the in-game config screen.
 
+## M5: Reminder UI and delivery (2026-11-28)
+
+Agreed with the author before implementation:
+
+| Decision | Value | Reason |
+| --- | --- | --- |
+| `/remind` syntax | One subcommand per condition type: `item <item> <count>`, `tag <tag> <count>`, `dimension <id>`, `biome <id>`, `level <n>`, `here <radius>`, `login`, each followed by the message. Each adds an enabled one-shot reminder. | Brigadier gives tab completion from the live registries and clear errors. Repeating reminders and several conditions use the editor. |
+| Entry point | A Reminders button on the notebook screen. No new keybind. | Nothing new to conflict with other mods' keys. |
+
+Further details, decided while implementing:
+
+- **Screens.** Reminder list (status, message and conditions per row; New, Edit, Delete with confirmation, Turn on or off, Re-arm, Done), reminder editor (message, condition list, firing policy, Save and Cancel) and condition editor (a Type button, then that type's fields). The editor keeps a draft, so Cancel or Escape discards changes. The list refreshes while open, so a reminder that fires shows "[Fired]" straight away.
+- **Pickers.** One searchable picker for items and item tags (from the registries, so every installed mod's items are included), dimensions (from the server's level list) and biomes (from the world's biome registry). Search matches the ID or the displayed name. At most 500 rows are shown at once, with a note to type more, so very large modpacks stay responsive. The ID boxes also accept typed IDs, including ones that do not exist (for a mod you plan to add back), while `/remind` refuses unknown IDs to catch typos.
+- **Limits.** Messages are one line of at most 256 characters (they are shown in a toast). At most 8 conditions per reminder. Counts, levels and radii are 0 to 1,000,000 (counts and radii at least 1); coordinates within the world border range. The cooldown is entered in whole minutes (stored in seconds, at most one year).
+- **Re-arming.** Saving a reminder with different conditions or a different firing policy clears its firing state, because the old state described other conditions. Changing only the message keeps it. Re-arm clears it on request. Turning a reminder on forgets whether its conditions held, so it fires at the next check if they hold now (a fired one-shot reminder still needs Re-arm). A new reminder whose conditions already hold fires at the next check.
+- **Delivery.** Reminders that fire during play show a toast (M4). Reminders that fire in the login check, or that fired earlier without being seen, appear as purple "Reminder" cards at the top of the welcome screen (after the tutorial) and count as seen when it closes. A fired reminder is a reason to open the screen under `IF_CONTENT`. If the screen does not open (`NEVER`), they are shown as toasts instead.
+
 ## Open questions (to settle in later milestones)
 
-- Exact `/remind` command syntax (M5).
+- None at the moment.
