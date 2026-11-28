@@ -339,6 +339,12 @@ Automated: `./gradlew build` runs 150 `core` tests.
 1. Put the jar in the `mods` folder of a NeoForge 1.21.1 dedicated server by mistake and start it. Expected: the server starts normally; the mod is listed but does nothing, and there is no error from it.
 2. Join that server with the mod on your client. Expected: no "mod mismatch" message; the mod works as on any other server.
 
+### Picker performance
+
+1. In All the Mods 10, open a reminder, Add condition, Choose.... Expected: the first opening in a session may pause briefly; close it and open it again. Expected: it opens straight away. Search still finds items by name and ID.
+2. Leave and rejoin the world, and change the game language once. Expected: the picker still works, and after a language change the names appear in the new language.
+3. Optional: run `/spark profiler` for two minutes of normal play and check the share of time under `io.github.bpickering2108.remindme`. Expected: close to zero.
+
 ### Failure handling
 
 1. With the dev client, close the game while a world is open (the window's close button). Reopen and rejoin. Expected: notes are intact.

@@ -99,7 +99,7 @@ final class ConditionList extends ObjectSelectionList<ConditionList.Entry> {
 
         final int index;
         final Condition condition;
-        private final Component text;
+        private final String text;
         private Component status = Component.empty();
         private boolean hasStatus;
         private long lastClickTime;
@@ -107,7 +107,7 @@ final class ConditionList extends ObjectSelectionList<ConditionList.Entry> {
         Entry(int index, Condition condition) {
             this.index = index;
             this.condition = condition;
-            this.text = ConditionText.describe(condition);
+            this.text = ConditionText.describe(condition).getString();
         }
 
         /** Text is checked once here rather than every frame. */
@@ -126,7 +126,7 @@ final class ConditionList extends ObjectSelectionList<ConditionList.Entry> {
                 if (hasStatus) {
                     x = graphics.drawString(font, status, x, y, -1) + font.width(" ");
                 }
-                String shown = font.plainSubstrByWidth(text.getString(), Math.max(0, left + width - 2 - x));
+                String shown = font.plainSubstrByWidth(text, Math.max(0, left + width - 2 - x));
                 graphics.drawString(font, shown, x, y, -1);
             } catch (RuntimeException | LinkageError e) {
                 // Drawing errors would otherwise crash the game.

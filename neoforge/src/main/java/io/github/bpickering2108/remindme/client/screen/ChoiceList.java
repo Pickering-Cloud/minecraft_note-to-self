@@ -60,6 +60,12 @@ final class ChoiceList extends ObjectSelectionList<ChoiceList.Entry> {
 
         final GameIds.Choice choice;
         private long lastClickTime;
+        // The text cut to fit is kept until the row's width changes, so drawing allocates nothing.
+        private int cachedWidth = -1;
+        private String shownLabel;
+        private String shownId;
+        private int idOffset;
+        private boolean labelIsId;
 
         Entry(GameIds.Choice choice) {
             this.choice = choice;
@@ -76,20 +82,32 @@ final class ChoiceList extends ObjectSelectionList<ChoiceList.Entry> {
                 }
                 x += ICON_SIZE + 4;
                 int y = top + (height - font.lineHeight) / 2;
-                int right = left + width - 2;
-                String label = choice.label().getString();
-                String id = choice.id();
-                if (label.equals(id)) {
-                    graphics.drawString(font, font.plainSubstrByWidth(id, right - x), x, y, -1);
-                    return;
+                int available = left + width - 2 - x;
+                if (available != cachedWidth) {
+                    layOut(font, available);
                 }
-                int labelEnd = graphics.drawString(font, font.plainSubstrByWidth(label, (right - x) / 2), x, y, -1);
-                int idX = labelEnd + font.width(" ");
-                graphics.drawString(font, font.plainSubstrByWidth(id, Math.max(0, right - idX)), idX, y, ID_COLOUR);
+                graphics.drawString(font, shownLabel, x, y, -1);
+                if (!labelIsId) {
+                    graphics.drawString(font, shownId, x + idOffset, y, ID_COLOUR);
+                }
             } catch (RuntimeException | LinkageError e) {
                 // Drawing errors would otherwise crash the game.
                 Guard.report("drawing ChoiceList", e);
             }
+        }
+
+        /** Cuts the label and ID to fit the available width. */
+        private void layOut(Font font, int available) {
+            cachedWidth = available;
+            String id = choice.id();
+            labelIsId = choice.labelText().equals(id);
+            if (labelIsId) {
+                shownLabel = font.plainSubstrByWidth(id, Math.max(0, available));
+                return;
+            }
+            shownLabel = font.plainSubstrByWidth(choice.labelText(), Math.max(0, available / 2));
+            idOffset = font.width(shownLabel) + font.width(" ");
+            shownId = font.plainSubstrByWidth(id, Math.max(0, available - idOffset));
         }
 
         @Override
@@ -115,7 +133,7 @@ final class ChoiceList extends ObjectSelectionList<ChoiceList.Entry> {
 
         @Override
         public Component getNarration() {
-            return Component.translatable("narrator.select", choice.label().getString() + " " + choice.id());
+            return Component.translatable("narrator.select", choice.labelText() + " " + choice.id());
         }
     }
 }

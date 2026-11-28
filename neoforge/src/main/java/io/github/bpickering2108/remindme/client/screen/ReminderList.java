@@ -15,6 +15,7 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.ObjectSelectionList;
 import net.minecraft.client.gui.navigation.CommonInputs;
 import net.minecraft.network.chat.Component;
+import net.minecraft.util.FormattedCharSequence;
 
 /**
  * The world's reminders: the message on the first line, the status and conditions on the second.
@@ -57,7 +58,7 @@ final class ReminderList extends ObjectSelectionList<ReminderList.Entry> {
     /** Recalculates each row's status and progress without rebuilding the rows. */
     void updateProgress(WorldData data, PlayerSnapshot player) {
         for (Entry entry : children()) {
-            entry.status = status(data, entry.reminder, player);
+            entry.setStatus(status(data, entry.reminder, player));
         }
     }
 
@@ -100,11 +101,33 @@ final class ReminderList extends ObjectSelectionList<ReminderList.Entry> {
         private Component status;
         private final String details;
         private long lastClickTime;
+        // Text laid out for the current width and status, so drawing allocates nothing.
+        // Reset when either changes (the status changes at most once a second).
+        private int cachedWidth = -1;
+        private String shownMessage;
+        private FormattedCharSequence shownStatus;
+        private String shownDetails;
+        private int detailsOffset;
 
         Entry(Reminder reminder, Component status, Component conditions) {
             this.reminder = reminder;
             this.status = status;
             this.details = conditions.getString();
+        }
+
+        void setStatus(Component newStatus) {
+            if (!newStatus.equals(status)) {
+                status = newStatus;
+                cachedWidth = -1;
+            }
+        }
+
+        private void layOut(Font font, int available) {
+            cachedWidth = available;
+            shownMessage = font.plainSubstrByWidth(reminder.message(), Math.max(0, available));
+            shownStatus = status.getVisualOrderText();
+            detailsOffset = font.width(shownStatus) + font.width(" ");
+            shownDetails = font.plainSubstrByWidth(details, Math.max(0, available - detailsOffset));
         }
 
         @Override
@@ -113,14 +136,15 @@ final class ReminderList extends ObjectSelectionList<ReminderList.Entry> {
             try {
                 Font font = minecraft.font;
                 int x = left + 2;
-                int right = left + width - 2;
+                int available = width - 4;
+                if (available != cachedWidth) {
+                    layOut(font, available);
+                }
                 int messageColour = reminder.enabled() ? -1 : DISABLED_COLOUR;
-                graphics.drawString(font, font.plainSubstrByWidth(reminder.message(), right - x), x, top + 2,
-                        messageColour);
+                graphics.drawString(font, shownMessage, x, top + 2, messageColour);
                 int detailY = top + 3 + font.lineHeight;
-                int afterStatus = graphics.drawString(font, status, x, detailY, -1) + font.width(" ");
-                graphics.drawString(font, font.plainSubstrByWidth(details, Math.max(0, right - afterStatus)),
-                        afterStatus, detailY, DETAIL_COLOUR);
+                graphics.drawString(font, shownStatus, x, detailY, -1);
+                graphics.drawString(font, shownDetails, x + detailsOffset, detailY, DETAIL_COLOUR);
             } catch (RuntimeException | LinkageError e) {
                 // Drawing errors would otherwise crash the game.
                 Guard.report("drawing ReminderList", e);

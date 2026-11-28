@@ -30,7 +30,6 @@ final class PickerScreen extends Screen {
 
     private final Screen parent;
     private final List<GameIds.Choice> choices;
-    private final List<String> searchText;
     private final Consumer<String> onPick;
     private String query = "";
     private String selectedId;
@@ -50,10 +49,6 @@ final class PickerScreen extends Screen {
         this.choices = choices;
         this.onPick = onPick;
         this.selectedId = current;
-        this.searchText = new ArrayList<>(choices.size());
-        for (GameIds.Choice choice : choices) {
-            searchText.add((choice.id() + " " + choice.label().getString()).toLowerCase(Locale.ROOT));
-        }
     }
 
     @Override
@@ -88,11 +83,11 @@ final class PickerScreen extends Screen {
         String needle = query.strip().toLowerCase(Locale.ROOT);
         List<GameIds.Choice> shown = new ArrayList<>();
         matches = 0;
-        for (int i = 0; i < choices.size(); i++) {
-            if (needle.isEmpty() || searchText.get(i).contains(needle)) {
+        for (GameIds.Choice choice : choices) {
+            if (needle.isEmpty() || choice.searchText().contains(needle)) {
                 matches++;
                 if (shown.size() < MAX_SHOWN) {
-                    shown.add(choices.get(i));
+                    shown.add(choice);
                 }
             }
         }

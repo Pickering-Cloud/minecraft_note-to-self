@@ -6,6 +6,11 @@ The format is based on [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.
 
 ## [Unreleased]
 
+### Changed
+
+- The item picker opens instantly after the first time in each session: the list of items and tags is built once per world join (and again if you change language) instead of on every opening, which avoids a pause in large modpacks.
+- The picker and reminder list work out the text they draw once, rather than on every frame.
+
 ## [0.9.0] - 2026-11-28
 
 First public beta.
