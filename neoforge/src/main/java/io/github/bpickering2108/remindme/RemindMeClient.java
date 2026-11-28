@@ -4,6 +4,7 @@ import org.slf4j.Logger;
 
 import com.mojang.logging.LogUtils;
 
+import io.github.bpickering2108.remindme.client.ClientSetup;
 import io.github.bpickering2108.remindme.core.RemindMeCore;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.fml.ModContainer;
@@ -22,7 +23,8 @@ public final class RemindMeClient {
         try {
             String version = container.getModInfo().getVersion().toString();
             LOGGER.info(RemindMeCore.startupMessage(version));
-        } catch (RuntimeException e) {
+            ClientSetup.start(container.getEventBus());
+        } catch (RuntimeException | LinkageError e) {
             // Failure policy: never crash the game. Log once and carry on.
             LOGGER.error("{} failed during start-up and will stay inactive", RemindMeCore.MOD_NAME, e);
         }

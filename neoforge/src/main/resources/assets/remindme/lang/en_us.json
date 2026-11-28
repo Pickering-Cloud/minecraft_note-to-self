@@ -1,3 +1,41 @@
 {
-  "remindme.mod.name": "Remind Me!"
+  "remindme.mod.name": "Remind Me!",
+
+  "key.categories.remindme": "Remind Me!",
+  "key.remindme.notebook": "Open notebook",
+  "key.remindme.quick_capture": "Quick note",
+
+  "remindme.notebook.title": "Notebook",
+  "remindme.notebook.goal": "Current goal",
+  "remindme.notebook.goal.hint": "What are you working towards?",
+  "remindme.notebook.empty": "No notes yet. Press New to write one.",
+  "remindme.notebook.pinned": "[Pinned]",
+  "remindme.notebook.new": "New",
+  "remindme.notebook.edit": "Edit",
+  "remindme.notebook.delete": "Delete",
+  "remindme.notebook.pin": "Pin",
+  "remindme.notebook.unpin": "Unpin",
+  "remindme.notebook.move_up": "Move up",
+  "remindme.notebook.move_down": "Move down",
+  "remindme.notebook.delete.title": "Delete this note?",
+  "remindme.notebook.delete.message": "\"%s\" will be deleted. This cannot be undone.",
+  "remindme.notebook.no_world": "Join a world to use the notebook.",
+  "remindme.notebook.read_only.newer": "These notes were saved by a newer version of Remind Me! and cannot be changed.",
+  "remindme.notebook.read_only.unreadable": "The notes file for this world could not be read. See the game log.",
+
+  "remindme.edit.title.new": "New note",
+  "remindme.edit.title.edit": "Edit note",
+  "remindme.edit.placeholder": "Write your note here",
+  "remindme.edit.save": "Save",
+  "remindme.edit.counter": "%s / %s",
+
+  "remindme.capture.title": "Quick note",
+  "remindme.capture.hint": "Type a note",
+  "remindme.capture.help": "Enter to save, Esc to cancel",
+  "remindme.capture.saved": "Note saved",
+
+  "remindme.command.note.added": "Note saved",
+  "remindme.command.note.empty": "The note is empty",
+
+  "remindme.error.generic": "Remind Me! is not working right now. See the game log."
 }
