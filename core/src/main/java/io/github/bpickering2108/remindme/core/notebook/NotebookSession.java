@@ -33,7 +33,11 @@ public final class NotebookSession {
         this.clock = clock;
     }
 
-    /** Loads the notebook for a world, closing any open one first. */
+    /**
+     * Loads the notebook for a world, closing any open one first. A world seen for the first time
+     * gets an empty file straight away, so the next join knows it is not new (see
+     * {@link #isNewWorld()}).
+     */
     public void open(String worldKey) {
         close();
         LoadResult result = store.load(worldKey);
@@ -41,6 +45,17 @@ public final class NotebookSession {
         data = result.data();
         status = result.status();
         writable = result.writable();
+        if (isNewWorld()) {
+            store.requestSave(key, data);
+        }
+    }
+
+    /**
+     * True if this is the first time Remind Me! has seen the current world: there was no file for
+     * it. A world whose damaged file was replaced by a fresh notebook does not count as new.
+     */
+    public boolean isNewWorld() {
+        return status == LoadResult.Status.NEW && writable;
     }
 
     /** Writes any unsaved change and forgets the world. Safe to call when nothing is open. */
