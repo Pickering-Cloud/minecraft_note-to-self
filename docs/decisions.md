@@ -148,6 +148,26 @@ Found by the author: All the Mods 10 ships NeoForge 21.1.266, and the mod refuse
 
 Compiling against 21.1.1 shows the APIs exist; it does not prove identical behaviour in every build. Only 21.1.267 (dev client) and the versions used in real modpack tests are tested in game. Before raising the minimum, or after using a NeoForge API not used before, check it still compiles with `./gradlew :neoforge:compileJava -Pneo_version=21.1.1`.
 
+## M6 and M7: Beta release (2026-11-28)
+
+Agreed with the author:
+
+| Decision | Value | Reason |
+| --- | --- | --- |
+| Release plan | Publish 0.9.0 as a Beta on 2026-11-28, before M6's one-week soak test. 1.0.0 follows when the soak test passes. | The author wants the mod public now; a beta version number and release type keep 1.0.0 meaning "soak tested", as M6 and M7 require. |
+| Platforms | CurseForge and Modrinth, same jar and text (`docs/listing.md`). The author uploads; Claude cannot log in. | Reach both audiences. |
+| Modpacks | All Rights Reserved is kept, with a written permission in LICENSE to include the unmodified jar in any modpack, provided it comes from the official CurseForge or Modrinth page. | Pack makers look for explicit permission; this gives it without opening the code licence. |
+
+M6 work done for the beta:
+
+- **Failure handling.** Every event handler, command, screen tick and render method catches `RuntimeException` and `LinkageError`, logs once per cause and carries on. Per-tick handlers use a plain try/catch rather than a lambda, so the normal path allocates nothing. If a regular reminder check fails, checks pause until the player next joins a world ("log once and disable the feature").
+- **Per-tick cost.** Reviewed every per-tick path: the key handler, the welcome-screen trigger and the reminder checker do a few field reads and integer comparisons when nothing is due, with no allocation. Snapshots are built at most once a second (or on inventory change, at most every 5 ticks) and only when there are enabled reminders. Screens recalculate progress once a second.
+- **Config.** All options are range-checked by NeoForge and again by `Config.validated()`; defaults are unchanged.
+- **Accessibility.** All screens use vanilla widgets, so Tab and arrow keys move between them, Enter activates, Escape closes, and list rows have narration text. Text uses the vanilla font at the player's GUI scale. The only default keys are N and Shift + N; no conflict was seen in All the Mods 10, and both can be rebound.
+- **World identity cases** (rename, delete, server address change) behave as decided in M1 and are now explained in the README FAQ.
+
+Still open before 1.0.0: the one-week soak test, a second large modpack, a dedicated server with the jar installed by mistake (it should start and ignore the mod), and the multiplayer checklists.
+
 ## Open questions (to settle in later milestones)
 
 - None at the moment.

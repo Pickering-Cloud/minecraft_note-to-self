@@ -318,3 +318,38 @@ Create one reminder per type (or several conditions on one reminder) and check t
 | 2026-11-28 | 0.1.0 | Dev client, singleplayer | Pass | Reported by author, including Short IDs and progress |
 | 2026-11-28 | 0.1.0 | All the Mods 10 (NeoForge 21.1.266) | Pass | Reported by author |
 | | 0.1.0 | Multiplayer server without the mod | Not run | The author does not play on servers. Still to test |
+
+## M6: Hardening
+
+Automated: `./gradlew build` runs 150 `core` tests.
+
+### Soak test (needed for 1.0.0)
+
+1. Play your real world with the release jar for at least a week, using notes and reminders normally.
+2. At the end of each session, search `logs/latest.log` (and older logs in `logs/`, which are gzipped) for `remindme` and `Remind Me!`. Expected: only the start-up line (`Remind Me! 0.9.0 loaded`) and the "loaded notes for ..." lines; no `WARN` or `ERROR` lines from the mod.
+3. Note any slowdown, odd behaviour or lost notes.
+
+### Second large modpack
+
+1. Install the jar in a second large pack (hundreds of mods), for example another All the Mods or a Create-based pack. Run the M5 "Firing, toasts and the welcome screen" section with a modded item and a modded dimension.
+2. Check Controls for conflicts on N and Shift + N (shown in red).
+
+### Server safety
+
+1. Put the jar in the `mods` folder of a NeoForge 1.21.1 dedicated server by mistake and start it. Expected: the server starts normally; the mod is listed but does nothing, and there is no error from it.
+2. Join that server with the mod on your client. Expected: no "mod mismatch" message; the mod works as on any other server.
+
+### Failure handling
+
+1. With the dev client, close the game while a world is open (the window's close button). Reopen and rejoin. Expected: notes are intact.
+2. Make the world's file in `remindme/worlds/` read-only in Windows (Properties, Read-only), join, add a note and leave. Expected: no crash; one warning in the log about saving; the note is not saved. Clear Read-only afterwards.
+
+### Results
+
+| Date | Version | Environment | Result | Notes |
+| --- | --- | --- | --- | --- |
+| 2026-11-28 | 0.9.0 | `./gradlew build` on Windows 11, JDK 21 | Pass (150 tests) | Run by Claude Code |
+| | 0.9.0 | Soak test, author's world | Not yet run | |
+| | 0.9.0 | Second large modpack | Not yet run | |
+| | 0.9.0 | Dedicated server | Not yet run | |
+| | 0.9.0 | Failure handling | Not yet run | |

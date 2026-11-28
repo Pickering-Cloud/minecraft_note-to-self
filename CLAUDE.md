@@ -10,7 +10,7 @@ Remind Me! is a **client-side-only Minecraft mod**: a per-world notebook plus co
 
 Update this section at the end of each milestone.
 
-- Current milestone: M6 (hardening, not started)
+- Current milestone: M6 (code work done on branch `m6-hardening`, together with the M7 release prep for a 0.9.0 beta; the one-week soak test, a second large modpack, a dedicated server check and the multiplayer checklists are still to do before 1.0.0). Release plan agreed 2026-11-28: 0.9.0 Beta on CurseForge and Modrinth now, 1.0.0 after the soak test.
 - M4: done (tag `m4-done` on `cc8c3c8`). PR #8 merged, CI green, manual tests passed on 2026-11-28 except multiplayer (not run).
 - M5: done (tag `m5-done` on `178d966`). PRs #9 and #10 merged, CI green, manual tests passed on 2026-11-28 in the dev client and All the Mods 10 (NeoForge 21.1.266), except multiplayer (not run).
 - Last completed milestone: M5
@@ -18,7 +18,7 @@ Update this section at the end of each milestone.
   - The build fails if the project folder name contains `!` (see `docs/decisions.md`). The local folder must be `Remind-Me`, not `Remind-Me!`.
   - The project lives in OneDrive. OneDrive can turn `build/` folders into read-only cloud placeholders, and Gradle then fails with "Unable to delete directory". Fix: delete `core/build` and `neoforge/build` and build again. Better: mark the `build` folders "Always keep on this device", or move the project out of OneDrive.
   - M0 was tested in a real instance with only Remind Me! installed, not yet alongside a real modpack (M6 covers large packs).
-- Manual tests outstanding: multiplayer sections of the M4 and M5 checklists (the author does not play on servers; cover in M6 with a dedicated server).
+- Manual tests outstanding: M6 checklist in `docs/testing.md` (soak test, second large modpack, server safety, failure handling) and the multiplayer sections of the M4 and M5 checklists.
 - Pull requests: `gh` is not installed. Push the branch and give the author a compare link; the author opens and merges the PR.
 
 ## Locked decisions
@@ -38,7 +38,7 @@ Update this section at the end of each milestone.
 - Java version: 21 (Gradle toolchain downloads it; Gradle itself runs on JDK 17+)
 - Mod ID and base package: `remindme`, `io.github.bpickering2108.remindme` (core code in `...remindme.core`)
 - Licence: All Rights Reserved
-- Version: semantic versioning, `0.x.y` until the M7 release of `1.0.0`. Set in `gradle.properties` (`mod_version`).
+- Version: semantic versioning, `0.x.y` until the M7 release of `1.0.0`. Set in `gradle.properties` (`mod_version`). 0.9.0 is the public beta.
 - Client-side only: `@Mod(dist = Dist.CLIENT)` and client-side dependencies. `displayTest` does not exist in NeoForge 21.1, so do not add it.
 
 ## Decided in M2 (details in `docs/decisions.md`)
