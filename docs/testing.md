@@ -244,8 +244,8 @@ Leave the world before each step and replace the reminder list with one reminder
 | Date | Version | Environment | Result | Notes |
 | --- | --- | --- | --- | --- |
 | 2026-11-28 | 0.1.0 | `./gradlew build` on Windows 11, JDK 21 | Pass (128 tests) | Run by Claude Code |
-| | 0.1.0 | Dev client, singleplayer | Not yet run | |
-| | 0.1.0 | Multiplayer server without the mod | Not yet run | |
+| 2026-11-28 | 0.1.0 | Dev client, singleplayer | Pass | Reported by author. Also run in All the Mods 10 (NeoForge 21.1.266) |
+| | 0.1.0 | Multiplayer server without the mod | Not run | The author does not play on servers. Still to test |
 
 ## M5: Reminder UI and delivery
 
@@ -315,6 +315,6 @@ Create one reminder per type (or several conditions on one reminder) and check t
 | Date | Version | Environment | Result | Notes |
 | --- | --- | --- | --- | --- |
 | 2026-11-28 | 0.1.0 | `./gradlew build` on Windows 11, JDK 21 | Pass (150 tests) | Run by Claude Code. Rerun after the short ID fix and progress display |
-| | 0.1.0 | Dev client, singleplayer | Not yet run | |
-| | 0.1.0 | Modded instance | Not yet run | |
-| | 0.1.0 | Multiplayer server without the mod | Not yet run | |
+| 2026-11-28 | 0.1.0 | Dev client, singleplayer | Pass | Reported by author, including Short IDs and progress |
+| 2026-11-28 | 0.1.0 | All the Mods 10 (NeoForge 21.1.266) | Pass | Reported by author |
+| | 0.1.0 | Multiplayer server without the mod | Not run | The author does not play on servers. Still to test |
