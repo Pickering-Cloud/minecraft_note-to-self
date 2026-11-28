@@ -15,7 +15,7 @@ Text and settings for the CurseForge and Modrinth pages. Copy from here so both 
 | Licence | All Rights Reserved (Modrinth: "Custom", linking to the LICENSE file, or "All Rights Reserved" if offered) |
 | Category | Utility / quality of life (pick the closest on each site; the exact names differ) |
 | Release type for 0.9.0 | Beta |
-| Source and issues links | https://github.com/Pickering-Cloud/minecraft_remind-me and https://github.com/Pickering-Cloud/minecraft_remind-me/issues |
+| Source and issues links | https://github.com/Pickering-Cloud/minecraft_note-to-self and https://github.com/Pickering-Cloud/minecraft_note-to-self/issues |
 | Icon | `docs/images/icon/icon-512.png` (512 x 512 pixel art; redraw with `python docs/images/icon/make_icon.py docs/images/icon`) |
 | Screenshots | Welcome-back screen, notebook, reminder editor with progress marks, item picker, a reminder toast. |
 

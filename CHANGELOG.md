@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.
 
 ## [Unreleased]
 
+### Changed
+
+- The GitHub repository is now `Pickering-Cloud/minecraft_note-to-self`; links in the mod and documents point there (the old address redirects).
+
 ## [0.9.0] - 2026-11-28
 
 First public beta, under the name Note to Self (developed as "Remind Me!"). Mod ID `notetoself`; notes are stored in `notetoself/worlds/` and settings in `config/notetoself-client.toml`.
@@ -57,5 +61,5 @@ First public beta, under the name Note to Self (developed as "Remind Me!"). Mod 
 
 - CI failed on Linux because the Gradle wrapper script had Windows line endings.
 
-[Unreleased]: https://github.com/Pickering-Cloud/minecraft_remind-me/compare/v0.9.0...HEAD
-[0.9.0]: https://github.com/Pickering-Cloud/minecraft_remind-me/releases/tag/v0.9.0
+[Unreleased]: https://github.com/Pickering-Cloud/minecraft_note-to-self/compare/v0.9.0...HEAD
+[0.9.0]: https://github.com/Pickering-Cloud/minecraft_note-to-self/releases/tag/v0.9.0
