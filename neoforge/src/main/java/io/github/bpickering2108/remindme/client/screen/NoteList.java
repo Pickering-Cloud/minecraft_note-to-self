@@ -1,5 +1,6 @@
 package io.github.bpickering2108.remindme.client.screen;
 
+import io.github.bpickering2108.remindme.client.Guard;
 import io.github.bpickering2108.remindme.core.model.Note;
 import java.util.List;
 import net.minecraft.ChatFormatting;
@@ -84,14 +85,19 @@ final class NoteList extends ObjectSelectionList<NoteList.Entry> {
         @Override
         public void render(GuiGraphics graphics, int index, int top, int left, int width, int height,
                 int mouseX, int mouseY, boolean hovering, float partialTick) {
-            Font font = minecraft.font;
-            int x = left + 2;
-            int y = top + (height - font.lineHeight) / 2;
-            int maxRight = left + width - 2;
-            if (note.pinned()) {
-                x = graphics.drawString(font, PINNED, x, y, -1) + font.width(" ");
+            try {
+                Font font = minecraft.font;
+                int x = left + 2;
+                int y = top + (height - font.lineHeight) / 2;
+                int maxRight = left + width - 2;
+                if (note.pinned()) {
+                    x = graphics.drawString(font, PINNED, x, y, -1) + font.width(" ");
+                }
+                graphics.drawString(font, fit(font, maxRight - x), x, y, -1);
+            } catch (RuntimeException | LinkageError e) {
+                // Drawing errors would otherwise crash the game.
+                Guard.report("drawing NoteList", e);
             }
-            graphics.drawString(font, fit(font, maxRight - x), x, y, -1);
         }
 
         /** The first line, cut with "..." to fit, and marked with "..." if the note has more lines. */

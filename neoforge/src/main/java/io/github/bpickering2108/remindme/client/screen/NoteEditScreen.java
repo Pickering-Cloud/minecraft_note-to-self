@@ -73,11 +73,16 @@ final class NoteEditScreen extends Screen {
 
     @Override
     public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
-        super.render(graphics, mouseX, mouseY, partialTick);
-        graphics.drawCenteredString(font, title, width / 2, 10, -1);
-        Component counter = Component.translatable("remindme.edit.counter", text.length(), Notebook.MAX_NOTE_LENGTH);
-        int right = editor.getX() + editor.getWidth();
-        graphics.drawString(font, counter, right - font.width(counter), editor.getY() + editor.getHeight() + 2, 0xFFA0A0A0);
+        try {
+            super.render(graphics, mouseX, mouseY, partialTick);
+            graphics.drawCenteredString(font, title, width / 2, 10, -1);
+            Component counter = Component.translatable("remindme.edit.counter", text.length(), Notebook.MAX_NOTE_LENGTH);
+            int right = editor.getX() + editor.getWidth();
+            graphics.drawString(font, counter, right - font.width(counter), editor.getY() + editor.getHeight() + 2, 0xFFA0A0A0);
+        } catch (RuntimeException | LinkageError e) {
+            // Drawing errors would otherwise crash the game.
+            Guard.report("drawing NoteEditScreen", e);
+        }
     }
 
     @Override

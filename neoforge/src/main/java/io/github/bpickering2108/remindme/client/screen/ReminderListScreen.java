@@ -3,9 +3,9 @@ package io.github.bpickering2108.remindme.client.screen;
 import io.github.bpickering2108.remindme.client.Guard;
 import io.github.bpickering2108.remindme.client.Messages;
 import io.github.bpickering2108.remindme.client.reminder.ReminderChecker;
+import io.github.bpickering2108.remindme.core.model.Condition;
 import io.github.bpickering2108.remindme.core.model.Reminder;
 import io.github.bpickering2108.remindme.core.model.WorldData;
-import io.github.bpickering2108.remindme.core.model.Condition;
 import io.github.bpickering2108.remindme.core.notebook.NotebookSession;
 import io.github.bpickering2108.remindme.core.reminder.PlayerSnapshot;
 import io.github.bpickering2108.remindme.core.reminder.ReminderEngine;
@@ -86,31 +86,38 @@ public final class ReminderListScreen extends Screen {
 
     @Override
     public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
-        super.render(graphics, mouseX, mouseY, partialTick);
-        graphics.drawCenteredString(font, title, width / 2, 8, -1);
-        int middleY = LIST_TOP + (height - FOOTER_HEIGHT - LIST_TOP) / 2 - font.lineHeight / 2;
-        if (!session.canEdit()) {
-            graphics.drawCenteredString(font, Messages.unavailable(session), width / 2, middleY, 0xFFFF5555);
-        } else if (list.size() == 0) {
-            graphics.drawCenteredString(font, Component.translatable("remindme.reminders.empty"),
-                    width / 2, middleY, 0xFFA0A0A0);
+        try {
+            super.render(graphics, mouseX, mouseY, partialTick);
+            graphics.drawCenteredString(font, title, width / 2, 8, -1);
+            int middleY = LIST_TOP + (height - FOOTER_HEIGHT - LIST_TOP) / 2 - font.lineHeight / 2;
+            if (!session.canEdit()) {
+                graphics.drawCenteredString(font, Messages.unavailable(session), width / 2, middleY, 0xFFFF5555);
+            } else if (list.size() == 0) {
+                graphics.drawCenteredString(font, Component.translatable("remindme.reminders.empty"),
+                        width / 2, middleY, 0xFFA0A0A0);
+            }
+        } catch (RuntimeException | LinkageError e) {
+            // Drawing errors would otherwise crash the game.
+            Guard.report("drawing ReminderListScreen", e);
         }
     }
 
     @Override
     public void tick() {
         // Reminders can fire, and progress can change, while this screen is open.
-        Guard.run("refreshing the reminder list", () -> {
-            if (list == null) {
-                return;
-            }
+        if (list == null) {
+            return;
+        }
+        try {
             if (session.data() != shownData) {
                 refresh();
             } else if (++ticksSinceRefresh >= PROGRESS_TICKS) {
                 ticksSinceRefresh = 0;
                 list.updateProgress(shownData, snapshot());
             }
-        });
+        } catch (RuntimeException | LinkageError e) {
+            Guard.report("refreshing the reminder list", e);
+        }
     }
 
     void onSelectionChanged() {

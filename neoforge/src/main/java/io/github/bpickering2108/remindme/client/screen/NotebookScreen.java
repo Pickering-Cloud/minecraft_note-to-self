@@ -97,16 +97,21 @@ public final class NotebookScreen extends Screen {
 
     @Override
     public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
-        super.render(graphics, mouseX, mouseY, partialTick);
-        graphics.drawCenteredString(font, title, width / 2, TITLE_Y, -1);
-        int left = (width - Math.min(MAX_CONTENT_WIDTH, width - 20)) / 2;
-        graphics.drawString(font, Component.translatable("remindme.notebook.goal"), left, GOAL_LABEL_Y, 0xFFA0A0A0);
-        int middleY = LIST_TOP + (height - FOOTER_HEIGHT - LIST_TOP) / 2 - font.lineHeight / 2;
-        if (!session.canEdit()) {
-            graphics.drawCenteredString(font, Messages.unavailable(session), width / 2, middleY, 0xFFFF5555);
-        } else if (list.size() == 0) {
-            graphics.drawCenteredString(font, Component.translatable("remindme.notebook.empty"),
-                    width / 2, middleY, 0xFFA0A0A0);
+        try {
+            super.render(graphics, mouseX, mouseY, partialTick);
+            graphics.drawCenteredString(font, title, width / 2, TITLE_Y, -1);
+            int left = (width - Math.min(MAX_CONTENT_WIDTH, width - 20)) / 2;
+            graphics.drawString(font, Component.translatable("remindme.notebook.goal"), left, GOAL_LABEL_Y, 0xFFA0A0A0);
+            int middleY = LIST_TOP + (height - FOOTER_HEIGHT - LIST_TOP) / 2 - font.lineHeight / 2;
+            if (!session.canEdit()) {
+                graphics.drawCenteredString(font, Messages.unavailable(session), width / 2, middleY, 0xFFFF5555);
+            } else if (list.size() == 0) {
+                graphics.drawCenteredString(font, Component.translatable("remindme.notebook.empty"),
+                        width / 2, middleY, 0xFFA0A0A0);
+            }
+        } catch (RuntimeException | LinkageError e) {
+            // Drawing errors would otherwise crash the game.
+            Guard.report("drawing NotebookScreen", e);
         }
     }
 

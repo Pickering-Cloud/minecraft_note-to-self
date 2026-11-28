@@ -210,14 +210,19 @@ final class ConditionEditScreen extends Screen {
 
     @Override
     public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
-        super.render(graphics, mouseX, mouseY, partialTick);
-        graphics.drawCenteredString(font, title, width / 2, 8, -1);
-        for (Label label : labels) {
-            graphics.drawString(font, label.text(), label.x(), label.y(), LABEL_COLOUR);
-        }
-        Condition condition = build();
-        if (condition != null) {
-            graphics.drawCenteredString(font, ConditionText.describe(condition), width / 2, previewY, 0xFF55FF55);
+        try {
+            super.render(graphics, mouseX, mouseY, partialTick);
+            graphics.drawCenteredString(font, title, width / 2, 8, -1);
+            for (Label label : labels) {
+                graphics.drawString(font, label.text(), label.x(), label.y(), LABEL_COLOUR);
+            }
+            Condition condition = build();
+            if (condition != null) {
+                graphics.drawCenteredString(font, ConditionText.describe(condition), width / 2, previewY, 0xFF55FF55);
+            }
+        } catch (RuntimeException | LinkageError e) {
+            // Drawing errors would otherwise crash the game.
+            Guard.report("drawing ConditionEditScreen", e);
         }
     }
 

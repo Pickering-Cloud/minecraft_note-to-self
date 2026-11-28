@@ -59,14 +59,19 @@ public final class QuickCaptureScreen extends Screen {
 
     @Override
     public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
-        super.render(graphics, mouseX, mouseY, partialTick);
-        int centre = width / 2;
-        graphics.drawCenteredString(font, title, centre, box.getY() - font.lineHeight - 6, -1);
-        Component help = session.canEdit()
-                ? Component.translatable("remindme.capture.help")
-                : Messages.unavailable(session);
-        int colour = session.canEdit() ? 0xFFA0A0A0 : 0xFFFF5555;
-        graphics.drawCenteredString(font, help, centre, box.getY() + BOX_HEIGHT + 6, colour);
+        try {
+            super.render(graphics, mouseX, mouseY, partialTick);
+            int centre = width / 2;
+            graphics.drawCenteredString(font, title, centre, box.getY() - font.lineHeight - 6, -1);
+            Component help = session.canEdit()
+                    ? Component.translatable("remindme.capture.help")
+                    : Messages.unavailable(session);
+            int colour = session.canEdit() ? 0xFFA0A0A0 : 0xFFFF5555;
+            graphics.drawCenteredString(font, help, centre, box.getY() + BOX_HEIGHT + 6, colour);
+        } catch (RuntimeException | LinkageError e) {
+            // Drawing errors would otherwise crash the game.
+            Guard.report("drawing QuickCaptureScreen", e);
+        }
     }
 
     @Override

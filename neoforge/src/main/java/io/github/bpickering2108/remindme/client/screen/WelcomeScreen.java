@@ -86,11 +86,16 @@ public final class WelcomeScreen extends Screen {
 
     @Override
     public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
-        super.render(graphics, mouseX, mouseY, partialTick);
-        graphics.drawCenteredString(font, title, width / 2, TITLE_Y, -1);
-        if (cards.isEmpty()) {
-            graphics.drawCenteredString(font, Component.translatable("remindme.welcome.empty"),
-                    width / 2, list.getY() + list.getHeight() / 2 - font.lineHeight / 2, 0xFFA0A0A0);
+        try {
+            super.render(graphics, mouseX, mouseY, partialTick);
+            graphics.drawCenteredString(font, title, width / 2, TITLE_Y, -1);
+            if (cards.isEmpty()) {
+                graphics.drawCenteredString(font, Component.translatable("remindme.welcome.empty"),
+                        width / 2, list.getY() + list.getHeight() / 2 - font.lineHeight / 2, 0xFFA0A0A0);
+            }
+        } catch (RuntimeException | LinkageError e) {
+            // Drawing errors would otherwise crash the game.
+            Guard.report("drawing WelcomeScreen", e);
         }
     }
 

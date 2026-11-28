@@ -25,9 +25,17 @@ public final class Guard {
             return true;
         } catch (RuntimeException | LinkageError e) {
             // LinkageError covers API mismatches such as NoSuchMethodError in an unexpected environment.
-            REPORTER.warnOnce(what + ":" + e.getClass().getName(),
-                    "Remind Me! hit an error while " + what + " and skipped it", e);
+            report(what, e);
             return false;
         }
+    }
+
+    /**
+     * Logs an error caught by the caller, once per cause. For per-tick handlers, which catch
+     * errors themselves so that the normal path allocates nothing (no lambda per tick).
+     */
+    public static void report(String what, Throwable error) {
+        REPORTER.warnOnce(what + ":" + error.getClass().getName(),
+                "Remind Me! hit an error while " + what + " and skipped it", error);
     }
 }
