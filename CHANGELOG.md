@@ -37,18 +37,18 @@ First public beta.
 - Reminders that fire as you join appear as cards on the welcome-back screen.
 - Progress for reminders: the list shows the percentage of conditions currently met, and the editor marks each condition as met or not yet, with item counts.
 - Notes and the goal load when joining a world and save automatically after each change, on leaving the world and on closing the game. Singleplayer worlds and multiplayer servers each have their own notebook.
-
 - Mod icon, also shown in the Mods screen.
+
 ### Changed
 
 - Hardening: every event handler, command, screen update and drawing method now catches errors, logs them once and carries on. If reminder checking fails, it pauses until you next join a world instead of retrying every second.
 - The README is now a player guide: features, getting started, commands, settings and FAQ.
 - Modpacks may include the unmodified mod without asking (see LICENSE).
 - Bug report and feature request forms for GitHub issues.
-
 - The project moved to the Pickering-Cloud organisation on GitHub; links in the mod and documents point there.
 - The item picker opens instantly after the first time in each session: the list of items and tags is built once per world join (and again if you change language) instead of on every opening, which avoids a pause in large modpacks.
 - The picker and reminder list work out the text they draw once, rather than on every frame.
+
 ### Fixed
 
 - The mod required NeoForge 21.1.267 or newer, so it would not load in modpacks on older builds (for example All the Mods 10 on 21.1.266). It now accepts any NeoForge 21.1 build.
