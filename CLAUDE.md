@@ -10,15 +10,15 @@ Remind Me! is a **client-side-only Minecraft mod**: a per-world notebook plus co
 
 Update this section at the end of each milestone.
 
-- Current milestone: M2 (code complete on branch `m2-notebook`; 86 core tests pass and the jar builds locally; untested in game; awaiting the author's manual tests, review and CI)
+- Current milestone: M3 (login screen, not started)
 - M0 and M1: done (tags `m0-done`, `m1-done` on `874b397`).
-- Last completed milestone: M1
+- M2: done (tag `m2-done` on `d9c0a92`). PR #4 merged, CI green, manual tests passed on 2026-11-28.
+- Last completed milestone: M2
 - Known issues:
   - The build fails if the project folder name contains `!` (see `docs/decisions.md`). The local folder must be `Remind-Me`, not `Remind-Me!`.
   - The project lives in OneDrive. OneDrive can turn `build/` folders into read-only cloud placeholders, and Gradle then fails with "Unable to delete directory". Fix: delete `core/build` and `neoforge/build` and build again. Better: mark the `build` folders "Always keep on this device", or move the project out of OneDrive.
-  - Gson reflection on the model records is unit tested on a plain JVM but not yet inside the game (covered by the M2 manual tests).
   - M0 was tested in a real instance with only Remind Me! installed, not yet alongside a real modpack (M6 covers large packs).
-- Manual tests outstanding: M2 checklist in `docs/testing.md` (keybinds, notes, quick capture and `/note`, saving and reloading, multiplayer, robustness).
+- Manual tests outstanding: none.
 - Pull requests: `gh` is not installed. Push the branch and give the author a compare link; the author opens and merges the PR.
 
 ## Locked decisions
