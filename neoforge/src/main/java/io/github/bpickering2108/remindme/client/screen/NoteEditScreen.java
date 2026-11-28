@@ -48,7 +48,9 @@ final class NoteEditScreen extends Screen {
         int editorWidth = Math.min(MAX_EDITOR_WIDTH, width - 20);
         int left = (width - editorWidth) / 2;
         int buttonsY = height - BUTTON_HEIGHT - GAP * 2;
-        int editorHeight = Math.max(BUTTON_HEIGHT, buttonsY - EDITOR_TOP - GAP * 3);
+        // Leave room below the box for the counter MultiLineEditBox draws (4 px down, one line tall).
+        int counterRoom = 4 + font.lineHeight + GAP;
+        int editorHeight = Math.max(BUTTON_HEIGHT, buttonsY - EDITOR_TOP - counterRoom);
 
         editor = new MultiLineEditBox(font, left, EDITOR_TOP, editorWidth, editorHeight,
                 Component.translatable("notetoself.edit.placeholder"), title);
@@ -76,9 +78,7 @@ final class NoteEditScreen extends Screen {
         try {
             super.render(graphics, mouseX, mouseY, partialTick);
             graphics.drawCenteredString(font, title, width / 2, 10, -1);
-            Component counter = Component.translatable("notetoself.edit.counter", text.length(), Notebook.MAX_NOTE_LENGTH);
-            int right = editor.getX() + editor.getWidth();
-            graphics.drawString(font, counter, right - font.width(counter), editor.getY() + editor.getHeight() + 2, 0xFFA0A0A0);
+            // The character counter is drawn by MultiLineEditBox itself, below the box.
         } catch (RuntimeException | LinkageError e) {
             // Drawing errors would otherwise crash the game.
             Guard.report("drawing NoteEditScreen", e);

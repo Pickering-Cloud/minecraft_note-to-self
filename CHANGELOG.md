@@ -51,6 +51,7 @@ First public beta, under the name Note to Self (developed as "Remind Me!"). Mod 
 
 ### Fixed
 
+- The note editor drew two character counters on top of each other. Only the game's own counter is shown now, with room below the text box.
 - The mod required NeoForge 21.1.267 or newer, so it would not load in modpacks on older builds (for example All the Mods 10 on 21.1.266). It now accepts any NeoForge 21.1 build.
 - An item, tag, dimension or biome ID typed without a namespace (for example `stick`) was accepted but never matched. Such IDs now mean `minecraft:` as in the rest of the game, and are saved in full.
 

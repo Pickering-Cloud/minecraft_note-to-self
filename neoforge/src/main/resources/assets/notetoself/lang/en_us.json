@@ -24,7 +24,6 @@
   "notetoself.edit.title.edit": "Edit note",
   "notetoself.edit.placeholder": "Write your note here",
   "notetoself.edit.save": "Save",
-  "notetoself.edit.counter": "%s / %s",
   "notetoself.capture.title": "Quick note",
   "notetoself.capture.hint": "Type a note",
   "notetoself.capture.help": "Enter to save, Esc to cancel",
