@@ -329,4 +329,4 @@ If you used a development build called "Remind Me!", its settings do not carry o
 
 ## Getting help
 
-Report bugs and suggest features on [GitHub](https://github.com/Pickering-Cloud/minecraft_remind-me/issues). For bugs, please include your Minecraft, NeoForge and Note to Self versions, your modpack (or mod list), what you did and what happened, and your `logs/latest.log`.
+Report bugs and suggest features on [GitHub](https://github.com/Pickering-Cloud/minecraft_note-to-self/issues). For bugs, please include your Minecraft, NeoForge and Note to Self versions, your modpack (or mod list), what you did and what happened, and your `logs/latest.log`.

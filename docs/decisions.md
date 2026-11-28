@@ -186,6 +186,8 @@ Agreed with the author after a code review for optimisations.
 | Scope | Full rename: display name, mod ID `notetoself`, jar `notetoself-<version>.jar`, config `config/notetoself-client.toml`, notes folder `<game dir>/notetoself/worlds/`, translation keys and asset namespace `notetoself`, keybind category, logo file, documents. | Nothing is published yet, so there are no players' files to migrate. |
 | Kept | Java package `io.github.bpickering2108.remindme`, Maven group, class names `RemindMeCore` and `RemindMeClient`, the GitHub repository name `minecraft_remind-me`, the `/remind` and `/note` commands, and the history in this file. | Players never see the package or classes; renaming them is churn with no benefit. The commands describe what they do. The repository can be renamed on GitHub at any time (GitHub redirects the old address). |
 
+Update (2026-11-28, after the 0.9.0 release): the author renamed the GitHub repository to `minecraft_note-to-self`. Links in the mod metadata and documents now use the new address; GitHub redirects the old one.
+
 Earlier entries in this file use the old name and paths (`remindme`, `remindme/worlds/`, `remindme-client.toml`); read them as `notetoself`. No data format change, so `schemaVersion` stays 1.
 
 ## Open questions (to settle in later milestones)

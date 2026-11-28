@@ -4,7 +4,7 @@ A client-side Minecraft mod that helps you remember what you were doing between 
 
 > **Status: beta (0.9.0).** Every v1 feature is in and tested in singleplayer and in All the Mods 10. Version 1.0.0 follows after a week of long-running testing. Please [report](#reporting-bugs) anything odd.
 
-[![Build](https://github.com/Pickering-Cloud/minecraft_remind-me/actions/workflows/build.yml/badge.svg)](https://github.com/Pickering-Cloud/minecraft_remind-me/actions/workflows/build.yml)
+[![Build](https://github.com/Pickering-Cloud/minecraft_note-to-self/actions/workflows/build.yml/badge.svg)](https://github.com/Pickering-Cloud/minecraft_note-to-self/actions/workflows/build.yml)
 
 ---
 
@@ -164,7 +164,7 @@ Note to Self makes **no network connections of any kind**: no telemetry, no anal
 
 ## Reporting bugs
 
-Open an issue on [GitHub](https://github.com/Pickering-Cloud/minecraft_remind-me/issues) using the bug report form. It asks for:
+Open an issue on [GitHub](https://github.com/Pickering-Cloud/minecraft_note-to-self/issues) using the bug report form. It asks for:
 
 - Minecraft, NeoForge and Note to Self versions.
 - The modpack name and version, or your mod list.
@@ -190,8 +190,8 @@ You are welcome to include Note to Self in a modpack, public or private, without
 Run these from the repository root. On Windows, use `gradlew.bat` (or `.\gradlew` in PowerShell) instead of `./gradlew`.
 
 ```sh
-git clone https://github.com/Pickering-Cloud/minecraft_remind-me.git
-cd minecraft_remind-me
+git clone https://github.com/Pickering-Cloud/minecraft_note-to-self.git
+cd minecraft_note-to-self
 
 ./gradlew build       # compile, run the unit tests and build the mod jar
 ./gradlew test        # run the core unit tests only

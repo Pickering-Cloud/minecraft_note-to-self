@@ -2,14 +2,14 @@
 modLoader="javafml"
 loaderVersion="${loader_version_range}"
 license="${mod_license}"
-issueTrackerURL="https://github.com/Pickering-Cloud/minecraft_remind-me/issues"
+issueTrackerURL="https://github.com/Pickering-Cloud/minecraft_note-to-self/issues"
 
 [[mods]]
 modId="${mod_id}"
 version="${mod_version}"
 displayName="${mod_name}"
 authors="${mod_authors}"
-displayURL="https://github.com/Pickering-Cloud/minecraft_remind-me"
+displayURL="https://github.com/Pickering-Cloud/minecraft_note-to-self"
 # Shown in the Mods screen. Pixel art, so no blur (nearest-neighbour scaling).
 logoFile="notetoself_logo.png"
 logoBlur=false
