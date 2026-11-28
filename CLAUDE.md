@@ -10,15 +10,16 @@ Remind Me! is a **client-side-only Minecraft mod**: a per-world notebook plus co
 
 Update this section at the end of each milestone.
 
-- Current milestone: M1 (code complete on branch `m1-storage`, stacked on `m0-skeleton`; 66 core tests pass locally; awaiting review and CI)
-- M0: code complete on branch `m0-skeleton`, PR awaiting review; not done until its manual tests pass and CI is green
-- Last completed milestone: none (M0 and M1 are both waiting on the author)
+- Current milestone: M2 (not started)
+- M0: PR #1 merged; manual tests passed on 2026-11-28 (results in `docs/testing.md`). CI was red because `gradlew` had CRLF line endings; fixed on branch `m0-results`. Done once that branch's CI is green.
+- M1: PR #2 merged; 66 core tests pass locally; no manual tests. Done once CI is green.
+- Last completed milestone: none until CI passes (then M1; tag `m0-done` and `m1-done`)
 - Known issues:
   - The build fails if the project folder name contains `!` (see `docs/decisions.md`). The local folder must be `Remind-Me`, not `Remind-Me!`.
   - The project lives in OneDrive. OneDrive can turn `build/` folders into read-only cloud placeholders, and Gradle then fails with "Unable to delete directory". Fix: delete `core/build` and `neoforge/build` and build again. Better: mark the `build` folders "Always keep on this device", or move the project out of OneDrive.
   - Gson reflection on the model records is unit tested on a plain JVM but not yet inside the game (check in M2).
-- Manual tests outstanding: M0 checklist in `docs/testing.md` (dev client log line, real modpack instance, joining a server without the mod). M1 has no manual tests.
-- Pull requests: `gh` is not installed. Push the branch and give the author a compare link; the author opens and merges the PR. Merge `m0-skeleton` before `m1-storage`.
+- Manual tests outstanding: none.
+- Pull requests: `gh` is not installed. Push the branch and give the author a compare link; the author opens and merges the PR.
 
 ## Locked decisions
 
