@@ -16,5 +16,8 @@ The format is based on [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.
 - Unit test setup for `core` using JUnit 5.
 - GitHub Actions workflow that builds, tests and uploads the mod jar on every push and pull request.
 - Project documentation: README, CHANGELOG, SECURITY, LICENSE, `docs/decisions.md` and `docs/testing.md`.
+- Data model for notes, the current goal, reminders (inventory, dimension, biome, XP level, proximity and on-login conditions) and their firing state.
+- Per-world storage as versioned, human-readable JSON in `<game dir>/remindme/worlds/`, with atomic, debounced saves, a `.bak` of the previous file, recovery from damaged files and a migration framework. Not yet connected to the game.
+- `docs/data-format.md` describing the storage format.
 
 [Unreleased]: https://github.com/BPickering2108/minecraft_remind-me/commits/main

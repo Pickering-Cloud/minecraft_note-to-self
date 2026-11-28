@@ -36,7 +36,30 @@ Significant decisions for Remind Me!, with the date and the reason. Newest entri
 | Gson | compile (M1 onwards) | No (shipped with Minecraft) | JSON storage, as required by `CLAUDE.md`. | Locked |
 | JUnit Jupiter 5.11.4 (via BOM) and JUnit Platform Launcher | `core` tests only | No | `CLAUDE.md` requires unit tests for every `core` behaviour, and JUnit 5 is the standard Gradle test framework. It costs nothing at runtime. | Proposed in the M0 pull request; approve or reject there |
 
+## M1: Storage and world identity (2026-11-28)
+
+Agreed with the author before implementation.
+
+| Decision | Value | Reason |
+| --- | --- | --- |
+| Storage location | `<game dir>/remindme/worlds/<key>.json` | One layout for singleplayer and multiplayer, never writes inside a world save, and everything is in one folder the player can back up. Deleting a world in game leaves its notes behind (harmless, and recoverable). |
+| Singleplayer world key | `sp-` plus the save folder name | Renaming a world in the game's Edit World screen keeps its notes, because that changes the display name, not the folder. Renaming the folder by hand, or copying the world, starts a fresh notebook. No files are written into the save. |
+| Multiplayer world key | `mp-` plus the normalised server address | Normalisation: trim, lower case, remove a trailing dot, remove the default port `25565`. A non-default port is kept, because one host can run several servers. |
+| Config | NeoForge `ModConfigSpec` (`config/remindme-client.toml`), wired up when first used (M3) | Gets NeoForge's built-in config screen and range validation for free. `core` has a plain `Config` record that the adapter fills in and validates. |
+
+Further details, decided while implementing:
+
+- **File names.** The key is the file name. Characters outside `A-Z a-z 0-9 . _ -` are percent-encoded as UTF-8 bytes (`New World` becomes `sp-New%20World.json`), so two different names can never share a file, and the prefixes mean no key is a reserved Windows name.
+- **Known limits of the multiplayer key.** Changing a server's address (or connecting by IP instead of name) starts a fresh notebook; the player can rename the file by hand to carry notes over. LAN worlds use a random port each time, so each LAN session gets a new key. Realms is not handled specially. To revisit in M6 if it matters in practice.
+- **Format.** Pretty-printed JSON, UTF-8, no HTML escaping, so the file is readable and editable in a text editor. Timestamps are ISO-8601 strings in UTC (`2026-11-28T10:15:30Z`); epoch milliseconds are also accepted on reading. Conditions are objects with a `type` field. Item tags are item IDs with a leading `#` (`#c:gems/diamond`), the same convention as Minecraft commands. The full format is in `docs/data-format.md`.
+- **Schema version.** `schemaVersion` is 1. A file without it is read as version 1, so hand-written files load. A file with a higher version than the running mod understands is shown as empty and never overwritten.
+- **Migrations** work on raw JSON (one step per version) so old formats need no model classes. Before a migrated file is first overwritten, the original is kept as `<key>.json.v<old version>`.
+- **Saving.** Debounced by 500 ms on a single background daemon thread; `flush()` writes immediately and is called on load and on close (the adapter will also call it when leaving a world). Each write goes to `<key>.json.tmp`, is flushed to disk, the current file is copied to `<key>.json.bak`, then the temporary file is renamed over the original (atomically where the file system supports it).
+- **Damaged files.** A file that cannot be parsed is moved to `<key>.json.corrupt-<UTC timestamp>` (never deleted) and the `.bak` is tried; if that is also damaged it is moved aside too and a fresh notebook starts. A single unreadable condition becomes an "unknown" condition that keeps its original JSON and is written back unchanged, so one bad entry does not cost the whole file. Unknown fields are ignored. Missing fields get defaults, and duplicate IDs are replaced.
+- **Read-only safety.** Saving is only allowed for a world key that was loaded as writable. A file from a newer version, or one that could not be read (for example locked by another program), is never overwritten in that session.
+- **Logging from core.** `core` has no logging library. It reports through a small `Reporter` interface that the adapter implements with the loader's logger, and warnings are de-duplicated per cause.
+- **Gson.** Compiled against 2.10.1, the version Minecraft 1.21.1 ships (from its version manifest). `compileOnly` in `core`, so it is never bundled.
+
 ## Open questions (to settle in later milestones)
 
-- World key scheme and rename behaviour (M1).
 - Exact `/remind` command syntax (M5).

@@ -40,3 +40,18 @@ Automated tests for `core` run with `./gradlew test`. Reports are written to `co
 | | 0.1.0 | Dev client | Not yet run | |
 | | 0.1.0 | Real modpack (name and mod count) | Not yet run | |
 | | 0.1.0 | Multiplayer server without the mod | Not yet run | |
+
+## M1: Data model and storage
+
+M1 is pure `core` code with no in-game behaviour yet, so it is covered by unit tests rather than a manual checklist.
+
+1. From the project root, run `./gradlew build`.
+2. Expected: the build succeeds and the report at `core/build/reports/tests/test/index.html` shows 66 tests, all passing, in these classes: `WorldDataTest`, `WorldKeyTest`, `WorldDataCodecTest`, `MigrationTest`, `WorldStoreTest`, `OnceReporterTest`, `RemindMeCoreTest`.
+
+Deferred to M2 (first in-game use of storage): confirm that Gson can read and write the model records inside the real game. The unit tests run on a plain JVM; NeoForge loads mods as Java modules, and that is where a reflection problem would show. The M2 checklist will include it.
+
+### Results
+
+| Date | Version | Environment | Result | Notes |
+| --- | --- | --- | --- | --- |
+| 2026-11-28 | 0.1.0 | `./gradlew build` on Windows 11, JDK 21 | Pass (66 tests) | Run by Claude Code |

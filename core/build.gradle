@@ -9,6 +9,10 @@ repositories {
 }
 
 dependencies {
+    // Gson ships with Minecraft, so it is compile-only here and is never bundled in the mod jar.
+    compileOnly "com.google.code.gson:gson:${gson_version}"
+    testImplementation "com.google.code.gson:gson:${gson_version}"
+
     testImplementation platform("org.junit:junit-bom:${junit_version}")
     testImplementation 'org.junit.jupiter:junit-jupiter'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
