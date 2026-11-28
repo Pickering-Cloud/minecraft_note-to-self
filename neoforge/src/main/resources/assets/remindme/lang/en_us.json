@@ -53,5 +53,10 @@
   "remindme.configuration.loginScreen.tooltip": "When the welcome-back screen opens on joining a world. ALWAYS: every time. IF_CONTENT: only if there is a goal, a pinned note or the tutorial to show. NEVER: never.",
   "remindme.configuration.showTutorial": "Show tutorial",
   "remindme.configuration.showTutorial.tooltip": "Show a short tutorial the first time you join each new world.",
+  "remindme.configuration.toastDurationSeconds": "Reminder toast duration",
+  "remindme.configuration.toastDurationSeconds.tooltip": "How many seconds a reminder toast stays on screen.",
+  "remindme.configuration.checkIntervalTicks": "Reminder check interval",
+  "remindme.configuration.checkIntervalTicks.tooltip": "How often reminders are checked, in game ticks (20 ticks = 1 second). Changes to your inventory are also checked straight away.",
+  "remindme.toast.title": "Remind Me!",
   "remindme.error.generic": "Remind Me! is not working right now. See the game log."
 }
