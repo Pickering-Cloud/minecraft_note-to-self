@@ -22,6 +22,9 @@ The format is based on [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.
 - Notebook screen (default key N): current goal, list of notes, and buttons to create, edit, delete (with confirmation), pin and reorder notes. Notes are edited in a full-size multi-line editor.
 - Quick note box (default key Shift+N): type a line and press Enter to save it.
 - `/note <text>` client command that adds a note to the current world.
+- Welcome-back screen on joining a world, built from cards: current goal, pinned notes, and the other notes (collapsed). Close it with Escape or Close, or press the notebook key to go straight to the notebook.
+- Tutorial card on the first join of each new world, with a "Don't show again" button.
+- Client config (`config/remindme-client.toml`, also in Mods, Remind Me!, Config): when the welcome screen appears (always, only if there is something to show, or never) and whether to show the tutorial.
 - Notes and the goal load when joining a world and save automatically after each change, on leaving the world and on closing the game. Singleplayer worlds and multiplayer servers each have their own notebook.
 
 ### Fixed

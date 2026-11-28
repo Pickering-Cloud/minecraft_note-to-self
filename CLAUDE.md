@@ -10,7 +10,7 @@ Remind Me! is a **client-side-only Minecraft mod**: a per-world notebook plus co
 
 Update this section at the end of each milestone.
 
-- Current milestone: M3 (login screen, not started)
+- Current milestone: M3 (code complete on branch `m3-login-screen`; 94 core tests pass and the jar builds locally; untested in game; awaiting the author's manual tests, review and CI)
 - M0 and M1: done (tags `m0-done`, `m1-done` on `874b397`).
 - M2: done (tag `m2-done` on `d9c0a92`). PR #4 merged, CI green, manual tests passed on 2026-11-28.
 - Last completed milestone: M2
@@ -18,7 +18,7 @@ Update this section at the end of each milestone.
   - The build fails if the project folder name contains `!` (see `docs/decisions.md`). The local folder must be `Remind-Me`, not `Remind-Me!`.
   - The project lives in OneDrive. OneDrive can turn `build/` folders into read-only cloud placeholders, and Gradle then fails with "Unable to delete directory". Fix: delete `core/build` and `neoforge/build` and build again. Better: mark the `build` folders "Always keep on this device", or move the project out of OneDrive.
   - M0 was tested in a real instance with only Remind Me! installed, not yet alongside a real modpack (M6 covers large packs).
-- Manual tests outstanding: none.
+- Manual tests outstanding: M3 checklist in `docs/testing.md` (first join and tutorial, rejoin with content, long content and window size, settings, multiplayer, other screens on join).
 - Pull requests: `gh` is not installed. Push the branch and give the author a compare link; the author opens and merges the PR.
 
 ## Locked decisions
@@ -46,6 +46,12 @@ Update this section at the end of each milestone.
 - Keybinds: N opens the notebook, Shift+N opens quick capture (both `KeyConflictContext.IN_GAME`).
 - Notebook screen plus a separate full-size editor screen. Note operations live in `core.notebook.Notebook`; the open world's data lives in `core.notebook.NotebookSession`, which the adapter opens on login and closes on logout and shutdown.
 - Text limits: note 4000, goal 200 (one line), quick capture 256.
+
+## Decided in M3 (details in `docs/decisions.md`)
+
+- Welcome screen: opens once per join when no other screen is open; cards from `core.login.LoginCards`, drawn generically via `CardView` and `CardListWidget`. Escape or Close dismisses; the notebook key opens the notebook. Pauses singleplayer.
+- Tutorial card on the first join of each new world (no file yet; the file is written on that join). "Don't show again" sets `showTutorial = false`.
+- Client config `config/remindme-client.toml`: `loginScreen`, `showTutorial`. Add reminder options when first used.
 
 ## Architecture
 

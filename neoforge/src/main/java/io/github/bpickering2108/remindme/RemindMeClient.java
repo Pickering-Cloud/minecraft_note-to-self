@@ -23,7 +23,7 @@ public final class RemindMeClient {
         try {
             String version = container.getModInfo().getVersion().toString();
             LOGGER.info(RemindMeCore.startupMessage(version));
-            ClientSetup.start(container.getEventBus());
+            ClientSetup.start(container);
         } catch (RuntimeException | LinkageError e) {
             // Failure policy: never crash the game. Log once and carry on.
             LOGGER.error("{} failed during start-up and will stay inactive", RemindMeCore.MOD_NAME, e);

@@ -6,6 +6,7 @@ import io.github.bpickering2108.remindme.client.screen.QuickCaptureScreen;
 import io.github.bpickering2108.remindme.core.notebook.NotebookSession;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
+import net.minecraft.network.chat.Component;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 import net.neoforged.neoforge.client.settings.KeyConflictContext;
@@ -17,7 +18,7 @@ import org.lwjgl.glfw.GLFW;
  * (not while another screen is open) and can be changed in Controls. NeoForge fires the plain N
  * binding only when no modifier binding matches, so Shift+N does not also open the notebook.
  */
-final class KeyBindings {
+public final class KeyBindings {
 
     private static final String CATEGORY = "key.categories.remindme";
 
@@ -50,6 +51,25 @@ final class KeyBindings {
             }
             minecraft.setScreen(capture ? new QuickCaptureScreen(session) : new NotebookScreen(session));
         });
+    }
+
+    /**
+     * True if a key pressed inside a screen is the notebook key, including its modifier. Screens
+     * receive raw key codes, so the in-game conflict context does not apply there.
+     */
+    public static boolean isNotebookKey(int keyCode, int scanCode) {
+        return OPEN_NOTEBOOK.matches(keyCode, scanCode)
+                && OPEN_NOTEBOOK.getKeyModifier().isActive(KeyConflictContext.GUI);
+    }
+
+    /** The notebook key's display name, for example "N". */
+    public static Component notebookKeyName() {
+        return OPEN_NOTEBOOK.getTranslatedKeyMessage();
+    }
+
+    /** The quick capture key's display name, for example "Shift + N". */
+    public static Component quickCaptureKeyName() {
+        return QUICK_CAPTURE.getTranslatedKeyMessage();
     }
 
     private static boolean consumeAll(KeyMapping key) {

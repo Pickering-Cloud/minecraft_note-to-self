@@ -96,9 +96,10 @@ class WorldDataTest {
 
     @Test
     void configValidatedClampsValuesAndFillsMode() {
-        Config wild = new Config(null, 0, 10_000).validated();
+        Config wild = new Config(null, false, 0, 10_000).validated();
 
         assertEquals(LoginScreenMode.IF_CONTENT, wild.loginScreen());
+        assertEquals(false, wild.showTutorial());
         assertEquals(Config.MIN_TOAST_SECONDS, wild.toastDurationSeconds());
         assertEquals(Config.MAX_CHECK_TICKS, wild.checkIntervalTicks());
         assertEquals(Config.DEFAULT, Config.DEFAULT.validated());

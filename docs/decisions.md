@@ -80,6 +80,24 @@ Further details, decided while implementing:
 - **Delete** asks for confirmation; there is no undo.
 - **Cancel or Escape in the editor** discards unsaved changes without asking.
 
+## M3: Login screen (2026-11-28)
+
+Agreed with the author before implementation:
+
+| Decision | Value | Reason |
+| --- | --- | --- |
+| Tutorial | A tutorial card on the first join of each new world, with a "Don't show again" button that turns it off everywhere (also the `showTutorial` config option) | Helpful at first, never nagging later. |
+| Dismissing | Escape or Close dismisses the screen; the notebook key (N by default, modifier included) dismisses it and opens the notebook. Every other key is ignored. | Nothing is dismissed by accident, and the player is never trapped. |
+| Pausing | The welcome screen pauses a singleplayer game, like other menus | The world waits while the player reads. Multiplayer never pauses. |
+
+Further details, decided while implementing:
+
+- **New world.** A world is "new" when it has no file in `remindme/worlds/` (status `NEW`). On that first join the empty notebook is saved straight away, so the next join knows the world has been seen, even if the player never writes a note. A world whose damaged file was replaced by a fresh notebook is not new. No change to the data format.
+- **When it opens.** On login the mod sets a flag; on each client tick it checks the flag (one boolean while nothing is pending). It opens the screen once the player and level exist and no other screen is open, so it waits for the terrain loading screen, the death screen and any screen another mod opens on join. Leaving the world clears the flag.
+- **Cards.** `core` builds the cards as plain data (`core.login.Card`): tutorial, goal, pinned notes in the player's order, then one card holding every unpinned note, collapsed until the player presses Show notes. The adapter turns each card into a title, body paragraphs and an accent colour (`CardView`) and draws them all the same way in a scrolling list, so a new card kind (fired reminders in M5, the v2 summary) only needs a new case in `CardView`.
+- **"Only if something to show"** (`IF_CONTENT`, the default) counts the tutorial, the goal and pinned notes. Unpinned notes alone do not open the screen. `ALWAYS` opens it even with nothing to show, with a short message. `NEVER` also hides the tutorial.
+- **Config.** NeoForge `ModConfigSpec`, file `config/remindme-client.toml`, edited in game with NeoForge's built-in config screen (Mods, Remind Me!, Config). Options so far: `loginScreen` (`ALWAYS`, `IF_CONTENT`, `NEVER`) and `showTutorial`. The reminder options in `core.model.Config` (toast duration, check interval) are added to the file when they are first used (M4 and M5). The config screen shows the mode names as written, because `LoginScreenMode` lives in `core` and cannot implement NeoForge's `TranslatableEnum`; the option's tooltip explains each value.
+
 ## Open questions (to settle in later milestones)
 
 - Exact `/remind` command syntax (M5).

@@ -99,12 +99,31 @@ class NotebookSessionTest {
     }
 
     @Test
-    void unchangedUpdateDoesNotWrite() {
+    void worldIsNewOnlyOnFirstJoin() {
+        session.open(WORLD_A);
+        assertTrue(session.isNewWorld());
+        session.close();
+        assertTrue(Files.exists(store.fileFor(WORLD_A)), "joining a new world records it, even with no notes");
+        assertFalse(session.isNewWorld());
+
+        session.open(WORLD_A);
+        assertFalse(session.isNewWorld());
+        assertEquals(LoadResult.Status.LOADED, session.status());
+    }
+
+    @Test
+    void unchangedUpdateDoesNotWrite() throws IOException {
+        session.open(WORLD_A);
+        session.close();
+        long sizeBefore = Files.size(store.fileFor(WORLD_A));
+        Files.writeString(store.fileFor(WORLD_A), "{\"goal\": \"hand edited\"}", StandardCharsets.UTF_8);
+
         session.open(WORLD_A);
         assertTrue(session.update(data -> data));
         assertTrue(session.update(data -> Notebook.add(data, "   ", NOW)));
         session.close();
-        assertFalse(Files.exists(store.fileFor(WORLD_A)));
+        assertEquals("{\"goal\": \"hand edited\"}", Files.readString(store.fileFor(WORLD_A), StandardCharsets.UTF_8));
+        assertTrue(sizeBefore > 0);
     }
 
     @Test
@@ -115,6 +134,7 @@ class NotebookSessionTest {
         session.open(WORLD_A);
         assertTrue(session.isOpen());
         assertFalse(session.canEdit());
+        assertFalse(session.isNewWorld());
         assertEquals(LoadResult.Status.FUTURE_VERSION, session.status());
         assertFalse(session.update(data -> Notebook.add(data, "would overwrite", NOW)));
         session.close();
