@@ -51,7 +51,7 @@ public final class NotebookSession {
     }
 
     /**
-     * True if this is the first time Remind Me! has seen the current world: there was no file for
+     * True if this is the first time Note to Self has seen the current world: there was no file for
      * it. A world whose damaged file was replaced by a fresh notebook does not count as new.
      */
     public boolean isNewWorld() {

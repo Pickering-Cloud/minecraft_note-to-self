@@ -36,6 +36,6 @@ public final class Guard {
      */
     public static void report(String what, Throwable error) {
         REPORTER.warnOnce(what + ":" + error.getClass().getName(),
-                "Remind Me! hit an error while " + what + " and skipped it", error);
+                "Note to Self hit an error while " + what + " and skipped it", error);
     }
 }

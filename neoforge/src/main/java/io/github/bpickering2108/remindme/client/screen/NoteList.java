@@ -19,7 +19,7 @@ final class NoteList extends ObjectSelectionList<NoteList.Entry> {
     private static final int MAX_ROW_WIDTH = 320;
     private static final long DOUBLE_CLICK_MS = 250;
     private static final String ELLIPSIS = "...";
-    private static final Component PINNED = Component.translatable("remindme.notebook.pinned")
+    private static final Component PINNED = Component.translatable("notetoself.notebook.pinned")
             .withStyle(ChatFormatting.GOLD);
 
     private final NotebookScreen screen;

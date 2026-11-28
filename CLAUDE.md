@@ -1,10 +1,10 @@
-# CLAUDE.md: Remind Me!
+# CLAUDE.md: Note to Self
 
 Read this file at the start of every session. Read `BRIEF.md`, `MILESTONES.md` and `ROADMAP.md` when you need detail.
 
 ## What this project is
 
-Remind Me! is a **client-side-only Minecraft mod**: a per-world notebook plus condition-based reminders, shown to the player on a "welcome back" screen when they join a world. It must work in any modpack with no mod-specific code. Automatic activity tracking is **v2** and is out of scope until v1.0 ships.
+Note to Self is a **client-side-only Minecraft mod**: a per-world notebook plus condition-based reminders, shown to the player on a "welcome back" screen when they join a world. It must work in any modpack with no mod-specific code. Automatic activity tracking is **v2** and is out of scope until v1.0 ships.
 
 ## Status
 
@@ -17,7 +17,7 @@ Update this section at the end of each milestone.
 - Known issues:
   - The build fails if the project folder name contains `!` (see `docs/decisions.md`). The local folder must be `Remind-Me`, not `Remind-Me!`.
   - The project lives in OneDrive. OneDrive can turn `build/` folders into read-only cloud placeholders, and Gradle then fails with "Unable to delete directory". Fix: delete `core/build` and `neoforge/build` and build again. Better: mark the `build` folders "Always keep on this device", or move the project out of OneDrive.
-  - M0 was tested in a real instance with only Remind Me! installed, not yet alongside a real modpack (M6 covers large packs).
+  - M0 was tested in a real instance with only Note to Self installed, not yet alongside a real modpack (M6 covers large packs).
 - Manual tests outstanding: M6 checklist in `docs/testing.md` (soak test, second large modpack, server safety, failure handling) and the multiplayer sections of the M4 and M5 checklists.
 - Pull requests: `gh` is not installed. Push the branch and give the author a compare link; the author opens and merges the PR.
 
@@ -36,7 +36,7 @@ Update this section at the end of each milestone.
 - Loader: NeoForge 21.1.267 (ModDevGradle 2.0.148, Gradle 9.2.1, from the official 1.21.1 MDK). Built against 21.1.267 but accepts any 21.1 build (`neo_version_range=[21.1.1,)`); after using a new NeoForge API, check `./gradlew :neoforge:compileJava -Pneo_version=21.1.1` still compiles.
 - Mappings: Mojang official, plus Parchment 2024.11.17 (build time only)
 - Java version: 21 (Gradle toolchain downloads it; Gradle itself runs on JDK 17+)
-- Mod ID and base package: `remindme`, `io.github.bpickering2108.remindme` (core code in `...remindme.core`)
+- Mod ID and base package: `notetoself`, `io.github.bpickering2108.remindme` (core code in `...remindme.core`; the Java package keeps the old name, see `docs/decisions.md`)
 - Licence: All Rights Reserved
 - Version: semantic versioning, `0.x.y` until the M7 release of `1.0.0`. Set in `gradle.properties` (`mod_version`). 0.9.0 is the public beta.
 - Client-side only: `@Mod(dist = Dist.CLIENT)` and client-side dependencies. `displayTest` does not exist in NeoForge 21.1, so do not add it.
@@ -51,7 +51,7 @@ Update this section at the end of each milestone.
 
 - Welcome screen: opens once per join when no other screen is open; cards from `core.login.LoginCards`, drawn generically via `CardView` and `CardListWidget`. Escape or Close dismisses; the notebook key opens the notebook. Pauses singleplayer.
 - Tutorial card on the first join of each new world (no file yet; the file is written on that join). "Don't show again" sets `showTutorial = false`.
-- Client config `config/remindme-client.toml`: `loginScreen`, `showTutorial`. Add reminder options when first used.
+- Client config `config/notetoself-client.toml`: `loginScreen`, `showTutorial`. Add reminder options when first used.
 
 ## Decided in M4 (details in `docs/decisions.md`)
 
@@ -92,7 +92,7 @@ The login screen is built from generic **cards** (goal, pinned note, fired remin
 - `ReminderState { lastFiredAt, lastMet, unseen }`
 - `Condition` sealed variants: `Inventory(item, minCount)` (tag if `item` starts with `#`), `Dimension(id)`, `Biome(id)`, `XpLevel(level)`, `Proximity(dimension, x, y, z, radius)`, `OnLogin`, plus `Unknown(type, rawJson)` for anything unreadable (kept, never matches).
 - `Config { loginScreen, toastDurationSeconds, checkIntervalTicks }`, filled by the adapter from NeoForge's `ModConfigSpec`.
-- Storage: `core.storage.WorldStore` (load, debounced `requestSave`, `flush`, `close`), files at `<game dir>/remindme/worlds/<key>.json`. Keys from `WorldKey.singleplayer(saveFolder)` and `WorldKey.multiplayer(address)`. Rules in `docs/decisions.md`.
+- Storage: `core.storage.WorldStore` (load, debounced `requestSave`, `flush`, `close`), files at `<game dir>/notetoself/worlds/<key>.json`. Keys from `WorldKey.singleplayer(saveFolder)` and `WorldKey.multiplayer(address)`. Rules in `docs/decisions.md`.
 
 Unknown or missing IDs (for example a removed mod) are data, not errors. Display them as "unknown item" and keep them.
 
@@ -101,7 +101,7 @@ Unknown or missing IDs (for example a removed mod) are data, not errors. Display
 Confirmed in M0. Run from the repository root.
 
 ```
-./gradlew build          # compile, test, produce neoforge/build/libs/remindme-<version>.jar
+./gradlew build          # compile, test, produce neoforge/build/libs/notetoself-<version>.jar
 ./gradlew test           # unit tests (core)
 ./gradlew runClient      # dev client (game folder: neoforge/run/)
 ```

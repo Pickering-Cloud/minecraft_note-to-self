@@ -44,7 +44,7 @@ final class ConditionEditScreen extends Screen {
         INVENTORY, DIMENSION, BIOME, XP_LEVEL, PROXIMITY, ON_LOGIN;
 
         Component label() {
-            return Component.translatable("remindme.condition.type." + name().toLowerCase(Locale.ROOT));
+            return Component.translatable("notetoself.condition.type." + name().toLowerCase(Locale.ROOT));
         }
     }
 
@@ -73,7 +73,7 @@ final class ConditionEditScreen extends Screen {
      * @param onDone  receives the finished condition; the editor then returns to {@code parent}
      */
     ConditionEditScreen(Screen parent, Condition initial, Consumer<Condition> onDone) {
-        super(Component.translatable(initial == null ? "remindme.condition.add" : "remindme.condition.edit"));
+        super(Component.translatable(initial == null ? "notetoself.condition.add" : "notetoself.condition.edit"));
         this.parent = parent;
         this.onDone = onDone;
         load(initial);
@@ -124,7 +124,7 @@ final class ConditionEditScreen extends Screen {
         addRenderableWidget(CycleButton.builder(Type::label)
                 .withValues(Arrays.asList(Type.values()))
                 .withInitialValue(type)
-                .create(left, row, contentWidth, BUTTON_HEIGHT, Component.translatable("remindme.condition.type"),
+                .create(left, row, contentWidth, BUTTON_HEIGHT, Component.translatable("notetoself.condition.type"),
                         (button, value) -> {
                             type = value;
                             rebuildWidgets();
@@ -132,17 +132,17 @@ final class ConditionEditScreen extends Screen {
         row += ROW + 4;
         row = switch (type) {
             case INVENTORY -> inventoryFields(left, row, contentWidth);
-            case DIMENSION -> idField(left, row, contentWidth, "remindme.condition.dimension", () -> dimension,
+            case DIMENSION -> idField(left, row, contentWidth, "notetoself.condition.dimension", () -> dimension,
                     value -> dimension = value, GameIds::dimensions);
-            case BIOME -> idField(left, row, contentWidth, "remindme.condition.biome", () -> biome,
+            case BIOME -> idField(left, row, contentWidth, "notetoself.condition.biome", () -> biome,
                     value -> biome = value, GameIds::biomes);
             case XP_LEVEL -> {
-                field(left, row, 80, "remindme.condition.level", level, value -> level = value, DIGITS);
+                field(left, row, 80, "notetoself.condition.level", level, value -> level = value, DIGITS);
                 yield row + ROW;
             }
             case PROXIMITY -> proximityFields(left, row, contentWidth);
             case ON_LOGIN -> {
-                labels.add(new Label(Component.translatable("remindme.condition.on_login.help"), left, row));
+                labels.add(new Label(Component.translatable("notetoself.condition.on_login.help"), left, row));
                 yield row + ROW;
             }
         };
@@ -160,23 +160,23 @@ final class ConditionEditScreen extends Screen {
     }
 
     private int inventoryFields(int left, int row, int contentWidth) {
-        int next = idField(left, row, contentWidth, "remindme.condition.item", () -> item, value -> item = value,
+        int next = idField(left, row, contentWidth, "notetoself.condition.item", () -> item, value -> item = value,
                 GameIds::itemsAndTags);
-        field(left, next, 80, "remindme.condition.count", count, value -> count = value, DIGITS);
+        field(left, next, 80, "notetoself.condition.count", count, value -> count = value, DIGITS);
         return next + ROW;
     }
 
     private int proximityFields(int left, int row, int contentWidth) {
-        int next = idField(left, row, contentWidth, "remindme.condition.dimension", () -> nearDimension,
+        int next = idField(left, row, contentWidth, "notetoself.condition.dimension", () -> nearDimension,
                 value -> nearDimension = value, GameIds::dimensions);
         int third = (contentWidth - 2 * GAP) / 3;
-        field(left, next, third, "remindme.condition.x", x, value -> x = value, COORDINATE);
-        field(left + third + GAP, next, third, "remindme.condition.y", y, value -> y = value, COORDINATE);
-        field(left + 2 * (third + GAP), next, third, "remindme.condition.z", z, value -> z = value, COORDINATE);
+        field(left, next, third, "notetoself.condition.x", x, value -> x = value, COORDINATE);
+        field(left + third + GAP, next, third, "notetoself.condition.y", y, value -> y = value, COORDINATE);
+        field(left + 2 * (third + GAP), next, third, "notetoself.condition.z", z, value -> z = value, COORDINATE);
         next += ROW;
-        field(left, next, 80, "remindme.condition.radius", radius, value -> radius = value, DIGITS);
+        field(left, next, 80, "notetoself.condition.radius", radius, value -> radius = value, DIGITS);
         int buttonX = left + 80 + GAP;
-        addRenderableWidget(Button.builder(Component.translatable("remindme.condition.use_position"), b -> {
+        addRenderableWidget(Button.builder(Component.translatable("notetoself.condition.use_position"), b -> {
             useCurrentPosition();
             rebuildWidgets();
         }).bounds(buttonX, next, left + contentWidth - buttonX, BUTTON_HEIGHT).build());
@@ -187,7 +187,7 @@ final class ConditionEditScreen extends Screen {
     private int idField(int left, int row, int contentWidth, String labelKey, Supplier<String> value,
             Consumer<String> setter, Supplier<List<GameIds.Choice>> choices) {
         field(left, row, contentWidth - CHOOSE_WIDTH - GAP, labelKey, value.get(), setter, text -> true);
-        addRenderableWidget(Button.builder(Component.translatable("remindme.condition.choose"),
+        addRenderableWidget(Button.builder(Component.translatable("notetoself.condition.choose"),
                 b -> Guard.run("opening a picker", () -> minecraft.setScreen(new PickerScreen(this,
                         Component.translatable(labelKey), choices.get(), value.get(), setter))))
                 .bounds(left + contentWidth - CHOOSE_WIDTH, row, CHOOSE_WIDTH, BUTTON_HEIGHT).build());

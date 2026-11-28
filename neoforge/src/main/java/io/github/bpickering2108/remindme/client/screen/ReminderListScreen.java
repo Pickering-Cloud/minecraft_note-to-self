@@ -49,7 +49,7 @@ public final class ReminderListScreen extends Screen {
     private Button rearmButton;
 
     public ReminderListScreen(Screen parent, NotebookSession session) {
-        super(Component.translatable("remindme.reminders.title"));
+        super(Component.translatable("notetoself.reminders.title"));
         this.parent = parent;
         this.session = session;
     }
@@ -66,12 +66,12 @@ public final class ReminderListScreen extends Screen {
         int step = buttonWidth + GAP;
         int row1 = footerTop + GAP;
         int row2 = row1 + BUTTON_HEIGHT + GAP;
-        newButton = button("remindme.reminders.new", x, row1, buttonWidth, this::newReminder);
-        editButton = button("remindme.reminders.edit", x + step, row1, buttonWidth, this::editSelected);
-        deleteButton = button("remindme.reminders.delete", x + 2 * step, row1, buttonWidth, this::deleteSelected);
-        enableButton = button("remindme.reminders.turn_off", x, row2, buttonWidth, this::toggleEnabled);
-        rearmButton = button("remindme.reminders.rearm", x + step, row2, buttonWidth, this::rearmSelected);
-        rearmButton.setTooltip(Tooltip.create(Component.translatable("remindme.reminders.rearm.tooltip")));
+        newButton = button("notetoself.reminders.new", x, row1, buttonWidth, this::newReminder);
+        editButton = button("notetoself.reminders.edit", x + step, row1, buttonWidth, this::editSelected);
+        deleteButton = button("notetoself.reminders.delete", x + 2 * step, row1, buttonWidth, this::deleteSelected);
+        enableButton = button("notetoself.reminders.turn_off", x, row2, buttonWidth, this::toggleEnabled);
+        rearmButton = button("notetoself.reminders.rearm", x + step, row2, buttonWidth, this::rearmSelected);
+        rearmButton.setTooltip(Tooltip.create(Component.translatable("notetoself.reminders.rearm.tooltip")));
         addRenderableWidget(Button.builder(CommonComponents.GUI_DONE, b -> onClose())
                 .bounds(x + 2 * step, row2, buttonWidth, BUTTON_HEIGHT).build());
 
@@ -93,7 +93,7 @@ public final class ReminderListScreen extends Screen {
             if (!session.canEdit()) {
                 graphics.drawCenteredString(font, Messages.unavailable(session), width / 2, middleY, 0xFFFF5555);
             } else if (list.size() == 0) {
-                graphics.drawCenteredString(font, Component.translatable("remindme.reminders.empty"),
+                graphics.drawCenteredString(font, Component.translatable("notetoself.reminders.empty"),
                         width / 2, middleY, 0xFFA0A0A0);
             }
         } catch (RuntimeException | LinkageError e) {
@@ -155,9 +155,9 @@ public final class ReminderListScreen extends Screen {
                     }
                     minecraft.setScreen(this);
                 },
-                Component.translatable("remindme.reminders.delete.title"),
-                Component.translatable("remindme.reminders.delete.message", preview),
-                Component.translatable("remindme.reminders.delete"),
+                Component.translatable("notetoself.reminders.delete.title"),
+                Component.translatable("notetoself.reminders.delete.message", preview),
+                Component.translatable("notetoself.reminders.delete"),
                 CommonComponents.GUI_CANCEL));
     }
 
@@ -203,7 +203,7 @@ public final class ReminderListScreen extends Screen {
         deleteButton.active = selected;
         enableButton.active = selected;
         enableButton.setMessage(Component.translatable(reminder != null && !reminder.enabled()
-                ? "remindme.reminders.turn_on" : "remindme.reminders.turn_off"));
+                ? "notetoself.reminders.turn_on" : "notetoself.reminders.turn_off"));
         rearmButton.active = selected && Reminders.canRearm(session.data(), reminder.id());
     }
 

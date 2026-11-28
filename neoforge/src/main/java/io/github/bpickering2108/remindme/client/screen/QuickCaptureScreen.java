@@ -27,7 +27,7 @@ public final class QuickCaptureScreen extends Screen {
     private EditBox box;
 
     public QuickCaptureScreen(NotebookSession session) {
-        super(Component.translatable("remindme.capture.title"));
+        super(Component.translatable("notetoself.capture.title"));
         this.session = session;
     }
 
@@ -37,7 +37,7 @@ public final class QuickCaptureScreen extends Screen {
         box = new EditBox(font, (width - boxWidth) / 2, height / 2 - BOX_HEIGHT / 2, boxWidth, BOX_HEIGHT, title);
         box.setMaxLength(MAX_LENGTH);
         box.setValue(text);
-        box.setHint(Component.translatable("remindme.capture.hint").withStyle(ChatFormatting.DARK_GRAY));
+        box.setHint(Component.translatable("notetoself.capture.hint").withStyle(ChatFormatting.DARK_GRAY));
         box.setEditable(session.canEdit());
         box.setResponder(value -> text = value);
         addRenderableWidget(box);
@@ -64,7 +64,7 @@ public final class QuickCaptureScreen extends Screen {
             int centre = width / 2;
             graphics.drawCenteredString(font, title, centre, box.getY() - font.lineHeight - 6, -1);
             Component help = session.canEdit()
-                    ? Component.translatable("remindme.capture.help")
+                    ? Component.translatable("notetoself.capture.help")
                     : Messages.unavailable(session);
             int colour = session.canEdit() ? 0xFFA0A0A0 : 0xFFFF5555;
             graphics.drawCenteredString(font, help, centre, box.getY() + BOX_HEIGHT + 6, colour);
@@ -83,7 +83,7 @@ public final class QuickCaptureScreen extends Screen {
         if (session.canEdit() && !Notebook.cleanNote(text).isEmpty()) {
             session.update(data -> Notebook.add(data, text, session.now()));
             if (minecraft.player != null) {
-                minecraft.player.displayClientMessage(Component.translatable("remindme.capture.saved"), true);
+                minecraft.player.displayClientMessage(Component.translatable("notetoself.capture.saved"), true);
             }
         }
         onClose();

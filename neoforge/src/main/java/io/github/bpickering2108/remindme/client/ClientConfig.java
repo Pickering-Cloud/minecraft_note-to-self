@@ -5,8 +5,8 @@ import io.github.bpickering2108.remindme.core.model.LoginScreenMode;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
- * The player's settings in {@code config/remindme-client.toml}, editable in game from Mods,
- * Remind Me!, Config.
+ * The player's settings in {@code config/notetoself-client.toml}, editable in game from Mods,
+ * Note to Self, Config.
  */
 public final class ClientConfig {
 

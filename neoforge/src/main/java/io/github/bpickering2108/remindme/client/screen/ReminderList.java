@@ -64,13 +64,13 @@ final class ReminderList extends ObjectSelectionList<ReminderList.Entry> {
 
     private static Component status(WorldData data, Reminder reminder, PlayerSnapshot player) {
         if (!reminder.enabled()) {
-            return Component.translatable("remindme.reminders.status.off").withStyle(ChatFormatting.DARK_GRAY);
+            return Component.translatable("notetoself.reminders.status.off").withStyle(ChatFormatting.DARK_GRAY);
         }
         if (Reminders.isSpent(data, reminder)) {
-            return Component.translatable("remindme.reminders.status.fired").withStyle(ChatFormatting.GREEN);
+            return Component.translatable("notetoself.reminders.status.fired").withStyle(ChatFormatting.GREEN);
         }
         boolean repeating = reminder.policy().mode() == FiringPolicy.Mode.REPEATING;
-        String key = repeating ? "remindme.reminders.status.repeats" : "remindme.reminders.status.waiting";
+        String key = repeating ? "notetoself.reminders.status.repeats" : "notetoself.reminders.status.waiting";
         ChatFormatting colour = repeating ? ChatFormatting.AQUA : ChatFormatting.YELLOW;
         Conditions.Progress progress = player == null ? null : Conditions.progress(reminder.conditions(), player);
         if (progress == null || progress.total() == 0) {

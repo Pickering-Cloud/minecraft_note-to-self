@@ -11,7 +11,7 @@ displayName="${mod_name}"
 authors="${mod_authors}"
 displayURL="https://github.com/Pickering-Cloud/minecraft_remind-me"
 # Shown in the Mods screen. Pixel art, so no blur (nearest-neighbour scaling).
-logoFile="remindme_logo.png"
+logoFile="notetoself_logo.png"
 logoBlur=false
 description='''
 A per-world notebook and condition-based reminders, shown on a "welcome back" screen when you join a world.

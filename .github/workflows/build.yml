@@ -35,7 +35,7 @@ jobs:
       - name: Upload mod jar
         uses: actions/upload-artifact@v4
         with:
-          name: remindme-jar
+          name: notetoself-jar
           path: neoforge/build/libs/*.jar
           if-no-files-found: error
 

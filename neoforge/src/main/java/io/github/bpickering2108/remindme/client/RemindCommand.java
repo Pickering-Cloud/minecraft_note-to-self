@@ -50,14 +50,14 @@ final class RemindCommand {
 
     static void register(RegisterClientCommandsEvent event) {
         Guard.run("registering /remind", () -> event.getDispatcher().register(Commands.literal("remind")
-                .then(idWithCount("item", suggest(GameIds::itemIds), GameIds::isItem, "remindme.command.remind.unknown_item",
+                .then(idWithCount("item", suggest(GameIds::itemIds), GameIds::isItem, "notetoself.command.remind.unknown_item",
                         (id, count) -> new Condition.Inventory(id, count)))
                 .then(idWithCount("tag", suggest(() -> GameIds.itemTags().map(TagKey::location)), GameIds::isItemTag,
-                        "remindme.command.remind.unknown_tag", (id, count) -> new Condition.Inventory("#" + id, count)))
+                        "notetoself.command.remind.unknown_tag", (id, count) -> new Condition.Inventory("#" + id, count)))
                 .then(id("dimension", suggest(GameIds::dimensionIds), GameIds::isDimension,
-                        "remindme.command.remind.unknown_dimension", Condition.Dimension::new))
+                        "notetoself.command.remind.unknown_dimension", Condition.Dimension::new))
                 .then(id("biome", suggest(GameIds::biomeIds), GameIds::isBiome,
-                        "remindme.command.remind.unknown_biome", Condition.Biome::new))
+                        "notetoself.command.remind.unknown_biome", Condition.Biome::new))
                 .then(Commands.literal("level")
                         .then(Commands.argument(NUMBER, IntegerArgumentType.integer(0, Reminders.MAX_NUMBER))
                                 .then(message(context -> new Condition.XpLevel(
@@ -130,7 +130,7 @@ final class RemindCommand {
     private static Condition here(CommandContext<CommandSourceStack> context) {
         Minecraft minecraft = Minecraft.getInstance();
         if (minecraft.player == null || minecraft.level == null) {
-            context.getSource().sendFailure(Component.translatable("remindme.notebook.no_world"));
+            context.getSource().sendFailure(Component.translatable("notetoself.notebook.no_world"));
             return null;
         }
         BlockPos position = minecraft.player.blockPosition();
@@ -147,7 +147,7 @@ final class RemindCommand {
         }
         String message = StringArgumentType.getString(context, MESSAGE);
         if (Reminders.cleanMessage(message).isEmpty()) {
-            source.sendFailure(Component.translatable("remindme.command.remind.empty"));
+            source.sendFailure(Component.translatable("notetoself.command.remind.empty"));
             return 0;
         }
         Condition condition;
@@ -155,7 +155,7 @@ final class RemindCommand {
             condition = factory.apply(context);
         } catch (RuntimeException | LinkageError e) {
             Guard.report("reading /remind", e);
-            source.sendFailure(Component.translatable("remindme.error.generic"));
+            source.sendFailure(Component.translatable("notetoself.error.generic"));
             return 0;
         }
         if (condition == null) {
@@ -165,10 +165,10 @@ final class RemindCommand {
         boolean saved = Guard.run("adding a reminder from /remind",
                 () -> session.update(data -> Reminders.add(data, message, conditions)));
         if (!saved) {
-            source.sendFailure(Component.translatable("remindme.error.generic"));
+            source.sendFailure(Component.translatable("notetoself.error.generic"));
             return 0;
         }
-        source.sendSuccess(() -> Component.translatable("remindme.command.remind.added",
+        source.sendSuccess(() -> Component.translatable("notetoself.command.remind.added",
                 Reminders.cleanMessage(message)), false);
         return 1;
     }

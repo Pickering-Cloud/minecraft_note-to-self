@@ -39,7 +39,7 @@ public final class WelcomeScreen extends Screen {
      * @param newWorld true on the first join of a world, which changes the title
      */
     public WelcomeScreen(NotebookSession session, List<Card> cards, boolean newWorld) {
-        super(Component.translatable(newWorld ? "remindme.welcome.title.new" : "remindme.welcome.title"));
+        super(Component.translatable(newWorld ? "notetoself.welcome.title.new" : "notetoself.welcome.title"));
         this.session = session;
         this.cards = List.copyOf(cards);
         this.hasOtherNotes = cards.stream().anyMatch(Card::collapsible);
@@ -58,18 +58,18 @@ public final class WelcomeScreen extends Screen {
         addRenderableWidget(list);
 
         List<Button> buttons = new ArrayList<>();
-        buttons.add(Button.builder(Component.translatable("remindme.welcome.open_notebook"),
+        buttons.add(Button.builder(Component.translatable("notetoself.welcome.open_notebook"),
                 b -> Guard.run("opening the notebook", this::openNotebook)).build());
         if (hasOtherNotes) {
             buttons.add(Button.builder(Component.translatable(
-                            expanded ? "remindme.welcome.other.hide" : "remindme.welcome.other.show"),
+                            expanded ? "notetoself.welcome.other.hide" : "notetoself.welcome.other.show"),
                     b -> Guard.run("showing other notes", this::toggleOtherNotes)).build());
         }
         if (hasTutorial) {
-            buttons.add(Button.builder(Component.translatable("remindme.welcome.tutorial.dismiss"),
+            buttons.add(Button.builder(Component.translatable("notetoself.welcome.tutorial.dismiss"),
                     b -> Guard.run("turning off the tutorial", this::disableTutorial)).build());
         }
-        buttons.add(Button.builder(Component.translatable("remindme.welcome.close"), b -> onClose()).build());
+        buttons.add(Button.builder(Component.translatable("notetoself.welcome.close"), b -> onClose()).build());
         layoutButtons(buttons, contentWidth, buttonsY);
     }
 
@@ -90,7 +90,7 @@ public final class WelcomeScreen extends Screen {
             super.render(graphics, mouseX, mouseY, partialTick);
             graphics.drawCenteredString(font, title, width / 2, TITLE_Y, -1);
             if (cards.isEmpty()) {
-                graphics.drawCenteredString(font, Component.translatable("remindme.welcome.empty"),
+                graphics.drawCenteredString(font, Component.translatable("notetoself.welcome.empty"),
                         width / 2, list.getY() + list.getHeight() / 2 - font.lineHeight / 2, 0xFFA0A0A0);
             }
         } catch (RuntimeException | LinkageError e) {

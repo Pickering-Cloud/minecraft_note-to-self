@@ -9,7 +9,7 @@ plugins {
     id 'org.gradle.toolchains.foojay-resolver-convention' version '1.0.0'
 }
 
-rootProject.name = 'remindme'
+rootProject.name = 'notetoself'
 
 // core: pure Java, no Minecraft or loader imports.
 include 'core'

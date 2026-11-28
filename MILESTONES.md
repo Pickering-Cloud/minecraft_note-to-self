@@ -1,4 +1,4 @@
-# Remind Me!: Milestones (v1.0)
+# Note to Self: Milestones (v1.0)
 
 Estimates assume Claude Code does most of the typing and the author playtests each milestone. "Weekend" means roughly one focused weekend. Realistic total to a releasable v1.0: **about 5 to 7 weekends**. A version the author can use personally exists after M5.
 

@@ -25,7 +25,7 @@ public final class ReminderToasts {
             return;
         }
         long millis = ClientConfig.toastDurationSeconds() * 1000L;
-        Component title = Component.translatable("remindme.toast.title");
+        Component title = Component.translatable("notetoself.toast.title");
         for (Reminder reminder : fired) {
             // A fresh ID per toast, so several reminders queue up instead of replacing each other.
             SystemToast.SystemToastId id = new SystemToast.SystemToastId(millis);

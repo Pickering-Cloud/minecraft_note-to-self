@@ -14,12 +14,12 @@ class RemindMeCoreTest {
 
     @Test
     void startupMessageIncludesVersion() {
-        assertEquals("Remind Me! 1.2.3 loaded (client-side only)", RemindMeCore.startupMessage("1.2.3"));
+        assertEquals("Note to Self 1.2.3 loaded (client-side only)", RemindMeCore.startupMessage("1.2.3"));
     }
 
     @Test
     void startupMessageToleratesMissingVersion() {
-        assertEquals("Remind Me! unknown version loaded (client-side only)", RemindMeCore.startupMessage(null));
-        assertEquals("Remind Me! unknown version loaded (client-side only)", RemindMeCore.startupMessage("  "));
+        assertEquals("Note to Self unknown version loaded (client-side only)", RemindMeCore.startupMessage(null));
+        assertEquals("Note to Self unknown version loaded (client-side only)", RemindMeCore.startupMessage("  "));
     }
 }

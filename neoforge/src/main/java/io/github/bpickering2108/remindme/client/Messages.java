@@ -13,14 +13,14 @@ public final class Messages {
     /** Explains why notes cannot be changed right now. */
     public static Component unavailable(NotebookSession session) {
         if (session == null) {
-            return Component.translatable("remindme.error.generic");
+            return Component.translatable("notetoself.error.generic");
         }
         if (!session.isOpen()) {
-            return Component.translatable("remindme.notebook.no_world");
+            return Component.translatable("notetoself.notebook.no_world");
         }
         if (session.status() == LoadResult.Status.FUTURE_VERSION) {
-            return Component.translatable("remindme.notebook.read_only.newer");
+            return Component.translatable("notetoself.notebook.read_only.newer");
         }
-        return Component.translatable("remindme.notebook.read_only.unreadable");
+        return Component.translatable("notetoself.notebook.read_only.unreadable");
     }
 }

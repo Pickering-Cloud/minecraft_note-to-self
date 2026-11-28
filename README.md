@@ -1,4 +1,4 @@
-# Remind Me!
+# Note to Self
 
 A client-side Minecraft mod that helps you remember what you were doing between sessions. Keep a notebook for each world, set reminders that trigger on in-game conditions, and see it all on a "welcome back" screen when you next join.
 
@@ -29,7 +29,7 @@ A client-side Minecraft mod that helps you remember what you were doing between 
 
 If you play big modpacks in bursts, you know the feeling: you load a world after two weeks away and have no idea what you were in the middle of. Vanilla has no notes, so people fall back on paper, a notes app or signs scattered around the base.
 
-Remind Me! keeps that information in the game, attached to the world it belongs to, and shows it to you when you need it.
+Note to Self keeps that information in the game, attached to the world it belongs to, and shows it to you when you need it.
 
 ## Features
 
@@ -93,7 +93,7 @@ No other mods are required. Only your client needs it.
 ## Installation
 
 1. Install NeoForge for Minecraft 1.21.1, or use a NeoForge 1.21.1 modpack.
-2. Download Remind Me! from CurseForge or Modrinth (or use your launcher's mod browser).
+2. Download Note to Self from CurseForge or Modrinth (or use your launcher's mod browser).
 3. Put the jar in your instance's `mods` folder.
 4. Launch the game.
 
@@ -119,11 +119,11 @@ No other mods are required. Only your client needs it.
 | `/remind here <radius> <message>` | Remind me when I come back within this many blocks of where I am standing |
 | `/remind login <message>` | Remind me the next time I join |
 
-Keys can be changed in Options, Controls, Key Binds, under "Remind Me!". `/remind` reminders fire once; use the Reminders screen for repeating reminders or several conditions.
+Keys can be changed in Options, Controls, Key Binds, under "Note to Self". `/remind` reminders fire once; use the Reminders screen for repeating reminders or several conditions.
 
 ## Settings
 
-In game: Mods, Remind Me!, Config. File: `config/remindme-client.toml`.
+In game: Mods, Note to Self, Config. File: `config/notetoself-client.toml`.
 
 | Setting | Default | Meaning |
 | --- | --- | --- |
@@ -135,16 +135,16 @@ In game: Mods, Remind Me!, Config. File: `config/remindme-client.toml`.
 ## Frequently asked questions
 
 **Does it need to be installed on the server?**
-No. Remind Me! is client-side only. Install it on your own game and it works on any server, including ones you don't control. Servers do not need it.
+No. Note to Self is client-side only. Install it on your own game and it works on any server, including ones you don't control. Servers do not need it.
 
 **Will it work in my modpack?**
 It is designed to work in any NeoForge 1.21.1 pack, with no mod-specific code, and is tested in All the Mods 10. Please [report](#reporting-bugs) any pack where it misbehaves.
 
 **Where are my notes stored?**
-In `remindme/worlds/` inside your game folder (the instance folder in most launchers), one JSON file per world or server. You can open them in a text editor; leave the world first, or your changes may be overwritten. The format is described in [docs/data-format.md](docs/data-format.md). Back up that folder to back up everything.
+In `notetoself/worlds/` inside your game folder (the instance folder in most launchers), one JSON file per world or server. You can open them in a text editor; leave the world first, or your changes may be overwritten. The format is described in [docs/data-format.md](docs/data-format.md). Back up that folder to back up everything.
 
 **What happens if I rename my world?**
-Renaming a world from the game's Edit World screen keeps its notes. Renaming or copying the world's folder by hand starts a fresh notebook; rename the matching file in `remindme/worlds/` (`sp-<folder name>.json`) to carry the notes over.
+Renaming a world from the game's Edit World screen keeps its notes. Renaming or copying the world's folder by hand starts a fresh notebook; rename the matching file in `notetoself/worlds/` (`sp-<folder name>.json`) to carry the notes over.
 
 **What if I delete a world, or a server changes address?**
 Deleting a world leaves its notes file behind, so nothing is lost by accident; delete the file yourself if you don't need it. A server is identified by the address you connect with, so a new address (or connecting by IP instead of name) starts a fresh notebook. Rename `mp-<old address>.json` to `mp-<new address>.json` to keep your notes.
@@ -160,20 +160,20 @@ Not yet. The code is structured so other loaders and versions can be added later
 
 ## Privacy
 
-Remind Me! makes **no network connections of any kind**: no telemetry, no analytics, no update checks, no cloud sync. Everything it stores stays in files on your computer.
+Note to Self makes **no network connections of any kind**: no telemetry, no analytics, no update checks, no cloud sync. Everything it stores stays in files on your computer.
 
 ## Reporting bugs
 
 Open an issue on [GitHub](https://github.com/Pickering-Cloud/minecraft_remind-me/issues) using the bug report form. It asks for:
 
-- Minecraft, NeoForge and Remind Me! versions.
+- Minecraft, NeoForge and Note to Self versions.
 - The modpack name and version, or your mod list.
 - What you did, what you expected and what happened.
 - Your `logs/latest.log` (and any crash report).
 
 ## Modpacks
 
-You are welcome to include Remind Me! in a modpack, public or private, without asking, as long as the jar is unchanged and obtained from the official CurseForge or Modrinth page (pack formats that download it from there are fine). See [LICENSE](LICENSE).
+You are welcome to include Note to Self in a modpack, public or private, without asking, as long as the jar is unchanged and obtained from the official CurseForge or Modrinth page (pack formats that download it from there are fine). See [LICENSE](LICENSE).
 
 ## Building from source
 
@@ -200,7 +200,7 @@ cd minecraft_remind-me
 
 The first build downloads and decompiles Minecraft, so it takes several minutes. Later builds are much faster.
 
-The mod jar is written to `neoforge/build/libs/remindme-<version>.jar`. The dev client's game folder, including logs and worlds, is `neoforge/run/`.
+The mod jar is written to `neoforge/build/libs/notetoself-<version>.jar`. The dev client's game folder, including logs and worlds, is `neoforge/run/`.
 
 ## Project structure
 
@@ -223,7 +223,7 @@ Changes are listed in [CHANGELOG.md](CHANGELOG.md). Ideas beyond v1 are in [ROAD
 
 Copyright (c) 2026 BPickering2108. All rights reserved, with permission to include the unmodified mod in modpacks. See [LICENSE](LICENSE).
 
-Remind Me! is not an official Minecraft product and is not approved by or associated with Mojang or Microsoft.
+Note to Self is not an official Minecraft product and is not approved by or associated with Mojang or Microsoft.
 
 ## Buy Me A Coffee
 

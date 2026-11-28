@@ -35,7 +35,7 @@ final class NoteEditScreen extends Screen {
      * @param noteId the note to edit, or null to write a new one
      */
     NoteEditScreen(Screen parent, NotebookSession session, String noteId) {
-        super(Component.translatable(noteId == null ? "remindme.edit.title.new" : "remindme.edit.title.edit"));
+        super(Component.translatable(noteId == null ? "notetoself.edit.title.new" : "notetoself.edit.title.edit"));
         this.parent = parent;
         this.session = session;
         this.noteId = noteId;
@@ -51,14 +51,14 @@ final class NoteEditScreen extends Screen {
         int editorHeight = Math.max(BUTTON_HEIGHT, buttonsY - EDITOR_TOP - GAP * 3);
 
         editor = new MultiLineEditBox(font, left, EDITOR_TOP, editorWidth, editorHeight,
-                Component.translatable("remindme.edit.placeholder"), title);
+                Component.translatable("notetoself.edit.placeholder"), title);
         editor.setCharacterLimit(Notebook.MAX_NOTE_LENGTH);
         editor.setValue(text);
         editor.setValueListener(this::onTextChanged);
         addRenderableWidget(editor);
 
         int buttonsX = (width - 2 * BUTTON_WIDTH - GAP) / 2;
-        saveButton = addRenderableWidget(Button.builder(Component.translatable("remindme.edit.save"),
+        saveButton = addRenderableWidget(Button.builder(Component.translatable("notetoself.edit.save"),
                         b -> Guard.run("saving a note", this::save))
                 .bounds(buttonsX, buttonsY, BUTTON_WIDTH, BUTTON_HEIGHT).build());
         addRenderableWidget(Button.builder(CommonComponents.GUI_CANCEL, b -> onClose())
@@ -76,7 +76,7 @@ final class NoteEditScreen extends Screen {
         try {
             super.render(graphics, mouseX, mouseY, partialTick);
             graphics.drawCenteredString(font, title, width / 2, 10, -1);
-            Component counter = Component.translatable("remindme.edit.counter", text.length(), Notebook.MAX_NOTE_LENGTH);
+            Component counter = Component.translatable("notetoself.edit.counter", text.length(), Notebook.MAX_NOTE_LENGTH);
             int right = editor.getX() + editor.getWidth();
             graphics.drawString(font, counter, right - font.width(counter), editor.getY() + editor.getHeight() + 2, 0xFFA0A0A0);
         } catch (RuntimeException | LinkageError e) {

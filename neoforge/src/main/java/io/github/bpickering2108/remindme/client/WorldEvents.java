@@ -23,13 +23,13 @@ final class WorldEvents {
             String key = CurrentWorld.key(Minecraft.getInstance());
             if (key == null) {
                 session.close();
-                RemindMeClient.LOGGER.warn("Remind Me! could not identify this world, so the notebook is unavailable");
+                RemindMeClient.LOGGER.warn("Note to Self could not identify this world, so the notebook is unavailable");
                 return;
             }
             ReminderChecker.reset();
             GameIds.clearCache();
             session.open(key);
-            RemindMeClient.LOGGER.info("Remind Me! loaded notes for {} ({})", key, session.status());
+            RemindMeClient.LOGGER.info("Note to Self loaded notes for {} ({})", key, session.status());
             LoginScreenTrigger.onJoined();
         });
     }

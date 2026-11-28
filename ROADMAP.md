@@ -1,4 +1,4 @@
-# Remind Me!: Roadmap (beyond v1.0)
+# Note to Self: Roadmap (beyond v1.0)
 
 This is the eventual plan. Nothing here is committed until v1.0 is released and used. Ideas land here first, not in the v1 scope.
 

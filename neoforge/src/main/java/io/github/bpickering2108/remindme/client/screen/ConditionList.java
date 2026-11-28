@@ -59,15 +59,15 @@ final class ConditionList extends ObjectSelectionList<ConditionList.Entry> {
             return Component.empty();
         }
         if (condition instanceof Condition.Unknown) {
-            return Component.translatable("remindme.condition.never").withStyle(ChatFormatting.DARK_GRAY);
+            return Component.translatable("notetoself.condition.never").withStyle(ChatFormatting.DARK_GRAY);
         }
         boolean met = Conditions.holds(condition, player);
-        MutableComponent status = Component.translatable(met ? "remindme.condition.met" : "remindme.condition.not_met")
+        MutableComponent status = Component.translatable(met ? "notetoself.condition.met" : "notetoself.condition.not_met")
                 .withStyle(met ? ChatFormatting.GREEN : ChatFormatting.RED);
         if (condition instanceof Condition.Inventory inventory) {
             int have = Conditions.inventoryCount(inventory, player);
             if (have >= 0) {
-                status.append(Component.translatable("remindme.condition.have", have,
+                status.append(Component.translatable("notetoself.condition.have", have,
                         Math.max(1, inventory.minCount())).withStyle(ChatFormatting.GRAY));
             }
         }

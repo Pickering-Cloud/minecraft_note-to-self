@@ -6,8 +6,8 @@ Text and settings for the CurseForge and Modrinth pages. Copy from here so both 
 
 | Setting | Value |
 | --- | --- |
-| Name | Remind Me! |
-| Slug | `remind-me` (or the closest free one) |
+| Name | Note to Self |
+| Slug | `note-to-self` (CurseForge may need `note-to-self-mod`; the old Bukkit plugin uses `notetoself`) |
 | Summary | A per-world notebook and condition-based reminders, shown on a "welcome back" screen when you join. Client-side only. |
 | Minecraft version | 1.21.1 |
 | Loader | NeoForge |
@@ -25,7 +25,7 @@ Paste everything between the lines below as the page description (both sites acc
 
 ---
 
-**Remind Me!** helps you remember what you were doing between sessions. Keep a notebook for each world, set reminders that trigger on in-game conditions, and see it all on a "welcome back" screen when you next join.
+**Note to Self** helps you remember what you were doing between sessions. Keep a notebook for each world, set reminders that trigger on in-game conditions, and see it all on a "welcome back" screen when you next join.
 
 Made for anyone who plays big modpacks in bursts and loads a world after two weeks away with no idea what they were in the middle of.
 
@@ -64,15 +64,15 @@ Install it on your own game. It works on any server, including ones you do not c
 
 - Built never to crash your game: if something goes wrong inside the mod, it logs the problem once and stops doing that one thing.
 - Saves are atomic, with a backup of the previous copy, and damaged files are set aside rather than deleted.
-- No network connections of any kind: no telemetry, no update checks. Your notes are plain JSON files in `remindme/worlds/` in your game folder.
+- No network connections of any kind: no telemetry, no update checks. Your notes are plain JSON files in `notetoself/worlds/` in your game folder.
 
 ### Modpacks
 
-You are welcome to include Remind Me! in your modpack without asking, as long as the jar is unchanged and comes from this page.
+You are welcome to include Note to Self in your modpack without asking, as long as the jar is unchanged and comes from this page.
 
 ### Beta
 
-This is a beta. Every planned feature is in; version 1.0.0 follows after more long-running testing. Please report problems with your Remind Me! and NeoForge versions, your modpack and your `logs/latest.log`.
+This is a beta. Every planned feature is in; version 1.0.0 follows after more long-running testing. Please report problems with your Note to Self and NeoForge versions, your modpack and your `logs/latest.log`.
 
 ---
 
@@ -88,7 +88,7 @@ First public beta.
 - Reminders with item, tag, dimension, biome, experience level, proximity and on-joining conditions; fire once or repeatedly with a cooldown.
 - Reminder list and editor with searchable pickers and live progress, plus `/remind` for quick reminders.
 - Welcome-back screen with fired reminders, goal and pinned notes, and a first-join tutorial.
-- Settings in Mods, Remind Me!, Config.
+- Settings in Mods, Note to Self, Config.
 - Client-side only; works with any NeoForge 21.1 build on Minecraft 1.21.1.
 
 ---

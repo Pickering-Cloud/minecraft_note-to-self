@@ -1,6 +1,6 @@
-# Remind Me!: Project Brief
+# Note to Self: Project Brief
 
-Working title: **Remind Me!**. Rename freely before release.
+Name: **Note to Self** (renamed from the working title "Remind Me!" before the first release, 2026-11-28).
 
 ## One-line summary
 

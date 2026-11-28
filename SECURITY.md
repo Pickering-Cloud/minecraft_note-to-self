@@ -2,7 +2,7 @@
 
 ## Supported versions
 
-Remind Me! is in early development and has no stable release yet. Security fixes are made on the `main` branch and included in the next release.
+Note to Self is in early development and has no stable release yet. Security fixes are made on the `main` branch and included in the next release.
 
 | Version | Supported |
 | --- | --- |

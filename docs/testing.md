@@ -1,6 +1,6 @@
 # Manual testing
 
-Code that touches Minecraft cannot be unit tested easily, so each milestone has a manual checklist here. Run it before marking the milestone done, and note the date, the Remind Me! version and the environment in the results table.
+Code that touches Minecraft cannot be unit tested easily, so each milestone has a manual checklist here. Run it before marking the milestone done, and note the date, the Note to Self version and the environment in the results table.
 
 Automated tests for `core` run with `./gradlew test`. Reports are written to `core/build/reports/tests/test/index.html`.
 
@@ -15,17 +15,17 @@ Automated tests for `core` run with `./gradlew test`. Reports are written to `co
 
 1. From the project root, run `./gradlew runClient`.
 2. Wait for the title screen.
-3. Expected: the log contains this line, with no errors from `remindme` before or after it:
-   `Remind Me! 0.1.0 loaded (client-side only)`
-4. Open Mods on the title screen. Expected: "Remind Me!" is listed with version 0.1.0, licence "All Rights Reserved", and the description from `neoforge.mods.toml`.
-5. Create a singleplayer world, join it, then quit. Expected: no errors or warnings mentioning `remindme`.
+3. Expected: the log contains this line, with no errors from `notetoself` before or after it:
+   `Note to Self 0.1.0 loaded (client-side only)`
+4. Open Mods on the title screen. Expected: "Note to Self" is listed with version 0.1.0, licence "All Rights Reserved", and the description from `neoforge.mods.toml`.
+5. Create a singleplayer world, join it, then quit. Expected: no errors or warnings mentioning `notetoself`.
 
 ### Real modpack instance
 
-1. Run `./gradlew build`, then copy `neoforge/build/libs/remindme-0.1.0.jar` into the `mods` folder of a NeoForge 1.21.1 modpack instance.
+1. Run `./gradlew build`, then copy `neoforge/build/libs/notetoself-0.1.0.jar` into the `mods` folder of a NeoForge 1.21.1 modpack instance.
 2. Launch the instance.
 3. Expected: the same log line as above appears in `logs/latest.log`, and the game reaches the title screen with no new errors.
-4. Join a singleplayer world. Expected: no errors mentioning `remindme`.
+4. Join a singleplayer world. Expected: no errors mentioning `notetoself`.
 
 ### Multiplayer (client-side only check)
 
@@ -38,7 +38,7 @@ Automated tests for `core` run with `./gradlew test`. Reports are written to `co
 | Date | Version | Environment | Result | Notes |
 | --- | --- | --- | --- | --- |
 | 2026-11-28 | 0.1.0 | Dev client | Pass | Reported by author |
-| 2026-11-28 | 0.1.0 | Real instance, Remind Me! only (1 mod) | Pass | Reported by author. No other mods installed, so not yet tried alongside a real modpack |
+| 2026-11-28 | 0.1.0 | Real instance, Note to Self only (1 mod) | Pass | Reported by author. No other mods installed, so not yet tried alongside a real modpack |
 | 2026-11-28 | 0.1.0 | Multiplayer server without the mod | Pass | Reported by author |
 
 ## M1: Data model and storage
@@ -60,12 +60,12 @@ Deferred to M2 (first in-game use of storage): confirm that Gson can read and wr
 
 Automated: `./gradlew build` runs 86 `core` tests, including `NotebookTest` (note operations) and `NotebookSessionTest` (opening, saving and read-only worlds).
 
-The rest needs the game. Use the dev client (`./gradlew runClient`) unless a step says otherwise. After each section, check `latest.log` for `WARN` or `ERROR` lines mentioning Remind Me! or `remindme`. There should be none.
+The rest needs the game. Use the dev client (`./gradlew runClient`) unless a step says otherwise. After each section, check `latest.log` for `WARN` or `ERROR` lines mentioning Note to Self or `notetoself`. There should be none.
 
 ### Keybinds
 
-1. Open Options, Controls, Key Binds. Expected: a "Remind Me!" category with "Open notebook" on N and "Quick note" on Shift + N.
-2. Join a singleplayer world. Expected: the log has a line like `Remind Me! loaded notes for sp-New%20World (NEW)`.
+1. Open Options, Controls, Key Binds. Expected: a "Note to Self" category with "Open notebook" on N and "Quick note" on Shift + N.
+2. Join a singleplayer world. Expected: the log has a line like `Note to Self loaded notes for sp-New%20World (NEW)`.
 3. Press N. Expected: the Notebook screen opens, the game pauses, the goal box is empty and the list says "No notes yet. Press New to write one."
 4. Close it with Escape. Hold Shift and press N. Expected: only the "Quick note" box opens (not the notebook), the game does not pause, and the box does not already contain an "N".
 5. Open chat (T) and press N while typing. Expected: an "n" appears in chat and the notebook does not open.
@@ -89,14 +89,14 @@ The rest needs the game. Use the dev client (`./gradlew runClient`) unless a ste
 
 ### Saving and reloading
 
-1. Leave the world (Save and Quit to Title). Open `neoforge/run/remindme/worlds/` and open the `sp-...json` file in a text editor. Expected: readable JSON containing `"schemaVersion": 1`, the goal and every note, with the order and pin state you set. This confirms Gson works inside the game (deferred from M1).
+1. Leave the world (Save and Quit to Title). Open `neoforge/run/notetoself/worlds/` and open the `sp-...json` file in a text editor. Expected: readable JSON containing `"schemaVersion": 1`, the goal and every note, with the order and pin state you set. This confirms Gson works inside the game (deferred from M1).
 2. Close the game completely, start it again and rejoin the world. Expected: the goal and all notes are back, in the same order and pin state.
 3. Create a second world and open the notebook. Expected: it is empty (notes are per world).
 4. Add a note, then close the game window directly (the X button, not Save and Quit) within a second or two. Restart and rejoin. Expected: the note is there.
 
 ### Multiplayer
 
-Use any NeoForge 1.21.1 or vanilla 1.21.1 server that does not have Remind Me! installed. A LAN world opened from a second instance also works, but LAN uses a new port each time, so its notes do not carry over between sessions (known limit).
+Use any NeoForge 1.21.1 or vanilla 1.21.1 server that does not have Note to Self installed. A LAN world opened from a second instance also works, but LAN uses a new port each time, so its notes do not carry over between sessions (known limit).
 
 1. Join the server, add a note with N and another with `/note`. Leave, rejoin. Expected: both notes are there. The file is `mp-<address>.json`.
 2. Restart the game and rejoin. Expected: the notes are still there.
@@ -122,14 +122,14 @@ Use any NeoForge 1.21.1 or vanilla 1.21.1 server that does not have Remind Me! i
 
 Automated: `./gradlew build` runs 94 `core` tests, including `LoginCardsTest` (which cards appear, their order and when the screen opens) and the new-world tests in `NotebookSessionTest`.
 
-Use the dev client. Settings are in Mods, Remind Me!, Config (file: `neoforge/run/config/remindme-client.toml`). Start with the defaults: Welcome screen `IF_CONTENT`, Show tutorial on. After each section, check `latest.log` for `WARN` or `ERROR` lines mentioning Remind Me! or `remindme`.
+Use the dev client. Settings are in Mods, Note to Self, Config (file: `neoforge/run/config/notetoself-client.toml`). Start with the defaults: Welcome screen `IF_CONTENT`, Show tutorial on. After each section, check `latest.log` for `WARN` or `ERROR` lines mentioning Note to Self or `notetoself`.
 
 ### First join and tutorial
 
-1. Create a new singleplayer world. Expected: once the terrain has loaded, a "Welcome" screen opens with one green card, "Getting started with Remind Me!". Its text names your actual keys (N and Shift + N by default). The game is paused.
+1. Create a new singleplayer world. Expected: once the terrain has loaded, a "Welcome" screen opens with one green card, "Getting started with Note to Self". Its text names your actual keys (N and Shift + N by default). The game is paused.
 2. Press Escape. Expected: the screen closes and you can play normally.
 3. Leave and rejoin the same world without adding anything. Expected: no welcome screen (nothing to show, and the tutorial only shows once per world).
-4. Check `neoforge/run/remindme/worlds/`. Expected: the world has a file even though it has no notes. This is how the mod remembers it has seen the world.
+4. Check `neoforge/run/notetoself/worlds/`. Expected: the world has a file even though it has no notes. This is how the mod remembers it has seen the world.
 
 ### Rejoin with content
 
@@ -155,7 +155,7 @@ Use the dev client. Settings are in Mods, Remind Me!, Config (file: `neoforge/ru
 
 ### Multiplayer
 
-1. Join a server without the mod for the first time (or one whose `mp-...json` you have deleted). Expected: the tutorial appears, as it is a new world for Remind Me!.
+1. Join a server without the mod for the first time (or one whose `mp-...json` you have deleted). Expected: the tutorial appears, as it is a new world for Note to Self.
 2. Add a goal, leave and rejoin. Expected: the welcome screen shows the goal. The game does not pause on a server (normal for multiplayer).
 
 ### Other screens on join
@@ -174,11 +174,11 @@ Use the dev client. Settings are in Mods, Remind Me!, Config (file: `neoforge/ru
 
 Automated: `./gradlew build` runs 128 `core` tests. `ConditionsTest` covers every condition type; `ReminderEngineTest` covers edge detection, one-shot and repeating firing, cooldowns (including a clock going backwards), on-login reminders, unseen flags and fired state surviving a save and reload.
 
-M4 has no screen for creating reminders yet (that is M5), so these tests add reminders by editing the world file. Use the dev client. Leave the world (back to the title screen) before every edit, or your change is overwritten. World files are in `neoforge/run/remindme/worlds/`; the format is in `docs/data-format.md`. After each section, check `latest.log` for `WARN` or `ERROR` lines mentioning Remind Me! or `remindme`.
+M4 has no screen for creating reminders yet (that is M5), so these tests add reminders by editing the world file. Use the dev client. Leave the world (back to the title screen) before every edit, or your change is overwritten. World files are in `neoforge/run/notetoself/worlds/`; the format is in `docs/data-format.md`. After each section, check `latest.log` for `WARN` or `ERROR` lines mentioning Note to Self or `notetoself`.
 
 ### Diamond pickaxe example
 
-1. Create a creative singleplayer world called `Reminders`, join it once, then leave. Open `neoforge/run/remindme/worlds/sp-Reminders.json` and replace `"reminders": []` with:
+1. Create a creative singleplayer world called `Reminders`, join it once, then leave. Open `neoforge/run/notetoself/worlds/sp-Reminders.json` and replace `"reminders": []` with:
 
    ```json
    "reminders": [
@@ -194,7 +194,7 @@ M4 has no screen for creating reminders yet (that is M5), so these tests add rem
 
 2. Join the world. Expected: no toast (you have no diamonds).
 3. Take 2 diamonds from the creative inventory. Expected: no toast.
-4. Take a third diamond (3 or more in total, in any slots). Expected: within a second, a toast in the top right titled "Remind Me!" saying "Craft a diamond pickaxe". It stays for about 5 seconds.
+4. Take a third diamond (3 or more in total, in any slots). Expected: within a second, a toast in the top right titled "Note to Self" saying "Craft a diamond pickaxe". It stays for about 5 seconds.
 5. Drop the diamonds and pick them up again. Expected: no second toast (one-shot).
 6. Leave the world and open the file. Expected: `firedState` has a `pickaxe` entry with a `lastFiredAt` time, `"lastMet": true` and `"unseen": false`.
 
@@ -231,7 +231,7 @@ Leave the world before each step and replace the reminder list with one reminder
 
 ### Settings
 
-1. In Mods, Remind Me!, Config, set Reminder toast duration to 15. Fire a reminder. Expected: the toast stays for about 15 seconds.
+1. In Mods, Note to Self, Config, set Reminder toast duration to 15. Fire a reminder. Expected: the toast stays for about 15 seconds.
 2. Set Reminder check interval to 200 (10 seconds). With the XP reminder, run `/xp add @s 5 levels`. Expected: the toast can take up to 10 seconds. With the diamond reminder (re-armed by deleting its `firedState` entry), picking up the third diamond still shows the toast at once, because inventory changes are checked straight away.
 3. Set both back to the defaults (5 and 20).
 
@@ -251,7 +251,7 @@ Leave the world before each step and replace the reminder list with one reminder
 
 Automated: `./gradlew build` runs 150 `core` tests, including `IdsTest` (short IDs), progress in `ConditionsTest`, `RemindersTest` (saving, validation, deleting, turning on and off, re-arming) and the fired-reminder card in `LoginCardsTest`.
 
-Use the dev client, ideally with at least one content mod installed as well (for modded items, tags, dimensions and biomes). Settings are at their defaults. After each section, check `latest.log` for `WARN` or `ERROR` lines mentioning Remind Me! or `remindme`.
+Use the dev client, ideally with at least one content mod installed as well (for modded items, tags, dimensions and biomes). Settings are at their defaults. After each section, check `latest.log` for `WARN` or `ERROR` lines mentioning Note to Self or `notetoself`.
 
 ### Reminder list and editor
 
@@ -279,7 +279,7 @@ Create one reminder per type (or several conditions on one reminder) and check t
 
 ### Firing, toasts and the welcome screen
 
-1. With the diamond reminder, collect 3 diamonds. Expected: a "Remind Me!" toast with the message. The list now shows "[Fired]".
+1. With the diamond reminder, collect 3 diamonds. Expected: a "Note to Self" toast with the message. The list now shows "[Fired]".
 2. Select it and press Re-arm. Expected: "[Waiting]" again. Drop the diamonds and pick them up. Expected: the toast again.
 3. Create a repeating reminder: set Fires to "Every time" (a cooldown box appears; set it to 1 minute) with "In a dimension: the Nether". Expected: it shows as "[Repeats]" and behaves as in the M4 cooldown test.
 4. Press Turn off on a reminder. Expected: "[Off]", greyed message, and it no longer fires. Press Turn on while its conditions are true (for a repeating reminder). Expected: it fires at the next check.
@@ -326,7 +326,7 @@ Automated: `./gradlew build` runs 150 `core` tests.
 ### Soak test (needed for 1.0.0)
 
 1. Play your real world with the release jar for at least a week, using notes and reminders normally.
-2. At the end of each session, search `logs/latest.log` (and older logs in `logs/`, which are gzipped) for `remindme` and `Remind Me!`. Expected: only the start-up line (`Remind Me! 0.9.0 loaded`) and the "loaded notes for ..." lines; no `WARN` or `ERROR` lines from the mod.
+2. At the end of each session, search `logs/latest.log` (and older logs in `logs/`, which are gzipped) for `notetoself` and `Note to Self`. Expected: only the start-up line (`Note to Self 0.9.0 loaded`) and the "loaded notes for ..." lines; no `WARN` or `ERROR` lines from the mod.
 3. Note any slowdown, odd behaviour or lost notes.
 
 ### Second large modpack
@@ -348,7 +348,7 @@ Automated: `./gradlew build` runs 150 `core` tests.
 ### Failure handling
 
 1. With the dev client, close the game while a world is open (the window's close button). Reopen and rejoin. Expected: notes are intact.
-2. Make the world's file in `remindme/worlds/` read-only in Windows (Properties, Read-only), join, add a note and leave. Expected: no crash; one warning in the log about saving; the note is not saved. Clear Read-only afterwards.
+2. Make the world's file in `notetoself/worlds/` read-only in Windows (Properties, Read-only), join, add a note and leave. Expected: no crash; one warning in the log about saving; the note is not saved. Clear Read-only afterwards.
 
 ### Results
 
