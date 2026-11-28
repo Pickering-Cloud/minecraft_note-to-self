@@ -38,7 +38,7 @@ Automated tests for `core` run with `./gradlew test`. Reports are written to `co
 | Date | Version | Environment | Result | Notes |
 | --- | --- | --- | --- | --- |
 | 2026-11-28 | 0.1.0 | Dev client | Pass | Reported by author |
-| 2026-11-28 | 0.1.0 | Real modpack | Pass | Reported by author |
+| 2026-11-28 | 0.1.0 | Real instance, Remind Me! only (1 mod) | Pass | Reported by author. No other mods installed, so not yet tried alongside a real modpack |
 | 2026-11-28 | 0.1.0 | Multiplayer server without the mod | Pass | Reported by author |
 
 ## M1: Data model and storage

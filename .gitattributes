@@ -3,3 +3,9 @@
 # are changed when only line endings change.
 src/generated/**/.cache/* text eol=lf
 src/generated/**/*.json text eol=lf
+
+# The Gradle wrapper script runs on Linux in CI, so it must keep LF line
+# endings. The Windows batch file keeps CRLF.
+gradlew text eol=lf
+*.sh text eol=lf
+*.bat text eol=crlf
