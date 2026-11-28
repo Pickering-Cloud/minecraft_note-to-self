@@ -4,11 +4,16 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import io.github.bpickering2108.remindme.core.model.Condition;
+import io.github.bpickering2108.remindme.core.model.FiringPolicy;
 import io.github.bpickering2108.remindme.core.model.LoginScreenMode;
 import io.github.bpickering2108.remindme.core.model.Note;
+import io.github.bpickering2108.remindme.core.model.Reminder;
+import io.github.bpickering2108.remindme.core.model.ReminderState;
 import io.github.bpickering2108.remindme.core.model.WorldData;
 import java.time.Instant;
 import java.util.List;
+import java.util.Map;
 import org.junit.jupiter.api.Test;
 
 class LoginCardsTest {
@@ -86,5 +91,21 @@ class LoginCardsTest {
         Card card = new Card(Card.Kind.GOAL, null, null);
         assertEquals("", card.text());
         assertEquals(List.of(), card.items());
+    }
+
+    @Test
+    void unseenFiredRemindersComeAfterTheTutorialAndOpenTheScreen() {
+        List<Condition> login = List.of(new Condition.OnLogin());
+        WorldData data = WorldData.empty().withGoal("goal").withReminders(List.of(
+                new Reminder("seen", "Already seen", login, FiringPolicy.ONE_SHOT, true),
+                new Reminder("fired", "Check the farm", login, FiringPolicy.ONE_SHOT, true),
+                new Reminder("idle", "Never fired", login, FiringPolicy.ONE_SHOT, true)))
+                .withFiredState(Map.of(
+                        "seen", new ReminderState(T, true, false),
+                        "fired", new ReminderState(T, true, true)));
+        List<Card> cards = LoginCards.build(data, true);
+        assertEquals(List.of(Card.Kind.TUTORIAL, Card.Kind.FIRED_REMINDER, Card.Kind.GOAL), kinds(cards));
+        assertEquals("Check the farm", cards.get(1).text());
+        assertTrue(LoginCards.shouldShow(LoginScreenMode.IF_CONTENT, LoginCards.build(data.withGoal(""), false)));
     }
 }
