@@ -3,6 +3,7 @@ package io.github.bpickering2108.remindme.client.screen;
 import io.github.bpickering2108.remindme.client.GameIds;
 import io.github.bpickering2108.remindme.client.Guard;
 import io.github.bpickering2108.remindme.core.model.Condition;
+import io.github.bpickering2108.remindme.core.reminder.Ids;
 import io.github.bpickering2108.remindme.core.reminder.Reminders;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -244,12 +245,13 @@ final class ConditionEditScreen extends Screen {
         return switch (type) {
             case INVENTORY -> {
                 Integer amount = number(count, 1, Reminders.MAX_NUMBER);
-                String id = item.strip();
+                // Saved in full form, so "stick" is stored as "minecraft:stick".
+                String id = Ids.full(item);
                 boolean valid = id.startsWith("#") ? isId(id.substring(1)) : isId(id);
                 yield valid && amount != null ? new Condition.Inventory(id, amount) : null;
             }
-            case DIMENSION -> isId(dimension.strip()) ? new Condition.Dimension(dimension.strip()) : null;
-            case BIOME -> isId(biome.strip()) ? new Condition.Biome(biome.strip()) : null;
+            case DIMENSION -> isId(Ids.full(dimension)) ? new Condition.Dimension(Ids.full(dimension)) : null;
+            case BIOME -> isId(Ids.full(biome)) ? new Condition.Biome(Ids.full(biome)) : null;
             case XP_LEVEL -> {
                 Integer value = number(level, 0, Reminders.MAX_NUMBER);
                 yield value == null ? null : new Condition.XpLevel(value);
@@ -264,7 +266,7 @@ final class ConditionEditScreen extends Screen {
         Integer py = number(y, -MAX_COORDINATE, MAX_COORDINATE);
         Integer pz = number(z, -MAX_COORDINATE, MAX_COORDINATE);
         Integer r = number(radius, 1, Reminders.MAX_NUMBER);
-        String id = nearDimension.strip();
+        String id = Ids.full(nearDimension);
         if (px == null || py == null || pz == null || r == null || !isId(id)) {
             return null;
         }

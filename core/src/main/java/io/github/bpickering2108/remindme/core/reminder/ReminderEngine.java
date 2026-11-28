@@ -121,14 +121,20 @@ public final class ReminderEngine {
     public static Set<String> referencedTags(WorldData data) {
         Set<String> tags = new LinkedHashSet<>();
         for (Reminder reminder : data.reminders()) {
-            if (!reminder.enabled()) {
-                continue;
+            if (reminder.enabled()) {
+                tags.addAll(tagsIn(reminder.conditions()));
             }
-            for (Condition condition : reminder.conditions()) {
-                if (condition instanceof Condition.Inventory inventory && inventory.isTag()
-                        && inventory.item().length() > 1) {
-                    tags.add(inventory.item().substring(1));
-                }
+        }
+        return tags;
+    }
+
+    /** Item tags (without the {@code #}, in full form) used by some conditions. */
+    public static Set<String> tagsIn(List<Condition> conditions) {
+        Set<String> tags = new LinkedHashSet<>();
+        for (Condition condition : conditions) {
+            String item = condition instanceof Condition.Inventory inventory ? Ids.full(inventory.item()) : "";
+            if (item.startsWith("#") && item.length() > 1) {
+                tags.add(item.substring(1));
             }
         }
         return tags;

@@ -252,4 +252,11 @@ class ReminderEngineTest {
         WorldData data = check(with(pickaxe()), RICH, T0, 1).withReminders(List.of());
         assertEquals(Map.of(), data.normalised().firedState());
     }
+
+    @Test
+    void shorthandTagsAreCountedUnderTheirFullId() {
+        Reminder logs = new Reminder("logs", "x", List.of(new Condition.Inventory("#logs", 1)), FiringPolicy.ONE_SHOT,
+                true);
+        assertEquals(Set.of("minecraft:logs"), ReminderEngine.referencedTags(with(logs)));
+    }
 }
