@@ -27,11 +27,13 @@ final class WorldEvents {
             }
             session.open(key);
             RemindMeClient.LOGGER.info("Remind Me! loaded notes for {} ({})", key, session.status());
+            LoginScreenTrigger.onJoined();
         });
     }
 
     static void onLoggingOut(ClientPlayerNetworkEvent.LoggingOut event) {
         Guard.run("saving notes on leaving the world", () -> {
+            LoginScreenTrigger.onLeft();
             NotebookSession session = ClientState.session();
             if (session != null) {
                 session.close();
