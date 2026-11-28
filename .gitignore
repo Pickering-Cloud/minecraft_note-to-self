@@ -1,0 +1,71 @@
+# Remind Me! .gitignore
+# Keep build output, IDE state, local game runs and secrets out of the repository.
+
+### Gradle ###
+.gradle/
+build/
+!gradle/wrapper/gradle-wrapper.jar
+!**/src/**/build/
+.kotlin/
+
+### Java ###
+*.class
+hs_err_pid*.log
+replay_pid*.log
+
+### IntelliJ IDEA ###
+.idea/
+*.iws
+*.iml
+*.ipr
+out/
+!**/src/**/out/
+.run/
+
+### Eclipse ###
+.apt_generated
+.classpath
+.eclipse/
+.factorypath
+.project
+.settings/
+.springBeans
+.sts4-cache
+bin/
+!**/src/**/bin/
+
+### VS Code ###
+.vscode/
+
+### Minecraft modding ###
+# Dev client and server game directories (worlds, logs, options, crash reports).
+run/
+run-*/
+!**/src/**/run/
+**/src/generated/**/.cache/
+# Local maven publishing output.
+repo/
+!**/src/**/repo/
+logs/
+crash-reports/
+*.log
+
+### Claude Code local settings ###
+.claude/settings.local.json
+
+### Secrets (never commit) ###
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.jks
+gradle-local.properties
+secrets.properties
+
+### Operating systems ###
+.DS_Store
+Thumbs.db
+desktop.ini
+ehthumbs.db
+*~

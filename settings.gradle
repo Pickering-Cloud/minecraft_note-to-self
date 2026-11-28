@@ -1,0 +1,17 @@
+pluginManagement {
+    repositories {
+        gradlePluginPortal()
+    }
+}
+
+plugins {
+    // Downloads a matching JDK (21) for compilation if one is not installed locally.
+    id 'org.gradle.toolchains.foojay-resolver-convention' version '1.0.0'
+}
+
+rootProject.name = 'remindme'
+
+// core: pure Java, no Minecraft or loader imports.
+include 'core'
+// neoforge: thin loader adapter that ships as the mod jar.
+include 'neoforge'

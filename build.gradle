@@ -1,0 +1,15 @@
+// Settings shared by every module. Module-specific configuration lives in core/ and neoforge/.
+subprojects {
+    group = mod_group_id
+    version = mod_version
+
+    plugins.withType(JavaPlugin).configureEach {
+        // Mojang ships Java 21 to players in 1.21.1, so every module targets Java 21.
+        java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+        tasks.withType(JavaCompile).configureEach {
+            options.encoding = 'UTF-8'
+            options.release = 21
+        }
+    }
+}

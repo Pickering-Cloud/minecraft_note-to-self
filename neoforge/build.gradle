@@ -1,0 +1,79 @@
+// NeoForge adapter: events, screens, keybinds, commands, snapshot builder.
+// Based on the official NeoForge MDK for 1.21.1 (ModDevGradle).
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.148'
+    id 'idea'
+}
+
+evaluationDependsOn(':core')
+def coreMain = project(':core').sourceSets.main
+
+base {
+    archivesName = mod_id
+}
+
+neoForge {
+    version = project.neo_version
+
+    parchment {
+        mappingsVersion = project.parchment_mappings_version
+        minecraftVersion = project.parchment_minecraft_version
+    }
+
+    runs {
+        client {
+            client()
+        }
+
+        configureEach {
+            systemProperty 'forge.logging.markers', 'REGISTRIES'
+            logLevel = org.slf4j.event.Level.DEBUG
+        }
+    }
+
+    mods {
+        "${mod_id}" {
+            // Both source sets form one mod, so core classes are visible in the dev client.
+            sourceSet(sourceSets.main)
+            sourceSet(coreMain)
+        }
+    }
+}
+
+dependencies {
+    implementation project(':core')
+}
+
+// Ship core's classes inside the single mod jar. No separate library jar is needed.
+tasks.named('jar', Jar) {
+    from(coreMain.output)
+}
+
+// Expand gradle.properties values into neoforge.mods.toml.
+var generateModMetadata = tasks.register('generateModMetadata', ProcessResources) {
+    var replaceProperties = [
+            minecraft_version      : minecraft_version,
+            minecraft_version_range: minecraft_version_range,
+            neo_version            : neo_version,
+            loader_version_range   : loader_version_range,
+            mod_id                 : mod_id,
+            mod_name               : mod_name,
+            mod_license            : mod_license,
+            mod_version            : mod_version,
+            mod_authors            : mod_authors,
+    ]
+    inputs.properties replaceProperties
+    expand replaceProperties
+    from 'src/main/templates'
+    into 'build/generated/sources/modMetadata'
+}
+sourceSets.main.resources.srcDir generateModMetadata
+neoForge.ideSyncTask generateModMetadata
+
+idea {
+    module {
+        downloadSources = true
+        downloadJavadoc = true
+    }
+}

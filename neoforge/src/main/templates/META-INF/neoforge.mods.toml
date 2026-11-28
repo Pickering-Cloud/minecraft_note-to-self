@@ -1,0 +1,33 @@
+# Mod metadata for NeoForge. Placeholder values are filled from gradle.properties at build time.
+modLoader="javafml"
+loaderVersion="${loader_version_range}"
+license="${mod_license}"
+issueTrackerURL="https://github.com/BPickering2108/minecraft_remind-me/issues"
+
+[[mods]]
+modId="${mod_id}"
+version="${mod_version}"
+displayName="${mod_name}"
+authors="${mod_authors}"
+displayURL="https://github.com/BPickering2108/minecraft_remind-me"
+description='''
+A per-world notebook and condition-based reminders, shown on a "welcome back" screen when you join a world.
+Client-side only: it does not need to be installed on the server.
+'''
+# Client-side only. The entry point uses dist = Dist.CLIENT, and the mod registers no network
+# payloads, so NeoForge never requires it on the server. (The old displayTest key no longer exists
+# in NeoForge 21.1; see docs/decisions.md.)
+
+[[dependencies.${mod_id}]]
+    modId="neoforge"
+    type="required"
+    versionRange="[${neo_version},)"
+    ordering="NONE"
+    side="CLIENT"
+
+[[dependencies.${mod_id}]]
+    modId="minecraft"
+    type="required"
+    versionRange="${minecraft_version_range}"
+    ordering="NONE"
+    side="CLIENT"
