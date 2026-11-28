@@ -35,7 +35,7 @@ Update this section at the end of each milestone.
 ## Decided in M0 (details and reasons in `docs/decisions.md`)
 
 - Minecraft version: 1.21.1
-- Loader: NeoForge 21.1.267 (ModDevGradle 2.0.148, Gradle 9.2.1, from the official 1.21.1 MDK)
+- Loader: NeoForge 21.1.267 (ModDevGradle 2.0.148, Gradle 9.2.1, from the official 1.21.1 MDK). Built against 21.1.267 but accepts any 21.1 build (`neo_version_range=[21.1.1,)`); after using a new NeoForge API, check `./gradlew :neoforge:compileJava -Pneo_version=21.1.1` still compiles.
 - Mappings: Mojang official, plus Parchment 2024.11.17 (build time only)
 - Java version: 21 (Gradle toolchain downloads it; Gradle itself runs on JDK 17+)
 - Mod ID and base package: `remindme`, `io.github.bpickering2108.remindme` (core code in `...remindme.core`)

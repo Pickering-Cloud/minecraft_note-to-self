@@ -36,6 +36,7 @@ The format is based on [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.
 
 ### Fixed
 
+- The mod required NeoForge 21.1.267 or newer, so it would not load in modpacks on older builds (for example All the Mods 10 on 21.1.266). It now accepts any NeoForge 21.1 build.
 - An item, tag, dimension or biome ID typed without a namespace (for example `stick`) was accepted but never matched. Such IDs now mean `minecraft:` as in the rest of the game, and are saved in full.
 
 - CI failed on Linux because the Gradle wrapper script had Windows line endings.

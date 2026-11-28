@@ -21,7 +21,7 @@ Client-side only: it does not need to be installed on the server.
 [[dependencies.${mod_id}]]
     modId="neoforge"
     type="required"
-    versionRange="[${neo_version},)"
+    versionRange="${neo_version_range}"
     ordering="NONE"
     side="CLIENT"
 
