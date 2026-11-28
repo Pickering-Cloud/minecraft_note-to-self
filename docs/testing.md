@@ -167,5 +167,5 @@ Use the dev client. Settings are in Mods, Remind Me!, Config (file: `neoforge/ru
 | Date | Version | Environment | Result | Notes |
 | --- | --- | --- | --- | --- |
 | 2026-11-28 | 0.1.0 | `./gradlew build` on Windows 11, JDK 21 | Pass (94 tests) | Run by Claude Code |
-| | 0.1.0 | Dev client, singleplayer | Not yet run | |
-| | 0.1.0 | Multiplayer server without the mod | Not yet run | |
+| 2026-11-28 | 0.1.0 | Dev client, singleplayer | Pass | Reported by author |
+| 2026-11-28 | 0.1.0 | Multiplayer server without the mod | Pass | Reported by author |
