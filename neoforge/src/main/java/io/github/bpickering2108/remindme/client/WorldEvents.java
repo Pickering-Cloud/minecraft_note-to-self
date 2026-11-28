@@ -1,6 +1,7 @@
 package io.github.bpickering2108.remindme.client;
 
 import io.github.bpickering2108.remindme.RemindMeClient;
+import io.github.bpickering2108.remindme.client.reminder.ReminderChecker;
 import io.github.bpickering2108.remindme.core.notebook.NotebookSession;
 import io.github.bpickering2108.remindme.core.storage.WorldStore;
 import net.minecraft.client.Minecraft;
@@ -25,6 +26,7 @@ final class WorldEvents {
                 RemindMeClient.LOGGER.warn("Remind Me! could not identify this world, so the notebook is unavailable");
                 return;
             }
+            ReminderChecker.reset();
             session.open(key);
             RemindMeClient.LOGGER.info("Remind Me! loaded notes for {} ({})", key, session.status());
             LoginScreenTrigger.onJoined();
@@ -34,6 +36,7 @@ final class WorldEvents {
     static void onLoggingOut(ClientPlayerNetworkEvent.LoggingOut event) {
         Guard.run("saving notes on leaving the world", () -> {
             LoginScreenTrigger.onLeft();
+            ReminderChecker.reset();
             NotebookSession session = ClientState.session();
             if (session != null) {
                 session.close();

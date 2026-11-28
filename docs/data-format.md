@@ -77,12 +77,12 @@ To move a notebook to another world (for example after renaming a save folder or
 
 | `type` | Fields | Holds when |
 | --- | --- | --- |
-| `inventory` | `item`, `minCount` | The player has at least `minCount` of the item. An `item` starting with `#` is an item tag, for example `#c:gems/diamond`. |
+| `inventory` | `item`, `minCount` | The player has at least `minCount` of the item (a count below 1 means at least 1), counting the main inventory, hotbar, armour and offhand but not the contents of shulker boxes, bundles or backpacks. An `item` starting with `#` is an item tag, for example `#c:gems/diamond`. |
 | `dimension` | `dimension` | The player is in the dimension, for example `minecraft:the_nether`. |
 | `biome` | `biome` | The player is in the biome, for example `minecraft:plains`. |
 | `xpLevel` | `level` | The player's level is at least `level`. |
-| `proximity` | `dimension`, `x`, `y`, `z`, `radius` | The player is within `radius` blocks of the position, in that dimension. |
-| `onLogin` | none | The player joins the world. |
+| `proximity` | `dimension`, `x`, `y`, `z`, `radius` | The player is within `radius` blocks (straight-line distance) of the centre of that block, in that dimension. |
+| `onLogin` | none | The player joins the world. With `oneShot` this means the next join; with `repeating`, every join. |
 
 IDs from mods that are no longer installed are kept and simply never match. A condition with an unknown `type`, or with fields of the wrong kind, is kept exactly as written and never matches.
 

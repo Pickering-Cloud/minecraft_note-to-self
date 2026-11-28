@@ -98,6 +98,26 @@ Further details, decided while implementing:
 - **"Only if something to show"** (`IF_CONTENT`, the default) counts the tutorial, the goal and pinned notes. Unpinned notes alone do not open the screen. `ALWAYS` opens it even with nothing to show, with a short message. `NEVER` also hides the tutorial.
 - **Config.** NeoForge `ModConfigSpec`, file `config/remindme-client.toml`, edited in game with NeoForge's built-in config screen (Mods, Remind Me!, Config). Options so far: `loginScreen` (`ALWAYS`, `IF_CONTENT`, `NEVER`) and `showTutorial`. The reminder options in `core.model.Config` (toast duration, check interval) are added to the file when they are first used (M4 and M5). The config screen shows the mode names as written, because `LoginScreenMode` lives in `core` and cannot implement NeoForge's `TranslatableEnum`; the option's tooltip explains each value.
 
+## M4: Reminder engine (2026-11-28)
+
+Agreed with the author before implementation:
+
+| Decision | Value | Reason |
+| --- | --- | --- |
+| Cooldown | A repeating reminder whose conditions become true during its cooldown skips that transition. It fires on the next false-to-true transition after the cooldown. | Predictable: staying somewhere never fires a reminder on its own. |
+| Proximity | Straight-line (sphere) distance from the player's feet to the centre of the saved block, in the same dimension | What "within R blocks" says. Mining far below a base is not near it. |
+
+Further details, decided while implementing:
+
+- **Edge detection.** A reminder fires when its conditions go from not met to met. Whether they were met at the last check (`lastMet`) is saved with the world, so leaving while they hold and rejoining does not fire again. A reminder with no conditions, or with an unknown condition, never fires.
+- **One-shot** reminders fire once and then never again until re-armed (re-arming arrives with the editor in M5). **Repeating** reminders use real time for the cooldown, saved as `lastFiredAt`, so it carries across sessions. If the clock goes backwards past `lastFiredAt`, the cooldown counts as over, so a reminder cannot get stuck.
+- **On login** holds only during the login check, so with the default one-shot policy it means "next time I join", and with a repeating policy "every time I join". It combines with other conditions, for example "on login and in the Nether".
+- **Inventory** counts the main inventory, hotbar, armour and offhand. Items inside shulker boxes, bundles or backpacks are not counted. A count below 1 means at least 1. Tags are only counted when a reminder uses them.
+- **When checks run.** The login check runs when the welcome screen would open: the player is in the world and no screen is open, so the server has sent the inventory. After that, a check runs when the client inventory's change counter moves (at most every 5 ticks), and otherwise every `checkIntervalTicks` (default 20, once a second). While nothing is due a tick costs a couple of integer comparisons, and no snapshot is built while there are no enabled reminders. Some inventory changes do not move the counter (for example a stack shrinking in place); the regular check catches those.
+- **Delivery.** Each fired reminder shows a vanilla-style system toast titled "Remind Me!" for `toastDurationSeconds` (default 5, scaled by the game's Notification Time option), and is then marked as seen. Toasts queue, so several reminders firing at once are all shown. M5 adds welcome-screen cards for reminders that fire at login.
+- **Read-only worlds.** If a world's file could not be loaded safely (newer version or unreadable), reminders are not checked, because their state could not be saved.
+- **Config.** `toastDurationSeconds` (1 to 30) and `checkIntervalTicks` (5 to 200) are now in `config/remindme-client.toml` and the in-game config screen.
+
 ## Open questions (to settle in later milestones)
 
 - Exact `/remind` command syntax (M5).

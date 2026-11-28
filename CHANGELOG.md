@@ -25,6 +25,8 @@ The format is based on [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.
 - Welcome-back screen on joining a world, built from cards: current goal, pinned notes, and the other notes (collapsed). Close it with Escape or Close, or press the notebook key to go straight to the notebook.
 - Tutorial card on the first join of each new world, with a "Don't show again" button.
 - Client config (`config/remindme-client.toml`, also in Mods, Remind Me!, Config): when the welcome screen appears (always, only if there is something to show, or never) and whether to show the tutorial.
+- Reminders now fire in game. Conditions are checked when the inventory changes and once a second, and a reminder fires when its conditions become true: once for one-shot reminders, or at most once per cooldown for repeating ones. Each one shows a toast. There is no screen to create reminders yet; they can be added to the world file by hand (see `docs/data-format.md`).
+- Config options for the reminder toast duration and the reminder check interval.
 - Notes and the goal load when joining a world and save automatically after each change, on leaving the world and on closing the game. Singleplayer worlds and multiplayer servers each have their own notebook.
 
 ### Fixed

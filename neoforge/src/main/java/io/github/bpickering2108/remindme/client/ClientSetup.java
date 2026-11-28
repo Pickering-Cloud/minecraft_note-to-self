@@ -1,5 +1,6 @@
 package io.github.bpickering2108.remindme.client;
 
+import io.github.bpickering2108.remindme.client.reminder.ReminderChecker;
 import io.github.bpickering2108.remindme.core.notebook.NotebookSession;
 import io.github.bpickering2108.remindme.core.storage.WorldStore;
 import java.nio.file.Path;
@@ -30,6 +31,7 @@ public final class ClientSetup {
         modBus.addListener(KeyBindings::register);
         NeoForge.EVENT_BUS.addListener(KeyBindings::onClientTick);
         NeoForge.EVENT_BUS.addListener(LoginScreenTrigger::onClientTick);
+        NeoForge.EVENT_BUS.addListener(ReminderChecker::onClientTick);
         NeoForge.EVENT_BUS.addListener(NoteCommand::register);
         NeoForge.EVENT_BUS.addListener(WorldEvents::onLoggingIn);
         NeoForge.EVENT_BUS.addListener(WorldEvents::onLoggingOut);

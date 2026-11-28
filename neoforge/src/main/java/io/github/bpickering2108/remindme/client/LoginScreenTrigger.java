@@ -1,18 +1,22 @@
 package io.github.bpickering2108.remindme.client;
 
+import io.github.bpickering2108.remindme.client.reminder.ReminderChecker;
+import io.github.bpickering2108.remindme.client.reminder.ReminderToasts;
 import io.github.bpickering2108.remindme.client.screen.WelcomeScreen;
 import io.github.bpickering2108.remindme.core.login.Card;
 import io.github.bpickering2108.remindme.core.login.LoginCards;
 import io.github.bpickering2108.remindme.core.model.Config;
+import io.github.bpickering2108.remindme.core.model.Reminder;
 import io.github.bpickering2108.remindme.core.notebook.NotebookSession;
 import java.util.List;
 import net.minecraft.client.Minecraft;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 
 /**
- * Opens the welcome-back screen once per join. Joining a world first shows the terrain loading
- * screen, and other mods may open their own screens, so the welcome screen waits until the player
- * is in the world with no screen open.
+ * Runs the login reminder check and opens the welcome-back screen, once per join. Joining a world
+ * first shows the terrain loading screen, and other mods may open their own screens, so both wait
+ * until the player is in the world with no screen open. By then the server has sent the inventory,
+ * so the login check sees what the player is really carrying.
  */
 final class LoginScreenTrigger {
 
@@ -39,7 +43,13 @@ final class LoginScreenTrigger {
             return;
         }
         pending = false;
+        Guard.run("checking reminders on joining", () -> loginCheck(minecraft));
         Guard.run("opening the welcome-back screen", () -> show(minecraft));
+    }
+
+    private static void loginCheck(Minecraft minecraft) {
+        List<Reminder> fired = ReminderChecker.loginCheck(minecraft);
+        ReminderToasts.show(minecraft, fired, true);
     }
 
     private static void show(Minecraft minecraft) {

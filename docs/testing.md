@@ -169,3 +169,80 @@ Use the dev client. Settings are in Mods, Remind Me!, Config (file: `neoforge/ru
 | 2026-11-28 | 0.1.0 | `./gradlew build` on Windows 11, JDK 21 | Pass (94 tests) | Run by Claude Code |
 | 2026-11-28 | 0.1.0 | Dev client, singleplayer | Pass | Reported by author |
 | 2026-11-28 | 0.1.0 | Multiplayer server without the mod | Pass | Reported by author |
+
+## M4: Reminder engine
+
+Automated: `./gradlew build` runs 128 `core` tests. `ConditionsTest` covers every condition type; `ReminderEngineTest` covers edge detection, one-shot and repeating firing, cooldowns (including a clock going backwards), on-login reminders, unseen flags and fired state surviving a save and reload.
+
+M4 has no screen for creating reminders yet (that is M5), so these tests add reminders by editing the world file. Use the dev client. Leave the world (back to the title screen) before every edit, or your change is overwritten. World files are in `neoforge/run/remindme/worlds/`; the format is in `docs/data-format.md`. After each section, check `latest.log` for `WARN` or `ERROR` lines mentioning Remind Me! or `remindme`.
+
+### Diamond pickaxe example
+
+1. Create a creative singleplayer world called `Reminders`, join it once, then leave. Open `neoforge/run/remindme/worlds/sp-Reminders.json` and replace `"reminders": []` with:
+
+   ```json
+   "reminders": [
+     {
+       "id": "pickaxe",
+       "message": "Craft a diamond pickaxe",
+       "conditions": [ { "type": "inventory", "item": "minecraft:diamond", "minCount": 3 } ],
+       "policy": { "mode": "oneShot", "cooldownSeconds": 0 },
+       "enabled": true
+     }
+   ]
+   ```
+
+2. Join the world. Expected: no toast (you have no diamonds).
+3. Take 2 diamonds from the creative inventory. Expected: no toast.
+4. Take a third diamond (3 or more in total, in any slots). Expected: within a second, a toast in the top right titled "Remind Me!" saying "Craft a diamond pickaxe". It stays for about 5 seconds.
+5. Drop the diamonds and pick them up again. Expected: no second toast (one-shot).
+6. Leave the world and open the file. Expected: `firedState` has a `pickaxe` entry with a `lastFiredAt` time, `"lastMet": true` and `"unseen": false`.
+
+### Repeating, cooldown and rejoining
+
+1. Leave the world and add a second reminder to the list:
+
+   ```json
+   {
+     "id": "nether",
+     "message": "Bring flint and steel",
+     "conditions": [ { "type": "dimension", "dimension": "minecraft:the_nether" } ],
+     "policy": { "mode": "repeating", "cooldownSeconds": 60 },
+     "enabled": true
+   }
+   ```
+
+2. Join, then go to the Nether (for example `/execute in minecraft:the_nether run tp @s ~ 100 ~`). Expected: one toast, "Bring flint and steel". Staying in the Nether shows no more toasts.
+3. Within a minute, return to the Overworld and go back to the Nether. Expected: no toast (still in the cooldown).
+4. Wait until a minute has passed since the toast, return to the Overworld and go back to the Nether. Expected: a toast.
+5. While in the Nether, leave the world and rejoin. Expected: no toast on joining (you were already in the Nether when you left).
+
+### Other condition types
+
+Leave the world before each step and replace the reminder list with one reminder of that type (use the shape above with a new `id`; `"mode": "repeating"` with `"cooldownSeconds": 0` lets you repeat a test).
+
+1. Item tag: `{ "type": "inventory", "item": "#minecraft:logs", "minCount": 5 }`. Expected: a toast once you carry 5 logs in total, of any mix of wood types.
+2. Biome: `{ "type": "biome", "biome": "minecraft:desert" }`. Expected: a toast on walking or teleporting into a desert.
+3. XP level: `{ "type": "xpLevel", "level": 5 }`. Expected: a toast after `/xp add @s 5 levels`.
+4. Proximity: stand somewhere, press F3 and note the block position (`Block:` line), then use `{ "type": "proximity", "dimension": "minecraft:overworld", "x": X, "y": Y, "z": Z, "radius": 8 }`. Join, fly more than 8 blocks away (including straight up), then come back. Expected: a toast when you come back within 8 blocks, not when you are directly above but further than 8 blocks.
+5. On login, one-shot: `{ "type": "onLogin" }` with `"mode": "oneShot"`. Expected: a toast just after joining (shown over the welcome screen, if it opens), and no toast on the next join.
+6. On login, repeating: the same with `"mode": "repeating"` and `"cooldownSeconds": 0`. Expected: a toast on every join.
+7. Removed mod: `{ "type": "inventory", "item": "removedmod:widget", "minCount": 1 }` together with an unknown type `{ "type": "future" }` in a second reminder. Expected: no toast, no errors in the log, and both reminders still in the file after leaving.
+
+### Settings
+
+1. In Mods, Remind Me!, Config, set Reminder toast duration to 15. Fire a reminder. Expected: the toast stays for about 15 seconds.
+2. Set Reminder check interval to 200 (10 seconds). With the XP reminder, run `/xp add @s 5 levels`. Expected: the toast can take up to 10 seconds. With the diamond reminder (re-armed by deleting its `firedState` entry), picking up the third diamond still shows the toast at once, because inventory changes are checked straight away.
+3. Set both back to the defaults (5 and 20).
+
+### Multiplayer
+
+1. Join a server without the mod, leave, add the diamond reminder to its `mp-...json` file, and rejoin. Collect 3 diamonds. Expected: the toast, as in singleplayer.
+
+### Results
+
+| Date | Version | Environment | Result | Notes |
+| --- | --- | --- | --- | --- |
+| 2026-11-28 | 0.1.0 | `./gradlew build` on Windows 11, JDK 21 | Pass (128 tests) | Run by Claude Code |
+| | 0.1.0 | Dev client, singleplayer | Not yet run | |
+| | 0.1.0 | Multiplayer server without the mod | Not yet run | |
