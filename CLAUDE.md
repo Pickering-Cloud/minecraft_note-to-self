@@ -10,15 +10,15 @@ Remind Me! is a **client-side-only Minecraft mod**: a per-world notebook plus co
 
 Update this section at the end of each milestone.
 
-- Current milestone: M2 (not started)
-- M0: PR #1 merged; manual tests passed on 2026-11-28 (results in `docs/testing.md`). CI was red because `gradlew` had CRLF line endings; fixed on branch `m0-results`. Done once that branch's CI is green.
-- M1: PR #2 merged; 66 core tests pass locally; no manual tests. Done once CI is green.
-- Last completed milestone: none until CI passes (then M1; tag `m0-done` and `m1-done`)
+- Current milestone: M2 (code complete on branch `m2-notebook`; 86 core tests pass and the jar builds locally; untested in game; awaiting the author's manual tests, review and CI)
+- M0 and M1: done (tags `m0-done`, `m1-done` on `874b397`).
+- Last completed milestone: M1
 - Known issues:
   - The build fails if the project folder name contains `!` (see `docs/decisions.md`). The local folder must be `Remind-Me`, not `Remind-Me!`.
   - The project lives in OneDrive. OneDrive can turn `build/` folders into read-only cloud placeholders, and Gradle then fails with "Unable to delete directory". Fix: delete `core/build` and `neoforge/build` and build again. Better: mark the `build` folders "Always keep on this device", or move the project out of OneDrive.
-  - Gson reflection on the model records is unit tested on a plain JVM but not yet inside the game (check in M2).
-- Manual tests outstanding: none.
+  - Gson reflection on the model records is unit tested on a plain JVM but not yet inside the game (covered by the M2 manual tests).
+  - M0 was tested in a real instance with only Remind Me! installed, not yet alongside a real modpack (M6 covers large packs).
+- Manual tests outstanding: M2 checklist in `docs/testing.md` (keybinds, notes, quick capture and `/note`, saving and reloading, multiplayer, robustness).
 - Pull requests: `gh` is not installed. Push the branch and give the author a compare link; the author opens and merges the PR.
 
 ## Locked decisions
@@ -40,6 +40,12 @@ Update this section at the end of each milestone.
 - Licence: All Rights Reserved
 - Version: semantic versioning, `0.x.y` until the M7 release of `1.0.0`. Set in `gradle.properties` (`mod_version`).
 - Client-side only: `@Mod(dist = Dist.CLIENT)` and client-side dependencies. `displayTest` does not exist in NeoForge 21.1, so do not add it.
+
+## Decided in M2 (details in `docs/decisions.md`)
+
+- Keybinds: N opens the notebook, Shift+N opens quick capture (both `KeyConflictContext.IN_GAME`).
+- Notebook screen plus a separate full-size editor screen. Note operations live in `core.notebook.Notebook`; the open world's data lives in `core.notebook.NotebookSession`, which the adapter opens on login and closes on logout and shutdown.
+- Text limits: note 4000, goal 200 (one line), quick capture 256.
 
 ## Architecture
 

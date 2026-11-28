@@ -19,5 +19,13 @@ The format is based on [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.
 - Data model for notes, the current goal, reminders (inventory, dimension, biome, XP level, proximity and on-login conditions) and their firing state.
 - Per-world storage as versioned, human-readable JSON in `<game dir>/remindme/worlds/`, with atomic, debounced saves, a `.bak` of the previous file, recovery from damaged files and a migration framework. Not yet connected to the game.
 - `docs/data-format.md` describing the storage format.
+- Notebook screen (default key N): current goal, list of notes, and buttons to create, edit, delete (with confirmation), pin and reorder notes. Notes are edited in a full-size multi-line editor.
+- Quick note box (default key Shift+N): type a line and press Enter to save it.
+- `/note <text>` client command that adds a note to the current world.
+- Notes and the goal load when joining a world and save automatically after each change, on leaving the world and on closing the game. Singleplayer worlds and multiplayer servers each have their own notebook.
+
+### Fixed
+
+- CI failed on Linux because the Gradle wrapper script had Windows line endings.
 
 [Unreleased]: https://github.com/BPickering2108/minecraft_remind-me/commits/main

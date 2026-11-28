@@ -60,6 +60,26 @@ Further details, decided while implementing:
 - **Logging from core.** `core` has no logging library. It reports through a small `Reporter` interface that the adapter implements with the loader's logger, and warnings are de-duplicated per cause.
 - **Gson.** Compiled against 2.10.1, the version Minecraft 1.21.1 ships (from its version manifest). `compileOnly` in `core`, so it is never bundled.
 
+## M2: Notebook UI and capture (2026-11-28)
+
+Agreed with the author before implementation:
+
+| Decision | Value | Reason |
+| --- | --- | --- |
+| Default keybinds | N opens the notebook, Shift+N opens quick capture | Easy to remember, and N is unused in vanilla. Both are in a "Remind Me!" category in Controls and only work in game (`KeyConflictContext.IN_GAME`), so typing N in chat or a text box does nothing. NeoForge fires the plain N binding only when no modifier binding matches, so Shift+N does not also open the notebook. In a big pack N may clash with another mod; Controls shows the clash and the player can rebind. |
+| Editing | Notebook screen with the goal box, the note list and buttons; a separate full-size editor screen for one note | Simple, and works at small window sizes, large GUI scales and with long text. |
+
+Further details, decided while implementing:
+
+- **Order and pins.** The list shows notes in the player's order (`order` field). Pinned notes are marked "[Pinned]" but not moved; pinning only affects the login screen (M3). After any change, `order` is renumbered `0, 1, 2, ...`.
+- **Text limits.** Notes are cut at 4000 characters, the goal at 200, quick capture at 256 (the chat limit, matching `/note`). Text is trimmed and line breaks are stored as `\n`. The goal is a single line. Blank notes are never saved. No format change: the limits are applied when text is entered, and longer text in a hand-edited file is kept as is until that note is edited.
+- **Saving.** Every change goes through `NotebookSession`, which schedules a debounced save (500 ms). The session is flushed when leaving a world and when the game shuts down (`GameShuttingDownEvent`), so closing the window does not lose recent edits. The goal is saved as it is typed.
+- **Read-only worlds.** When the world's file could not be safely loaded (newer schema version, or unreadable), the notebook shows a red message, all editing is disabled and `/note` is refused. Nothing is written for that world in that session.
+- **Pausing.** The notebook and editor pause a singleplayer game, like other menus. Quick capture does not, like the chat box.
+- **`/note`.** A NeoForge client command, so it works on servers without the mod. If a server has its own `/note` command, the client command takes priority while Remind Me! is installed.
+- **Delete** asks for confirmation; there is no undo.
+- **Cancel or Escape in the editor** discards unsaved changes without asking.
+
 ## Open questions (to settle in later milestones)
 
 - Exact `/remind` command syntax (M5).

@@ -55,3 +55,65 @@ Deferred to M2 (first in-game use of storage): confirm that Gson can read and wr
 | Date | Version | Environment | Result | Notes |
 | --- | --- | --- | --- | --- |
 | 2026-11-28 | 0.1.0 | `./gradlew build` on Windows 11, JDK 21 | Pass (66 tests) | Run by Claude Code |
+
+## M2: Notebook UI and capture
+
+Automated: `./gradlew build` runs 86 `core` tests, including `NotebookTest` (note operations) and `NotebookSessionTest` (opening, saving and read-only worlds).
+
+The rest needs the game. Use the dev client (`./gradlew runClient`) unless a step says otherwise. After each section, check `latest.log` for `WARN` or `ERROR` lines mentioning Remind Me! or `remindme`. There should be none.
+
+### Keybinds
+
+1. Open Options, Controls, Key Binds. Expected: a "Remind Me!" category with "Open notebook" on N and "Quick note" on Shift + N.
+2. Join a singleplayer world. Expected: the log has a line like `Remind Me! loaded notes for sp-New%20World (NEW)`.
+3. Press N. Expected: the Notebook screen opens, the game pauses, the goal box is empty and the list says "No notes yet. Press New to write one."
+4. Close it with Escape. Hold Shift and press N. Expected: only the "Quick note" box opens (not the notebook), the game does not pause, and the box does not already contain an "N".
+5. Open chat (T) and press N while typing. Expected: an "n" appears in chat and the notebook does not open.
+
+### Notes
+
+1. In the notebook, press New. Type three lines of text and press Save. Expected: back in the notebook, the note shows its first line followed by "...".
+2. Add two more notes. Select the third one and press Move up twice. Expected: it is now first. Move up is disabled for the top note and Move down for the bottom note.
+3. Select a note and press Pin. Expected: it shows a gold "[Pinned]" label and the button now says Unpin. Press Unpin. Expected: the label goes.
+4. Double-click a note. Expected: the editor opens with the full text. Change it and press Cancel. Expected: the note is unchanged. Edit it again, change it, press Save. Expected: the change is shown.
+5. In the editor, delete all the text. Expected: Save is greyed out.
+6. Select a note and press Delete. Expected: a confirmation screen that quotes the note. Press Cancel: the note stays. Press Delete again and confirm: it is removed.
+7. Type a goal in "Current goal". Close and reopen the notebook. Expected: the goal is still there.
+
+### Quick capture and `/note`
+
+1. Press Shift + N, type `quick test` and press Enter. Expected: the box closes and "Note saved" appears above the hotbar. The note is at the bottom of the notebook list.
+2. Press Shift + N, type something, press Escape. Expected: nothing is saved.
+3. In chat, type `/note command test` and press Enter. Expected: chat shows "Note saved" and the note is in the notebook.
+4. Type `/note` with no text. Expected: a normal "incomplete command" error, and no crash.
+
+### Saving and reloading
+
+1. Leave the world (Save and Quit to Title). Open `neoforge/run/remindme/worlds/` and open the `sp-...json` file in a text editor. Expected: readable JSON containing `"schemaVersion": 1`, the goal and every note, with the order and pin state you set. This confirms Gson works inside the game (deferred from M1).
+2. Close the game completely, start it again and rejoin the world. Expected: the goal and all notes are back, in the same order and pin state.
+3. Create a second world and open the notebook. Expected: it is empty (notes are per world).
+4. Add a note, then close the game window directly (the X button, not Save and Quit) within a second or two. Restart and rejoin. Expected: the note is there.
+
+### Multiplayer
+
+Use any NeoForge 1.21.1 or vanilla 1.21.1 server that does not have Remind Me! installed. A LAN world opened from a second instance also works, but LAN uses a new port each time, so its notes do not carry over between sessions (known limit).
+
+1. Join the server, add a note with N and another with `/note`. Leave, rejoin. Expected: both notes are there. The file is `mp-<address>.json`.
+2. Restart the game and rejoin. Expected: the notes are still there.
+
+### Robustness
+
+1. With the notebook open and several notes, resize the window several times, including very small, and maximise it. Expected: no crash; the layout adjusts, and the goal text is kept.
+2. Change GUI Scale to the largest value and open the notebook. Expected: everything is usable (buttons may be narrow) and nothing crashes.
+3. In the editor, paste a very long text (for example 5000 characters). Expected: it stops at 4000 characters (the counter shows `4000 / 4000`), Save works, and the list shows the first line cut with "...".
+4. Resize the window while the editor is open with unsaved text. Expected: the text is kept.
+5. Write a note that is one very long line with no spaces. Expected: the list entry is cut with "..." and does not overflow the screen.
+6. Optional, read-only safety: leave the world, change `"schemaVersion": 1` to `999` in its file, rejoin and open the notebook. Expected: a red message that the notes were saved by a newer version, all buttons disabled, `/note` refused. Leave the world and check the file is unchanged, then set it back to `1`.
+
+### Results
+
+| Date | Version | Environment | Result | Notes |
+| --- | --- | --- | --- | --- |
+| 2026-11-28 | 0.1.0 | `./gradlew build` on Windows 11, JDK 21 | Pass (86 tests) | Run by Claude Code |
+| | 0.1.0 | Dev client, singleplayer | Not yet run | |
+| | 0.1.0 | Multiplayer server without the mod | Not yet run | |
