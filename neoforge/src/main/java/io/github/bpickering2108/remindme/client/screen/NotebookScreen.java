@@ -80,8 +80,10 @@ public final class NotebookScreen extends Screen {
         pinButton = button("remindme.notebook.pin", x + 3 * step, row1, buttonWidth, this::togglePin);
         upButton = button("remindme.notebook.move_up", x, row2, buttonWidth, () -> moveSelected(-1));
         downButton = button("remindme.notebook.move_down", x + step, row2, buttonWidth, () -> moveSelected(1));
+        button("remindme.notebook.reminders", x + 2 * step, row2, buttonWidth,
+                () -> minecraft.setScreen(new ReminderListScreen(this, session)));
         addRenderableWidget(Button.builder(CommonComponents.GUI_DONE, b -> onClose())
-                .bounds(x + 2 * step, row2, 2 * buttonWidth + GAP, BUTTON_HEIGHT).build());
+                .bounds(x + 3 * step, row2, buttonWidth, BUTTON_HEIGHT).build());
 
         list.setNotes(Notebook.ordered(session.data()), selectedId);
         updateButtons();

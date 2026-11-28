@@ -4,7 +4,9 @@ import io.github.bpickering2108.remindme.client.ClientConfig;
 import io.github.bpickering2108.remindme.client.Guard;
 import io.github.bpickering2108.remindme.client.KeyBindings;
 import io.github.bpickering2108.remindme.core.login.Card;
+import io.github.bpickering2108.remindme.core.model.Reminder;
 import io.github.bpickering2108.remindme.core.notebook.NotebookSession;
+import io.github.bpickering2108.remindme.core.reminder.ReminderEngine;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.client.gui.GuiGraphics;
@@ -110,6 +112,14 @@ public final class WelcomeScreen extends Screen {
             views.add(CardView.of(card, expanded));
         }
         return views;
+    }
+
+    /** Fired reminders shown here count as seen once the screen closes, however it closes. */
+    @Override
+    public void removed() {
+        Guard.run("marking reminders as seen", () -> session.update(data -> ReminderEngine.markSeen(data,
+                ReminderEngine.unseen(data).stream().map(Reminder::id).toList())));
+        super.removed();
     }
 
     private void openNotebook() {

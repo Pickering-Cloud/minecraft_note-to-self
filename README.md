@@ -57,7 +57,7 @@ Condition types:
 | Proximity | You are within a radius of saved coordinates in a given dimension |
 | On login | You join the world |
 
-All conditions on a reminder must be true at once (AND). A reminder can fire once or repeat with a cooldown. When one fires, you get a toast, and anything that fired while you weren't looking appears on the welcome-back screen.
+Create reminders from the notebook's Reminders screen, or quickly with `/remind`, for example `/remind item minecraft:diamond 3 Craft a pickaxe`. All conditions on a reminder must be true at once (AND). A reminder can fire once or repeat with a cooldown. When one fires, you get a toast, and anything that fired while you weren't looking appears on the welcome-back screen.
 
 ### Welcome-back screen
 

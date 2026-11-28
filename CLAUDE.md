@@ -10,7 +10,8 @@ Remind Me! is a **client-side-only Minecraft mod**: a per-world notebook plus co
 
 Update this section at the end of each milestone.
 
-- Current milestone: M4 (code complete on branch `m4-reminder-engine`; 128 core tests pass and the jar builds locally; untested in game; awaiting the author's manual tests, review and CI)
+- Current milestone: M5 (code complete on branch `m5-reminder-ui`, which is based on `m4-reminder-engine`; 143 core tests pass and the jar builds locally; untested in game; awaiting the author's manual tests, review and CI)
+- M4: code complete on branch `m4-reminder-engine` (128 core tests); untested in game; awaiting manual tests, review and CI. Merge M4 before M5.
 - M0 and M1: done (tags `m0-done`, `m1-done` on `874b397`).
 - M2: done (tag `m2-done` on `d9c0a92`). PR #4 merged, CI green, manual tests passed on 2026-11-28.
 - M3: done (tag `m3-done` on `dbf5e68`). PR #6 merged, CI green, manual tests passed on 2026-11-28.
@@ -19,7 +20,7 @@ Update this section at the end of each milestone.
   - The build fails if the project folder name contains `!` (see `docs/decisions.md`). The local folder must be `Remind-Me`, not `Remind-Me!`.
   - The project lives in OneDrive. OneDrive can turn `build/` folders into read-only cloud placeholders, and Gradle then fails with "Unable to delete directory". Fix: delete `core/build` and `neoforge/build` and build again. Better: mark the `build` folders "Always keep on this device", or move the project out of OneDrive.
   - M0 was tested in a real instance with only Remind Me! installed, not yet alongside a real modpack (M6 covers large packs).
-- Manual tests outstanding: M4 checklist in `docs/testing.md` (diamond pickaxe example, repeating and cooldown, other condition types, settings, multiplayer).
+- Manual tests outstanding: M4 and M5 checklists in `docs/testing.md`. M4: diamond pickaxe example, repeating and cooldown, other condition types, settings, multiplayer. M5: list and editor, every condition type, firing and the welcome screen, `/remind`, modded world and multiplayer.
 - Pull requests: `gh` is not installed. Push the branch and give the author a compare link; the author opens and merges the PR.
 
 ## Locked decisions
@@ -59,6 +60,13 @@ Update this section at the end of each milestone.
 - Engine in `core.reminder`: `Conditions` (pure evaluators), `ReminderEngine` (edge detection, firing policy, unseen flags), `PlayerSnapshot`. Repeating reminders skip transitions inside the cooldown. Proximity is a sphere around the block centre.
 - Adapter in `client.reminder`: `SnapshotBuilder`, `ReminderChecker` (login check from `LoginScreenTrigger`, then on inventory change via `Inventory.getTimesChanged()` and every `checkIntervalTicks`), `ReminderToasts` (vanilla `SystemToast`, one per reminder).
 - Config adds `toastDurationSeconds` and `checkIntervalTicks`.
+
+## Decided in M5 (details in `docs/decisions.md`)
+
+- Reminder operations in `core.reminder.Reminders` (save, delete, setEnabled, rearm; changing conditions or policy re-arms). Message 256 characters, one line; 8 conditions at most.
+- Screens: `ReminderListScreen` (from the notebook's Reminders button), `ReminderEditScreen`, `ConditionEditScreen`, `PickerScreen` (500 rows at most). Registry reads in `client.GameIds`.
+- `/remind` subcommands: `item`, `tag`, `dimension`, `biome`, `level`, `here`, `login`; unknown IDs are refused.
+- Fired-at-login reminders are `FIRED_REMINDER` welcome cards, marked seen when the welcome screen closes; toasts if it does not open.
 
 ## Architecture
 

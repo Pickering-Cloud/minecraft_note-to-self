@@ -21,6 +21,7 @@ record CardView(Component title, List<Component> paragraphs, int accent) {
     private static final int AQUA = 0xFF55FFFF;
     private static final int GREEN = 0xFF55FF55;
     private static final int GREY = 0xFFA0A0A0;
+    private static final int PURPLE = 0xFFFF55FF;
 
     /**
      * @param expanded whether a collapsible card is currently expanded
@@ -28,6 +29,8 @@ record CardView(Component title, List<Component> paragraphs, int accent) {
     static CardView of(Card card, boolean expanded) {
         return switch (card.kind()) {
             case TUTORIAL -> new CardView(Component.translatable("remindme.welcome.tutorial.title"), tutorial(), GREEN);
+            case FIRED_REMINDER -> new CardView(Component.translatable("remindme.welcome.reminder"),
+                    List.of(Component.literal(card.text())), PURPLE);
             case GOAL -> new CardView(Component.translatable("remindme.welcome.goal"),
                     List.of(Component.literal(card.text())), GOLD);
             case PINNED_NOTE -> new CardView(Component.translatable("remindme.welcome.pinned"),
