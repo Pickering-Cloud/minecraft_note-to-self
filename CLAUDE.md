@@ -11,9 +11,9 @@ Remind Me! is a **client-side-only Minecraft mod**: a per-world notebook plus co
 Update this section at the end of each milestone.
 
 - Current milestone: M2 (not started)
-- M0: done. PR #1 merged; manual tests passed on 2026-11-28 (results in `docs/testing.md`).
-- M1: done. PR #2 merged; 66 core tests pass; no manual tests.
-- Last completed milestone: M1
+- M0: PR #1 merged; manual tests passed on 2026-11-28 (results in `docs/testing.md`). CI was red because `gradlew` had CRLF line endings; fixed on branch `m0-results`. Done once that branch's CI is green.
+- M1: PR #2 merged; 66 core tests pass locally; no manual tests. Done once CI is green.
+- Last completed milestone: none until CI passes (then M1; tag `m0-done` and `m1-done`)
 - Known issues:
   - The build fails if the project folder name contains `!` (see `docs/decisions.md`). The local folder must be `Remind-Me`, not `Remind-Me!`.
   - The project lives in OneDrive. OneDrive can turn `build/` folders into read-only cloud placeholders, and Gradle then fails with "Unable to delete directory". Fix: delete `core/build` and `neoforge/build` and build again. Better: mark the `build` folders "Always keep on this device", or move the project out of OneDrive.
