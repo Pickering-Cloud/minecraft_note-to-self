@@ -33,6 +33,7 @@ public final class ClientSetup {
         NeoForge.EVENT_BUS.addListener(LoginScreenTrigger::onClientTick);
         NeoForge.EVENT_BUS.addListener(ReminderChecker::onClientTick);
         NeoForge.EVENT_BUS.addListener(NoteCommand::register);
+        NeoForge.EVENT_BUS.addListener(RemindCommand::register);
         NeoForge.EVENT_BUS.addListener(WorldEvents::onLoggingIn);
         NeoForge.EVENT_BUS.addListener(WorldEvents::onLoggingOut);
         NeoForge.EVENT_BUS.addListener(WorldEvents::onShutdown);
