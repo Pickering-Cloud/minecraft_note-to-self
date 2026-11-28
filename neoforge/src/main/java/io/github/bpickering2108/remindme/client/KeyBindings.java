@@ -20,12 +20,12 @@ import org.lwjgl.glfw.GLFW;
  */
 public final class KeyBindings {
 
-    private static final String CATEGORY = "key.categories.remindme";
+    private static final String CATEGORY = "key.categories.notetoself";
 
-    static final KeyMapping OPEN_NOTEBOOK = new KeyMapping("key.remindme.notebook",
+    static final KeyMapping OPEN_NOTEBOOK = new KeyMapping("key.notetoself.notebook",
             KeyConflictContext.IN_GAME, InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_N, CATEGORY);
 
-    static final KeyMapping QUICK_CAPTURE = new KeyMapping("key.remindme.quick_capture",
+    static final KeyMapping QUICK_CAPTURE = new KeyMapping("key.notetoself.quick_capture",
             KeyConflictContext.IN_GAME, KeyModifier.SHIFT, InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_N, CATEGORY);
 
     private KeyBindings() {

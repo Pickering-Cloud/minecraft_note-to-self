@@ -10,7 +10,7 @@ import java.util.Set;
 import java.util.UUID;
 
 /**
- * Everything Remind Me! stores for one world (a singleplayer save or a multiplayer server).
+ * Everything Note to Self stores for one world (a singleplayer save or a multiplayer server).
  *
  * <p>Instances are immutable. The {@code with...} methods return modified copies, which makes
  * it safe to hand a snapshot to the background save thread.

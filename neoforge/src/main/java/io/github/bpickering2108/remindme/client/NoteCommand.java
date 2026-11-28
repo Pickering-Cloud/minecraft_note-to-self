@@ -33,16 +33,16 @@ final class NoteCommand {
             return 0;
         }
         if (Notebook.cleanNote(text).isEmpty()) {
-            source.sendFailure(Component.translatable("remindme.command.note.empty"));
+            source.sendFailure(Component.translatable("notetoself.command.note.empty"));
             return 0;
         }
         boolean saved = Guard.run("adding a note from /note",
                 () -> session.update(data -> Notebook.add(data, text, session.now())));
         if (!saved) {
-            source.sendFailure(Component.translatable("remindme.error.generic"));
+            source.sendFailure(Component.translatable("notetoself.error.generic"));
             return 0;
         }
-        source.sendSuccess(() -> Component.translatable("remindme.command.note.added"), false);
+        source.sendSuccess(() -> Component.translatable("notetoself.command.note.added"), false);
         return 1;
     }
 }

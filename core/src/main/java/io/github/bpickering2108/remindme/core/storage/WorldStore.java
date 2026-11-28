@@ -61,7 +61,7 @@ public final class WorldStore implements AutoCloseable {
     private volatile boolean closed;
 
     /**
-     * @param directory where the files live, for example {@code <game dir>/remindme/worlds}
+     * @param directory where the files live, for example {@code <game dir>/notetoself/worlds}
      * @param reporter  where problems are logged
      */
     public WorldStore(Path directory, Reporter reporter) {
@@ -101,7 +101,7 @@ public final class WorldStore implements AutoCloseable {
             return result;
         } catch (IOException | RuntimeException e) {
             reporter.warnOnce("load:" + key + ":" + e.getClass().getName(),
-                    "Could not load Remind Me! data for " + key + "; it will not be changed this session", e);
+                    "Could not load Note to Self data for " + key + "; it will not be changed this session", e);
             return new LoadResult(WorldData.empty(), LoadResult.Status.UNREADABLE, false);
         }
     }
@@ -116,7 +116,7 @@ public final class WorldStore implements AutoCloseable {
         }
         if (!writable.contains(key)) {
             reporter.warnOnce("readonly:" + key,
-                    "Not saving Remind Me! data for " + key + " because its file could not be safely loaded", null);
+                    "Not saving Note to Self data for " + key + " because its file could not be safely loaded", null);
             return;
         }
         pending.put(key, data);
@@ -147,7 +147,7 @@ public final class WorldStore implements AutoCloseable {
                 }
             }
         } catch (RuntimeException e) {
-            reporter.warnOnce("flush:" + e.getClass().getName(), "Unexpected error while saving Remind Me! data", e);
+            reporter.warnOnce("flush:" + e.getClass().getName(), "Unexpected error while saving Note to Self data", e);
         }
     }
 
@@ -172,7 +172,7 @@ public final class WorldStore implements AutoCloseable {
             // Keep the data so the next flush (or close) tries again, unless newer data arrived.
             pending.putIfAbsent(key, data);
             reporter.warnOnce("save:" + key + ":" + e.getClass().getName(),
-                    "Could not save Remind Me! data for " + key + "; will retry on the next save", e);
+                    "Could not save Note to Self data for " + key + "; will retry on the next save", e);
         }
     }
 
@@ -205,7 +205,7 @@ public final class WorldStore implements AutoCloseable {
     }
 
     private LoadResult futureVersion(Path file, WorldDataCodec.Decoded decoded) {
-        reporter.warnOnce("future:" + file, file + " was written by a newer version of Remind Me! (schema version "
+        reporter.warnOnce("future:" + file, file + " was written by a newer version of Note to Self (schema version "
                 + decoded.fileVersion() + "); it will not be shown or changed", null);
         return new LoadResult(WorldData.empty(), LoadResult.Status.FUTURE_VERSION, false);
     }
@@ -214,20 +214,20 @@ public final class WorldStore implements AutoCloseable {
         Path aside = moveAsideCorrupt(main, broken.error());
         Path backup = AtomicFiles.sibling(main, AtomicFiles.BACKUP_SUFFIX);
         if (!Files.exists(backup)) {
-            reporter.info("Starting a fresh Remind Me! notebook for " + key + "; the damaged file is kept as "
+            reporter.info("Starting a fresh Note to Self notebook for " + key + "; the damaged file is kept as "
                     + aside.getFileName());
             return new LoadResult(WorldData.empty(), LoadResult.Status.RECOVERED_FRESH, true);
         }
         WorldDataCodec.Decoded fromBackup = codec.decode(AtomicFiles.read(backup));
         if (fromBackup.usable()) {
-            reporter.info("Recovered Remind Me! data for " + key + " from " + backup.getFileName());
+            reporter.info("Recovered Note to Self data for " + key + " from " + backup.getFileName());
             return new LoadResult(fromBackup.data(), LoadResult.Status.RECOVERED_FROM_BACKUP, true);
         }
         if (fromBackup.status() == WorldDataCodec.Status.FUTURE_VERSION) {
             return futureVersion(backup, fromBackup);
         }
         moveAsideCorrupt(backup, fromBackup.error());
-        reporter.info("Starting a fresh Remind Me! notebook for " + key + "; the damaged files were kept");
+        reporter.info("Starting a fresh Note to Self notebook for " + key + "; the damaged files were kept");
         return new LoadResult(WorldData.empty(), LoadResult.Status.RECOVERED_FRESH, true);
     }
 

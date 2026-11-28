@@ -15,7 +15,7 @@ public record Card(Kind kind, String text, List<String> items) {
 
     /** What a card shows. */
     public enum Kind {
-        /** How to use Remind Me!, shown on the first join of a new world. */
+        /** How to use Note to Self, shown on the first join of a new world. */
         TUTORIAL(true),
         /** A reminder that fired while the player could not see a toast, for example on joining. */
         FIRED_REMINDER(true),

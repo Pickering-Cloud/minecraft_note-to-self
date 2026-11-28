@@ -84,7 +84,7 @@ public final class GameIds {
                 choices.add(Choice.of(id.toString(), item.getDescription(), new ItemStack(item)));
             }
         });
-        Component tagLabel = Component.translatable("remindme.picker.tag");
+        Component tagLabel = Component.translatable("notetoself.picker.tag");
         itemTags().forEach(tag -> choices.add(Choice.of("#" + tag.location(), tagLabel, tagIcon(tag))));
         return List.copyOf(choices);
     }
@@ -156,7 +156,7 @@ public final class GameIds {
             return Component.literal(id);
         }
         if (!isItem(id)) {
-            return Component.translatable("remindme.condition.unknown_item", id);
+            return Component.translatable("notetoself.condition.unknown_item", id);
         }
         return BuiltInRegistries.ITEM.get(ResourceLocation.parse(id)).getDescription();
     }

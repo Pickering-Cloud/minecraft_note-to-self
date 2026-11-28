@@ -1,11 +1,11 @@
 # Data format
 
-Remind Me! stores each world's notes and reminders in one JSON file. You can open it in any text editor. Close the game (or at least leave the world) before editing it by hand, or your changes may be overwritten.
+Note to Self stores each world's notes and reminders in one JSON file. You can open it in any text editor. Close the game (or at least leave the world) before editing it by hand, or your changes may be overwritten.
 
 ## Where the files are
 
 ```
-<game dir>/remindme/worlds/
+<game dir>/notetoself/worlds/
   sp-New%20World.json                       singleplayer world whose save folder is "New World"
   sp-New%20World.json.bak                   the previous version, kept on every save
   mp-play.example.net.json                  multiplayer server play.example.net

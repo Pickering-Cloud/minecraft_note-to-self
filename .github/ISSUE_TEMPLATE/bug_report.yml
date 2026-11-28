@@ -1,5 +1,5 @@
 name: Bug report
-description: Something in Remind Me! does not work as expected, or the game crashed.
+description: Something in Note to Self does not work as expected, or the game crashed.
 labels: ["bug"]
 body:
   - type: markdown
@@ -9,7 +9,7 @@ body:
   - type: input
     id: mod-version
     attributes:
-      label: Remind Me! version
+      label: Note to Self version
       description: From the jar name or the Mods screen, for example 0.9.0.
     validations:
       required: true
@@ -69,4 +69,4 @@ body:
     id: notes-file
     attributes:
       label: Notes file (optional)
-      description: If the problem is about saved notes or reminders, attach the world's file from `remindme/worlds/`. Remove anything private first.
+      description: If the problem is about saved notes or reminders, attach the world's file from `notetoself/worlds/`. Remove anything private first.

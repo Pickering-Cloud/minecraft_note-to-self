@@ -14,17 +14,17 @@ final class ConditionText {
 
     static Component describe(Condition condition) {
         return switch (condition) {
-            case Condition.Inventory inventory -> Component.translatable("remindme.condition.inventory.text",
+            case Condition.Inventory inventory -> Component.translatable("notetoself.condition.inventory.text",
                     Math.max(1, inventory.minCount()), GameIds.itemName(inventory.item()));
-            case Condition.Dimension dimension -> Component.translatable("remindme.condition.dimension.text",
+            case Condition.Dimension dimension -> Component.translatable("notetoself.condition.dimension.text",
                     dimension.dimension());
-            case Condition.Biome biome -> Component.translatable("remindme.condition.biome.text",
+            case Condition.Biome biome -> Component.translatable("notetoself.condition.biome.text",
                     GameIds.biomeName(biome.biome()));
-            case Condition.XpLevel xp -> Component.translatable("remindme.condition.xp_level.text", xp.level());
-            case Condition.Proximity near -> Component.translatable("remindme.condition.proximity.text",
+            case Condition.XpLevel xp -> Component.translatable("notetoself.condition.xp_level.text", xp.level());
+            case Condition.Proximity near -> Component.translatable("notetoself.condition.proximity.text",
                     near.radius(), near.x(), near.y(), near.z(), near.dimension());
-            case Condition.OnLogin onLogin -> Component.translatable("remindme.condition.on_login.text");
-            case Condition.Unknown unknown -> Component.translatable("remindme.condition.unknown.text",
+            case Condition.OnLogin onLogin -> Component.translatable("notetoself.condition.on_login.text");
+            case Condition.Unknown unknown -> Component.translatable("notetoself.condition.unknown.text",
                     unknown.type().isEmpty() ? "?" : unknown.type());
         };
     }
@@ -32,12 +32,12 @@ final class ConditionText {
     /** All conditions joined with "and". */
     static Component summary(List<Condition> conditions) {
         if (conditions.isEmpty()) {
-            return Component.translatable("remindme.reminders.no_conditions");
+            return Component.translatable("notetoself.reminders.no_conditions");
         }
         MutableComponent result = Component.empty();
         for (int i = 0; i < conditions.size(); i++) {
             if (i > 0) {
-                result.append(Component.translatable("remindme.condition.and"));
+                result.append(Component.translatable("notetoself.condition.and"));
             }
             result.append(describe(conditions.get(i)));
         }

@@ -24,7 +24,7 @@ public final class ClientSetup {
         container.registerConfig(ModConfig.Type.CLIENT, ClientConfig.SPEC);
         container.registerExtensionPoint(IConfigScreenFactory.class, (IConfigScreenFactory) ConfigurationScreen::new);
 
-        Path directory = FMLPaths.GAMEDIR.get().resolve("remindme").resolve("worlds");
+        Path directory = FMLPaths.GAMEDIR.get().resolve("notetoself").resolve("worlds");
         WorldStore store = new WorldStore(directory, LoggerReporter.INSTANCE);
         ClientState.init(store, new NotebookSession(store));
 

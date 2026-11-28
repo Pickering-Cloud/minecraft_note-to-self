@@ -56,8 +56,8 @@ final class PickerScreen extends Screen {
         int contentWidth = Math.min(MAX_CONTENT_WIDTH, width - 20);
         int left = (width - contentWidth) / 2;
         EditBox search = new EditBox(font, left, SEARCH_Y, contentWidth, BUTTON_HEIGHT,
-                Component.translatable("remindme.picker.search"));
-        search.setHint(Component.translatable("remindme.picker.search").withStyle(ChatFormatting.DARK_GRAY));
+                Component.translatable("notetoself.picker.search"));
+        search.setHint(Component.translatable("notetoself.picker.search").withStyle(ChatFormatting.DARK_GRAY));
         search.setValue(query);
         search.setResponder(value -> {
             query = value;
@@ -71,7 +71,7 @@ final class PickerScreen extends Screen {
 
         int buttonWidth = Math.max(40, Math.min(150, (contentWidth - GAP) / 2));
         int x = (width - 2 * buttonWidth - GAP) / 2;
-        selectButton = addRenderableWidget(Button.builder(Component.translatable("remindme.picker.select"),
+        selectButton = addRenderableWidget(Button.builder(Component.translatable("notetoself.picker.select"),
                 b -> Guard.run("choosing an ID", this::pick)).bounds(x, buttonsY, buttonWidth, BUTTON_HEIGHT).build());
         addRenderableWidget(Button.builder(CommonComponents.GUI_CANCEL, b -> onClose())
                 .bounds(x + buttonWidth + GAP, buttonsY, buttonWidth, BUTTON_HEIGHT).build());
@@ -101,9 +101,9 @@ final class PickerScreen extends Screen {
             super.render(graphics, mouseX, mouseY, partialTick);
             graphics.drawCenteredString(font, title, width / 2, 8, -1);
             int infoY = height - BUTTON_HEIGHT - GAP * 2 - GAP - font.lineHeight;
-            Component info = matches == 0 ? Component.translatable("remindme.picker.none")
-                    : matches > MAX_SHOWN ? Component.translatable("remindme.picker.more", MAX_SHOWN, matches)
-                    : Component.translatable("remindme.picker.count", matches);
+            Component info = matches == 0 ? Component.translatable("notetoself.picker.none")
+                    : matches > MAX_SHOWN ? Component.translatable("notetoself.picker.more", MAX_SHOWN, matches)
+                    : Component.translatable("notetoself.picker.count", matches);
             graphics.drawCenteredString(font, info, width / 2, infoY, 0xFFA0A0A0);
         } catch (RuntimeException | LinkageError e) {
             // Drawing errors would otherwise crash the game.

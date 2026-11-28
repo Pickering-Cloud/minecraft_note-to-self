@@ -9,10 +9,10 @@ package io.github.bpickering2108.remindme.core;
 public final class RemindMeCore {
 
     /** The mod ID. Must match {@code mod_id} in gradle.properties. */
-    public static final String MOD_ID = "remindme";
+    public static final String MOD_ID = "notetoself";
 
     /** The human-readable mod name, used in log lines only. */
-    public static final String MOD_NAME = "Remind Me!";
+    public static final String MOD_NAME = "Note to Self";
 
     private RemindMeCore() {
     }

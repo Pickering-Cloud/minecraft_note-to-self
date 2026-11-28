@@ -44,7 +44,7 @@ public final class NotebookScreen extends Screen {
     private Button downButton;
 
     public NotebookScreen(NotebookSession session) {
-        super(Component.translatable("remindme.notebook.title"));
+        super(Component.translatable("notetoself.notebook.title"));
         this.session = session;
         this.goalText = session.data().goal();
     }
@@ -55,10 +55,10 @@ public final class NotebookScreen extends Screen {
         int left = (width - contentWidth) / 2;
 
         EditBox goalBox = new EditBox(font, left, GOAL_Y, contentWidth, BUTTON_HEIGHT,
-                Component.translatable("remindme.notebook.goal"));
+                Component.translatable("notetoself.notebook.goal"));
         goalBox.setMaxLength(Notebook.MAX_GOAL_LENGTH);
         goalBox.setValue(goalText);
-        goalBox.setHint(Component.translatable("remindme.notebook.goal.hint").withStyle(ChatFormatting.DARK_GRAY));
+        goalBox.setHint(Component.translatable("notetoself.notebook.goal.hint").withStyle(ChatFormatting.DARK_GRAY));
         goalBox.setEditable(session.canEdit());
         goalBox.setResponder(this::onGoalChanged);
         addRenderableWidget(goalBox);
@@ -74,13 +74,13 @@ public final class NotebookScreen extends Screen {
         int row2 = row1 + BUTTON_HEIGHT + GAP;
         int step = buttonWidth + GAP;
 
-        newButton = button("remindme.notebook.new", x, row1, buttonWidth, this::newNote);
-        editButton = button("remindme.notebook.edit", x + step, row1, buttonWidth, this::editSelected);
-        deleteButton = button("remindme.notebook.delete", x + 2 * step, row1, buttonWidth, this::deleteSelected);
-        pinButton = button("remindme.notebook.pin", x + 3 * step, row1, buttonWidth, this::togglePin);
-        upButton = button("remindme.notebook.move_up", x, row2, buttonWidth, () -> moveSelected(-1));
-        downButton = button("remindme.notebook.move_down", x + step, row2, buttonWidth, () -> moveSelected(1));
-        button("remindme.notebook.reminders", x + 2 * step, row2, buttonWidth,
+        newButton = button("notetoself.notebook.new", x, row1, buttonWidth, this::newNote);
+        editButton = button("notetoself.notebook.edit", x + step, row1, buttonWidth, this::editSelected);
+        deleteButton = button("notetoself.notebook.delete", x + 2 * step, row1, buttonWidth, this::deleteSelected);
+        pinButton = button("notetoself.notebook.pin", x + 3 * step, row1, buttonWidth, this::togglePin);
+        upButton = button("notetoself.notebook.move_up", x, row2, buttonWidth, () -> moveSelected(-1));
+        downButton = button("notetoself.notebook.move_down", x + step, row2, buttonWidth, () -> moveSelected(1));
+        button("notetoself.notebook.reminders", x + 2 * step, row2, buttonWidth,
                 () -> minecraft.setScreen(new ReminderListScreen(this, session)));
         addRenderableWidget(Button.builder(CommonComponents.GUI_DONE, b -> onClose())
                 .bounds(x + 3 * step, row2, buttonWidth, BUTTON_HEIGHT).build());
@@ -101,12 +101,12 @@ public final class NotebookScreen extends Screen {
             super.render(graphics, mouseX, mouseY, partialTick);
             graphics.drawCenteredString(font, title, width / 2, TITLE_Y, -1);
             int left = (width - Math.min(MAX_CONTENT_WIDTH, width - 20)) / 2;
-            graphics.drawString(font, Component.translatable("remindme.notebook.goal"), left, GOAL_LABEL_Y, 0xFFA0A0A0);
+            graphics.drawString(font, Component.translatable("notetoself.notebook.goal"), left, GOAL_LABEL_Y, 0xFFA0A0A0);
             int middleY = LIST_TOP + (height - FOOTER_HEIGHT - LIST_TOP) / 2 - font.lineHeight / 2;
             if (!session.canEdit()) {
                 graphics.drawCenteredString(font, Messages.unavailable(session), width / 2, middleY, 0xFFFF5555);
             } else if (list.size() == 0) {
-                graphics.drawCenteredString(font, Component.translatable("remindme.notebook.empty"),
+                graphics.drawCenteredString(font, Component.translatable("notetoself.notebook.empty"),
                         width / 2, middleY, 0xFFA0A0A0);
             }
         } catch (RuntimeException | LinkageError e) {
@@ -153,9 +153,9 @@ public final class NotebookScreen extends Screen {
                     }
                     minecraft.setScreen(this);
                 },
-                Component.translatable("remindme.notebook.delete.title"),
-                Component.translatable("remindme.notebook.delete.message", preview(note.text())),
-                Component.translatable("remindme.notebook.delete"),
+                Component.translatable("notetoself.notebook.delete.title"),
+                Component.translatable("notetoself.notebook.delete.message", preview(note.text())),
+                Component.translatable("notetoself.notebook.delete"),
                 CommonComponents.GUI_CANCEL));
     }
 
@@ -194,7 +194,7 @@ public final class NotebookScreen extends Screen {
         deleteButton.active = selected;
         pinButton.active = selected;
         pinButton.setMessage(Component.translatable(
-                note != null && note.pinned() ? "remindme.notebook.unpin" : "remindme.notebook.pin"));
+                note != null && note.pinned() ? "notetoself.notebook.unpin" : "notetoself.notebook.pin"));
         upButton.active = selected && index > 0;
         downButton.active = selected && index >= 0 && index < list.size() - 1;
     }

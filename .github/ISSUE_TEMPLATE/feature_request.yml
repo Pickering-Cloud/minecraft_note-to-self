@@ -1,5 +1,5 @@
 name: Feature request
-description: An idea for something Remind Me! could do.
+description: An idea for something Note to Self could do.
 labels: ["enhancement"]
 body:
   - type: textarea
@@ -18,4 +18,4 @@ body:
   - type: markdown
     attributes:
       value: |
-        Remind Me! is client-side only and makes no network connections, so ideas that need a server component, cloud sync or sharing between players are out of scope.
+        Note to Self is client-side only and makes no network connections, so ideas that need a server component, cloud sync or sharing between players are out of scope.

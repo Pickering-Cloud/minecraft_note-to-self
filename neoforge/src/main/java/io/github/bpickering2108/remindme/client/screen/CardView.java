@@ -28,21 +28,21 @@ record CardView(Component title, List<Component> paragraphs, int accent) {
      */
     static CardView of(Card card, boolean expanded) {
         return switch (card.kind()) {
-            case TUTORIAL -> new CardView(Component.translatable("remindme.welcome.tutorial.title"), tutorial(), GREEN);
-            case FIRED_REMINDER -> new CardView(Component.translatable("remindme.welcome.reminder"),
+            case TUTORIAL -> new CardView(Component.translatable("notetoself.welcome.tutorial.title"), tutorial(), GREEN);
+            case FIRED_REMINDER -> new CardView(Component.translatable("notetoself.welcome.reminder"),
                     List.of(Component.literal(card.text())), PURPLE);
-            case GOAL -> new CardView(Component.translatable("remindme.welcome.goal"),
+            case GOAL -> new CardView(Component.translatable("notetoself.welcome.goal"),
                     List.of(Component.literal(card.text())), GOLD);
-            case PINNED_NOTE -> new CardView(Component.translatable("remindme.welcome.pinned"),
+            case PINNED_NOTE -> new CardView(Component.translatable("notetoself.welcome.pinned"),
                     List.of(Component.literal(card.text())), AQUA);
             case OTHER_NOTES -> otherNotes(card, expanded);
         };
     }
 
     private static CardView otherNotes(Card card, boolean expanded) {
-        Component title = Component.translatable("remindme.welcome.other", card.items().size());
+        Component title = Component.translatable("notetoself.welcome.other", card.items().size());
         if (!expanded) {
-            return new CardView(title, List.of(Component.translatable("remindme.welcome.other.hidden")), GREY);
+            return new CardView(title, List.of(Component.translatable("notetoself.welcome.other.hidden")), GREY);
         }
         List<Component> paragraphs = new ArrayList<>();
         for (String item : card.items()) {
@@ -53,9 +53,9 @@ record CardView(Component title, List<Component> paragraphs, int accent) {
 
     private static List<Component> tutorial() {
         return List.of(
-                Component.translatable("remindme.welcome.tutorial.1"),
-                Component.translatable("remindme.welcome.tutorial.2", KeyBindings.notebookKeyName()),
-                Component.translatable("remindme.welcome.tutorial.3", KeyBindings.quickCaptureKeyName()),
-                Component.translatable("remindme.welcome.tutorial.4"));
+                Component.translatable("notetoself.welcome.tutorial.1"),
+                Component.translatable("notetoself.welcome.tutorial.2", KeyBindings.notebookKeyName()),
+                Component.translatable("notetoself.welcome.tutorial.3", KeyBindings.quickCaptureKeyName()),
+                Component.translatable("notetoself.welcome.tutorial.4"));
     }
 }

@@ -1,4 +1,4 @@
-# Remind Me! .gitignore
+# Note to Self .gitignore
 # Keep build output, IDE state, local game runs and secrets out of the repository.
 
 ### Gradle ###

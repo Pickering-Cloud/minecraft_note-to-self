@@ -2,7 +2,7 @@
 
 ## Supported versions
 
-Remind Me! is in early development and has no stable release yet. Security fixes are made on the `main` branch and included in the next release.
+Note to Self is in early development and has no stable release yet. Security fixes are made on the `main` branch and included in the next release.
 
 | Version | Supported |
 | --- | --- |
@@ -29,7 +29,7 @@ Examples of issues to report privately:
 - Any network activity by the mod.
 - Data from one world or server becoming visible in another in a way that leaks information.
 
-Ordinary bugs, crashes caused by other mods, and feature requests should go to the public [issue tracker](https://github.com/BPickering2108/minecraft_remind-me/issues) instead.
+Ordinary bugs, crashes caused by other mods, and feature requests should go to the public [issue tracker](https://github.com/Pickering-Cloud/minecraft_remind-me/issues) instead.
 
 ## Reporting a vulnerability
 

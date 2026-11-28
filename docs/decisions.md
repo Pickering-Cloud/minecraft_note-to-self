@@ -176,6 +176,18 @@ Agreed with the author after a code review for optimisations.
 - **Drawing.** Picker and reminder list rows keep their text cut to the current width, and work it out again only when the width or the status changes, so drawing a row allocates nothing. Search text is worked out once per entry instead of on each opening.
 - Not changed, because the gain is negligible: the reminder snapshot (41 slots, at most once a second), the picker search (a linear scan per keystroke) and the firing-state copy in each check. To be confirmed with a profiler (Spark) in M6.
 
+## Rename to Note to Self (2026-11-28)
+
+"Remind Me!" is already the name of another mod, so before the first public release the author renamed the project. Several "Where Was I?" and generic "Notes" and "Reminders" mods also exist; "Note to Self" had no Minecraft mod with that name (only a 2014 Bukkit plugin, NoteToSelf).
+
+| Decision | Value | Reason |
+| --- | --- | --- |
+| Name | Note to Self | Says what the mod does; free on CurseForge and Modrinth as far as a search shows. |
+| Scope | Full rename: display name, mod ID `notetoself`, jar `notetoself-<version>.jar`, config `config/notetoself-client.toml`, notes folder `<game dir>/notetoself/worlds/`, translation keys and asset namespace `notetoself`, keybind category, logo file, documents. | Nothing is published yet, so there are no players' files to migrate. |
+| Kept | Java package `io.github.bpickering2108.remindme`, Maven group, class names `RemindMeCore` and `RemindMeClient`, the GitHub repository name `minecraft_remind-me`, the `/remind` and `/note` commands, and the history in this file. | Players never see the package or classes; renaming them is churn with no benefit. The commands describe what they do. The repository can be renamed on GitHub at any time (GitHub redirects the old address). |
+
+Earlier entries in this file use the old name and paths (`remindme`, `remindme/worlds/`, `remindme-client.toml`); read them as `notetoself`. No data format change, so `schemaVersion` stays 1.
+
 ## Open questions (to settle in later milestones)
 
 - None at the moment.

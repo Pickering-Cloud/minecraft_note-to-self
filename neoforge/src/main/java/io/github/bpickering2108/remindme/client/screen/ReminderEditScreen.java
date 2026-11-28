@@ -64,7 +64,7 @@ final class ReminderEditScreen extends Screen {
      * @param reminderId the reminder to edit, or null to create one
      */
     ReminderEditScreen(Screen parent, NotebookSession session, String reminderId) {
-        super(Component.translatable(reminderId == null ? "remindme.reminder.new" : "remindme.reminder.edit"));
+        super(Component.translatable(reminderId == null ? "notetoself.reminder.new" : "notetoself.reminder.edit"));
         this.parent = parent;
         this.session = session;
         Reminder existing = reminderId == null ? null : Reminders.find(session.data(), reminderId);
@@ -83,10 +83,10 @@ final class ReminderEditScreen extends Screen {
         int left = (width - contentWidth) / 2;
 
         EditBox messageBox = new EditBox(font, left, MESSAGE_Y, contentWidth, BUTTON_HEIGHT,
-                Component.translatable("remindme.reminder.message"));
+                Component.translatable("notetoself.reminder.message"));
         messageBox.setMaxLength(Reminders.MAX_MESSAGE_LENGTH);
         messageBox.setValue(message);
-        messageBox.setHint(Component.translatable("remindme.reminder.message.hint").withStyle(ChatFormatting.DARK_GRAY));
+        messageBox.setHint(Component.translatable("notetoself.reminder.message.hint").withStyle(ChatFormatting.DARK_GRAY));
         messageBox.setResponder(value -> {
             message = value;
             updateButtons();
@@ -101,36 +101,36 @@ final class ReminderEditScreen extends Screen {
         int row1 = footerTop + GAP;
         int row2 = row1 + BUTTON_HEIGHT + GAP;
         int row3 = row2 + BUTTON_HEIGHT + GAP;
-        addButton = button("remindme.condition.add", left, row1, third, this::addCondition);
-        editButton = button("remindme.condition.edit", left + third + GAP, row1, third, this::editCondition);
-        removeButton = button("remindme.condition.remove", left + 2 * (third + GAP), row1, third,
+        addButton = button("notetoself.condition.add", left, row1, third, this::addCondition);
+        editButton = button("notetoself.condition.edit", left + third + GAP, row1, third, this::editCondition);
+        removeButton = button("notetoself.condition.remove", left + 2 * (third + GAP), row1, third,
                 this::removeCondition);
 
         int policyWidth = repeating ? contentWidth - COOLDOWN_WIDTH - GAP : contentWidth;
         addRenderableWidget(CycleButton.booleanBuilder(
-                        Component.translatable("remindme.reminder.policy.repeating"),
-                        Component.translatable("remindme.reminder.policy.once"))
+                        Component.translatable("notetoself.reminder.policy.repeating"),
+                        Component.translatable("notetoself.reminder.policy.once"))
                 .withInitialValue(repeating)
                 .withTooltip(value -> Tooltip.create(Component.translatable(value
-                        ? "remindme.reminder.policy.repeating.tooltip" : "remindme.reminder.policy.once.tooltip")))
-                .create(left, row2, policyWidth, BUTTON_HEIGHT, Component.translatable("remindme.reminder.policy"),
+                        ? "notetoself.reminder.policy.repeating.tooltip" : "notetoself.reminder.policy.once.tooltip")))
+                .create(left, row2, policyWidth, BUTTON_HEIGHT, Component.translatable("notetoself.reminder.policy"),
                         (button, value) -> {
                             repeating = value;
                             rebuildWidgets();
                         }));
         if (repeating) {
             EditBox cooldown = new EditBox(font, left + contentWidth - COOLDOWN_WIDTH, row2, COOLDOWN_WIDTH,
-                    BUTTON_HEIGHT, Component.translatable("remindme.reminder.cooldown"));
+                    BUTTON_HEIGHT, Component.translatable("notetoself.reminder.cooldown"));
             cooldown.setMaxLength(6);
             cooldown.setValue(String.valueOf(cooldownSeconds / 60));
             cooldown.setFilter(text -> text.matches("\\d{0,6}"));
-            cooldown.setTooltip(Tooltip.create(Component.translatable("remindme.reminder.cooldown.tooltip")));
+            cooldown.setTooltip(Tooltip.create(Component.translatable("notetoself.reminder.cooldown.tooltip")));
             cooldown.setResponder(this::onCooldownChanged);
             addRenderableWidget(cooldown);
         }
 
         int half = (contentWidth - GAP) / 2;
-        saveButton = button("remindme.reminder.save", left, row3, half, this::save);
+        saveButton = button("notetoself.reminder.save", left, row3, half, this::save);
         addRenderableWidget(Button.builder(CommonComponents.GUI_CANCEL, b -> onClose())
                 .bounds(left + half + GAP, row3, half, BUTTON_HEIGHT).build());
 
@@ -152,13 +152,13 @@ final class ReminderEditScreen extends Screen {
             super.render(graphics, mouseX, mouseY, partialTick);
             graphics.drawCenteredString(font, title, width / 2, 8, -1);
             int left = (width - Math.min(MAX_CONTENT_WIDTH, width - 20)) / 2;
-            graphics.drawString(font, Component.translatable("remindme.reminder.message"), left, MESSAGE_LABEL_Y,
+            graphics.drawString(font, Component.translatable("notetoself.reminder.message"), left, MESSAGE_LABEL_Y,
                     LABEL_COLOUR);
-            graphics.drawString(font, Component.translatable("remindme.reminder.conditions"), left, CONDITIONS_LABEL_Y,
+            graphics.drawString(font, Component.translatable("notetoself.reminder.conditions"), left, CONDITIONS_LABEL_Y,
                     LABEL_COLOUR);
             Conditions.Progress progress = player == null ? null : Conditions.progress(conditions, player);
             if (progress != null && progress.total() > 0) {
-                Component text = Component.translatable("remindme.reminder.progress", progress.met(), progress.total(),
+                Component text = Component.translatable("notetoself.reminder.progress", progress.met(), progress.total(),
                         progress.percent());
                 int right = left + Math.min(MAX_CONTENT_WIDTH, width - 20);
                 int colour = progress.met() == progress.total() ? 0xFF55FF55 : 0xFFFFFF55;
@@ -166,7 +166,7 @@ final class ReminderEditScreen extends Screen {
             }
             if (conditions.isEmpty()) {
                 int middleY = LIST_TOP + (height - FOOTER_HEIGHT - LIST_TOP) / 2 - font.lineHeight / 2;
-                graphics.drawCenteredString(font, Component.translatable("remindme.reminder.conditions.empty"),
+                graphics.drawCenteredString(font, Component.translatable("notetoself.reminder.conditions.empty"),
                         width / 2, middleY, LABEL_COLOUR);
             }
         } catch (RuntimeException | LinkageError e) {

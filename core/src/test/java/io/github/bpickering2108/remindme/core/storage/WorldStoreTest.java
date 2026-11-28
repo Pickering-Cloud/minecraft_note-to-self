@@ -101,7 +101,7 @@ class WorldStoreTest {
 
     @Test
     void createsDirectoryAndLeavesNoTempFile() throws IOException {
-        Path nested = dir.resolve("remindme").resolve("worlds");
+        Path nested = dir.resolve("notetoself").resolve("worlds");
         store = new WorldStore(nested, reporter, Duration.ZERO, new WorldDataCodec(), CLOCK);
         store.load(KEY);
         store.requestSave(KEY, TestData.full());
