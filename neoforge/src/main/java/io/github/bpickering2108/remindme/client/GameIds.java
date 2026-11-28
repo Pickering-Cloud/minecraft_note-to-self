@@ -4,6 +4,7 @@ import io.github.bpickering2108.remindme.core.reminder.Ids;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Locale;
 import java.util.Optional;
 import java.util.stream.Stream;
 import net.minecraft.Util;
@@ -26,42 +27,77 @@ import net.minecraft.world.item.Items;
  */
 public final class GameIds {
 
+    /**
+     * Items and tags for the picker, built on first use and kept until the player leaves the world
+     * or changes language. Large modpacks have tens of thousands of entries, so building them on
+     * every opening of the picker would cause a noticeable pause. Main thread only.
+     */
+    private static List<Choice> itemsAndTagsCache;
+    private static String cacheLanguage;
+
     private GameIds() {
     }
 
     /**
-     * One choice in a picker.
+     * One choice in a picker. The label's text and the search text are worked out once, when the
+     * choice is made, rather than on every frame or keystroke.
      *
-     * @param id    the ID to store, for example {@code minecraft:diamond} or {@code #c:gems/diamond}
-     * @param label what to show
-     * @param icon  an item to draw next to it, or {@link ItemStack#EMPTY}
+     * @param id         the ID to store, for example {@code minecraft:diamond} or {@code #c:gems/diamond}
+     * @param label      what to show
+     * @param icon       an item to draw next to it, or {@link ItemStack#EMPTY}
+     * @param labelText  the label as plain text
+     * @param searchText ID and label in lower case, for searching
      */
-    public record Choice(String id, Component label, ItemStack icon) {
+    public record Choice(String id, Component label, ItemStack icon, String labelText, String searchText) {
+
+        /** Makes a choice, working out its plain and search text. */
+        public static Choice of(String id, Component label, ItemStack icon) {
+            String text = label.getString();
+            return new Choice(id, label, icon, text, (id + " " + text).toLowerCase(Locale.ROOT));
+        }
     }
 
-    /** Every item, then every item tag, each sorted by ID. */
+    /** Every item, then every item tag, each sorted by ID. Cached; see {@link #clearCache()}. */
     public static List<Choice> itemsAndTags() {
+        String language = Minecraft.getInstance().getLanguageManager().getSelected();
+        if (itemsAndTagsCache == null || !language.equals(cacheLanguage)) {
+            itemsAndTagsCache = buildItemsAndTags();
+            cacheLanguage = language;
+        }
+        return itemsAndTagsCache;
+    }
+
+    /**
+     * Forgets the cached item and tag list. Called on joining and leaving a world, because the
+     * server sends its own tags when the player joins.
+     */
+    public static void clearCache() {
+        itemsAndTagsCache = null;
+        cacheLanguage = null;
+    }
+
+    private static List<Choice> buildItemsAndTags() {
         List<Choice> choices = new ArrayList<>();
         BuiltInRegistries.ITEM.keySet().stream().sorted().forEach(id -> {
             Item item = BuiltInRegistries.ITEM.get(id);
             if (item != Items.AIR) {
-                choices.add(new Choice(id.toString(), item.getDescription(), new ItemStack(item)));
+                choices.add(Choice.of(id.toString(), item.getDescription(), new ItemStack(item)));
             }
         });
-        itemTags().forEach(tag -> choices.add(new Choice("#" + tag.location(),
-                Component.translatable("remindme.picker.tag"), tagIcon(tag))));
-        return choices;
+        Component tagLabel = Component.translatable("remindme.picker.tag");
+        itemTags().forEach(tag -> choices.add(Choice.of("#" + tag.location(), tagLabel, tagIcon(tag))));
+        return List.copyOf(choices);
     }
 
     /** Dimensions of the current world (from the server), sorted. */
     public static List<Choice> dimensions() {
-        return dimensionIds().sorted().map(id -> new Choice(id.toString(), Component.literal(id.toString()),
+        return dimensionIds().sorted().map(id -> Choice.of(id.toString(), Component.literal(id.toString()),
                 ItemStack.EMPTY)).toList();
     }
 
     /** Biomes of the current world (from the server), sorted. */
     public static List<Choice> biomes() {
-        return biomeIds().sorted().map(id -> new Choice(id.toString(), biomeName(id.toString()), ItemStack.EMPTY))
+        return biomeIds().sorted().map(id -> Choice.of(id.toString(), biomeName(id.toString()), ItemStack.EMPTY))
                 .toList();
     }
 

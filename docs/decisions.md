@@ -168,6 +168,14 @@ M6 work done for the beta:
 
 Still open before 1.0.0: the one-week soak test, a second large modpack, a dedicated server with the jar installed by mistake (it should start and ignore the mod), and the multiplayer checklists.
 
+## Picker performance (2026-11-28)
+
+Agreed with the author after a code review for optimisations.
+
+- **Item and tag list cache.** `GameIds.itemsAndTags()` builds its list (an entry, icon, translated name and search text for every item and tag) once and keeps it until the player joins or leaves a world, or changes language. Tags are reset on join because the server sends its own tags. In large packs this list has tens of thousands of entries. Dimensions and biomes are short lists and are still read fresh each time.
+- **Drawing.** Picker and reminder list rows keep their text cut to the current width, and work it out again only when the width or the status changes, so drawing a row allocates nothing. Search text is worked out once per entry instead of on each opening.
+- Not changed, because the gain is negligible: the reminder snapshot (41 slots, at most once a second), the picker search (a linear scan per keystroke) and the firing-state copy in each check. To be confirmed with a profiler (Spark) in M6.
+
 ## Open questions (to settle in later milestones)
 
 - None at the moment.

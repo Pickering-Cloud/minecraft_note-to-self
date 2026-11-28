@@ -27,6 +27,7 @@ final class WorldEvents {
                 return;
             }
             ReminderChecker.reset();
+            GameIds.clearCache();
             session.open(key);
             RemindMeClient.LOGGER.info("Remind Me! loaded notes for {} ({})", key, session.status());
             LoginScreenTrigger.onJoined();
@@ -37,6 +38,7 @@ final class WorldEvents {
         Guard.run("saving notes on leaving the world", () -> {
             LoginScreenTrigger.onLeft();
             ReminderChecker.reset();
+            GameIds.clearCache();
             NotebookSession session = ClientState.session();
             if (session != null) {
                 session.close();
