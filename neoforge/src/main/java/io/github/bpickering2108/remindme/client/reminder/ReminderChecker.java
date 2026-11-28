@@ -56,27 +56,35 @@ public final class ReminderChecker {
         return check(minecraft, true);
     }
 
-    /** Regular checks, after the login check. */
+    /**
+     * Regular checks, after the login check. If a check fails, checks stop until the player next
+     * joins a world, so a persistent problem is logged once and costs nothing afterwards.
+     */
     public static void onClientTick(ClientTickEvent.Post event) {
         if (!started) {
             return;
         }
-        Minecraft minecraft = Minecraft.getInstance();
-        LocalPlayer player = minecraft.player;
-        if (player == null) {
-            return;
+        try {
+            Minecraft minecraft = Minecraft.getInstance();
+            LocalPlayer player = minecraft.player;
+            if (player == null) {
+                return;
+            }
+            ticksSinceCheck++;
+            int inventoryChange = player.getInventory().getTimesChanged();
+            boolean inventoryChanged = inventoryChange != lastInventoryChange;
+            boolean due = ticksSinceCheck >= ClientConfig.checkIntervalTicks()
+                    || (inventoryChanged && ticksSinceCheck >= MIN_GAP_TICKS);
+            if (!due) {
+                return;
+            }
+            ticksSinceCheck = 0;
+            lastInventoryChange = inventoryChange;
+            ReminderToasts.show(minecraft, check(minecraft, false), true);
+        } catch (RuntimeException | LinkageError e) {
+            started = false;
+            Guard.report("checking reminders (paused until you next join a world)", e);
         }
-        ticksSinceCheck++;
-        int inventoryChange = player.getInventory().getTimesChanged();
-        boolean inventoryChanged = inventoryChange != lastInventoryChange;
-        boolean due = ticksSinceCheck >= ClientConfig.checkIntervalTicks()
-                || (inventoryChanged && ticksSinceCheck >= MIN_GAP_TICKS);
-        if (!due) {
-            return;
-        }
-        ticksSinceCheck = 0;
-        lastInventoryChange = inventoryChange;
-        Guard.run("checking reminders", () -> ReminderToasts.show(minecraft, check(minecraft, false), true));
     }
 
     /**

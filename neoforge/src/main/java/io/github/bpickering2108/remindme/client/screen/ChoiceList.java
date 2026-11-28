@@ -1,6 +1,7 @@
 package io.github.bpickering2108.remindme.client.screen;
 
 import io.github.bpickering2108.remindme.client.GameIds;
+import io.github.bpickering2108.remindme.client.Guard;
 import java.util.List;
 import net.minecraft.Util;
 import net.minecraft.client.Minecraft;
@@ -67,23 +68,28 @@ final class ChoiceList extends ObjectSelectionList<ChoiceList.Entry> {
         @Override
         public void render(GuiGraphics graphics, int index, int top, int left, int width, int height,
                 int mouseX, int mouseY, boolean hovering, float partialTick) {
-            Font font = minecraft.font;
-            int x = left + 2;
-            if (!choice.icon().isEmpty()) {
-                graphics.renderFakeItem(choice.icon(), x, top + (height - ICON_SIZE) / 2);
+            try {
+                Font font = minecraft.font;
+                int x = left + 2;
+                if (!choice.icon().isEmpty()) {
+                    graphics.renderFakeItem(choice.icon(), x, top + (height - ICON_SIZE) / 2);
+                }
+                x += ICON_SIZE + 4;
+                int y = top + (height - font.lineHeight) / 2;
+                int right = left + width - 2;
+                String label = choice.label().getString();
+                String id = choice.id();
+                if (label.equals(id)) {
+                    graphics.drawString(font, font.plainSubstrByWidth(id, right - x), x, y, -1);
+                    return;
+                }
+                int labelEnd = graphics.drawString(font, font.plainSubstrByWidth(label, (right - x) / 2), x, y, -1);
+                int idX = labelEnd + font.width(" ");
+                graphics.drawString(font, font.plainSubstrByWidth(id, Math.max(0, right - idX)), idX, y, ID_COLOUR);
+            } catch (RuntimeException | LinkageError e) {
+                // Drawing errors would otherwise crash the game.
+                Guard.report("drawing ChoiceList", e);
             }
-            x += ICON_SIZE + 4;
-            int y = top + (height - font.lineHeight) / 2;
-            int right = left + width - 2;
-            String label = choice.label().getString();
-            String id = choice.id();
-            if (label.equals(id)) {
-                graphics.drawString(font, font.plainSubstrByWidth(id, right - x), x, y, -1);
-                return;
-            }
-            int labelEnd = graphics.drawString(font, font.plainSubstrByWidth(label, (right - x) / 2), x, y, -1);
-            int idX = labelEnd + font.width(" ");
-            graphics.drawString(font, font.plainSubstrByWidth(id, Math.max(0, right - idX)), idX, y, ID_COLOUR);
         }
 
         @Override

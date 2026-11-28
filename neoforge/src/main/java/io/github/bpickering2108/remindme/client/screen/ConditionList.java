@@ -1,5 +1,6 @@
 package io.github.bpickering2108.remindme.client.screen;
 
+import io.github.bpickering2108.remindme.client.Guard;
 import io.github.bpickering2108.remindme.core.model.Condition;
 import io.github.bpickering2108.remindme.core.reminder.Conditions;
 import io.github.bpickering2108.remindme.core.reminder.PlayerSnapshot;
@@ -38,7 +39,7 @@ final class ConditionList extends ObjectSelectionList<ConditionList.Entry> {
         clearEntries();
         for (int i = 0; i < conditions.size(); i++) {
             Entry entry = new Entry(i, conditions.get(i));
-            entry.status = status(conditions.get(i), player);
+            entry.setStatus(status(conditions.get(i), player));
             addEntry(entry);
         }
         Entry selected = selectedIndex >= 0 && selectedIndex < children().size() ? children().get(selectedIndex) : null;
@@ -48,7 +49,7 @@ final class ConditionList extends ObjectSelectionList<ConditionList.Entry> {
     /** Recalculates the status marks without rebuilding the rows. */
     void updateProgress(PlayerSnapshot player) {
         for (Entry entry : children()) {
-            entry.status = status(entry.condition, player);
+            entry.setStatus(status(entry.condition, player));
         }
     }
 
@@ -100,6 +101,7 @@ final class ConditionList extends ObjectSelectionList<ConditionList.Entry> {
         final Condition condition;
         private final Component text;
         private Component status = Component.empty();
+        private boolean hasStatus;
         private long lastClickTime;
 
         Entry(int index, Condition condition) {
@@ -108,17 +110,28 @@ final class ConditionList extends ObjectSelectionList<ConditionList.Entry> {
             this.text = ConditionText.describe(condition);
         }
 
+        /** Text is checked once here rather than every frame. */
+        void setStatus(Component newStatus) {
+            status = newStatus;
+            hasStatus = !newStatus.getString().isEmpty();
+        }
+
         @Override
         public void render(GuiGraphics graphics, int rowIndex, int top, int left, int width, int height,
                 int mouseX, int mouseY, boolean hovering, float partialTick) {
-            Font font = minecraft.font;
-            int y = top + (height - font.lineHeight) / 2;
-            int x = left + 2;
-            if (!status.getString().isEmpty()) {
-                x = graphics.drawString(font, status, x, y, -1) + font.width(" ");
+            try {
+                Font font = minecraft.font;
+                int y = top + (height - font.lineHeight) / 2;
+                int x = left + 2;
+                if (hasStatus) {
+                    x = graphics.drawString(font, status, x, y, -1) + font.width(" ");
+                }
+                String shown = font.plainSubstrByWidth(text.getString(), Math.max(0, left + width - 2 - x));
+                graphics.drawString(font, shown, x, y, -1);
+            } catch (RuntimeException | LinkageError e) {
+                // Drawing errors would otherwise crash the game.
+                Guard.report("drawing ConditionList", e);
             }
-            String shown = font.plainSubstrByWidth(text.getString(), Math.max(0, left + width - 2 - x));
-            graphics.drawString(font, shown, x, y, -1);
         }
 
         @Override

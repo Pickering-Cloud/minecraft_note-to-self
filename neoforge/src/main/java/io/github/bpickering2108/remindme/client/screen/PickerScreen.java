@@ -102,13 +102,18 @@ final class PickerScreen extends Screen {
 
     @Override
     public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
-        super.render(graphics, mouseX, mouseY, partialTick);
-        graphics.drawCenteredString(font, title, width / 2, 8, -1);
-        int infoY = height - BUTTON_HEIGHT - GAP * 2 - GAP - font.lineHeight;
-        Component info = matches == 0 ? Component.translatable("remindme.picker.none")
-                : matches > MAX_SHOWN ? Component.translatable("remindme.picker.more", MAX_SHOWN, matches)
-                : Component.translatable("remindme.picker.count", matches);
-        graphics.drawCenteredString(font, info, width / 2, infoY, 0xFFA0A0A0);
+        try {
+            super.render(graphics, mouseX, mouseY, partialTick);
+            graphics.drawCenteredString(font, title, width / 2, 8, -1);
+            int infoY = height - BUTTON_HEIGHT - GAP * 2 - GAP - font.lineHeight;
+            Component info = matches == 0 ? Component.translatable("remindme.picker.none")
+                    : matches > MAX_SHOWN ? Component.translatable("remindme.picker.more", MAX_SHOWN, matches)
+                    : Component.translatable("remindme.picker.count", matches);
+            graphics.drawCenteredString(font, info, width / 2, infoY, 0xFFA0A0A0);
+        } catch (RuntimeException | LinkageError e) {
+            // Drawing errors would otherwise crash the game.
+            Guard.report("drawing PickerScreen", e);
+        }
     }
 
     void onSelectionChanged() {

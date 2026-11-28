@@ -106,7 +106,14 @@ final class RemindCommand {
     }
 
     private static SuggestionProvider<CommandSourceStack> suggest(Supplier<Stream<ResourceLocation>> ids) {
-        return (context, builder) -> SharedSuggestionProvider.suggestResource(ids.get(), builder);
+        return (context, builder) -> {
+            try {
+                return SharedSuggestionProvider.suggestResource(ids.get(), builder);
+            } catch (RuntimeException | LinkageError e) {
+                Guard.report("suggesting IDs for /remind", e);
+                return builder.buildFuture();
+            }
+        };
     }
 
     /** The ID argument if the game knows it, otherwise null (after telling the player). */
@@ -143,7 +150,14 @@ final class RemindCommand {
             source.sendFailure(Component.translatable("remindme.command.remind.empty"));
             return 0;
         }
-        Condition condition = factory.apply(context);
+        Condition condition;
+        try {
+            condition = factory.apply(context);
+        } catch (RuntimeException | LinkageError e) {
+            Guard.report("reading /remind", e);
+            source.sendFailure(Component.translatable("remindme.error.generic"));
+            return 0;
+        }
         if (condition == null) {
             return 0;
         }

@@ -148,37 +148,45 @@ final class ReminderEditScreen extends Screen {
 
     @Override
     public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
-        super.render(graphics, mouseX, mouseY, partialTick);
-        graphics.drawCenteredString(font, title, width / 2, 8, -1);
-        int left = (width - Math.min(MAX_CONTENT_WIDTH, width - 20)) / 2;
-        graphics.drawString(font, Component.translatable("remindme.reminder.message"), left, MESSAGE_LABEL_Y,
-                LABEL_COLOUR);
-        graphics.drawString(font, Component.translatable("remindme.reminder.conditions"), left, CONDITIONS_LABEL_Y,
-                LABEL_COLOUR);
-        Conditions.Progress progress = player == null ? null : Conditions.progress(conditions, player);
-        if (progress != null && progress.total() > 0) {
-            Component text = Component.translatable("remindme.reminder.progress", progress.met(), progress.total(),
-                    progress.percent());
-            int right = left + Math.min(MAX_CONTENT_WIDTH, width - 20);
-            int colour = progress.met() == progress.total() ? 0xFF55FF55 : 0xFFFFFF55;
-            graphics.drawString(font, text, right - font.width(text), CONDITIONS_LABEL_Y, colour);
-        }
-        if (conditions.isEmpty()) {
-            int middleY = LIST_TOP + (height - FOOTER_HEIGHT - LIST_TOP) / 2 - font.lineHeight / 2;
-            graphics.drawCenteredString(font, Component.translatable("remindme.reminder.conditions.empty"),
-                    width / 2, middleY, LABEL_COLOUR);
+        try {
+            super.render(graphics, mouseX, mouseY, partialTick);
+            graphics.drawCenteredString(font, title, width / 2, 8, -1);
+            int left = (width - Math.min(MAX_CONTENT_WIDTH, width - 20)) / 2;
+            graphics.drawString(font, Component.translatable("remindme.reminder.message"), left, MESSAGE_LABEL_Y,
+                    LABEL_COLOUR);
+            graphics.drawString(font, Component.translatable("remindme.reminder.conditions"), left, CONDITIONS_LABEL_Y,
+                    LABEL_COLOUR);
+            Conditions.Progress progress = player == null ? null : Conditions.progress(conditions, player);
+            if (progress != null && progress.total() > 0) {
+                Component text = Component.translatable("remindme.reminder.progress", progress.met(), progress.total(),
+                        progress.percent());
+                int right = left + Math.min(MAX_CONTENT_WIDTH, width - 20);
+                int colour = progress.met() == progress.total() ? 0xFF55FF55 : 0xFFFFFF55;
+                graphics.drawString(font, text, right - font.width(text), CONDITIONS_LABEL_Y, colour);
+            }
+            if (conditions.isEmpty()) {
+                int middleY = LIST_TOP + (height - FOOTER_HEIGHT - LIST_TOP) / 2 - font.lineHeight / 2;
+                graphics.drawCenteredString(font, Component.translatable("remindme.reminder.conditions.empty"),
+                        width / 2, middleY, LABEL_COLOUR);
+            }
+        } catch (RuntimeException | LinkageError e) {
+            // Drawing errors would otherwise crash the game.
+            Guard.report("drawing ReminderEditScreen", e);
         }
     }
 
     @Override
     public void tick() {
-        Guard.run("updating condition progress", () -> {
-            if (list != null && ++ticksSinceProgress >= PROGRESS_TICKS) {
-                ticksSinceProgress = 0;
-                player = snapshot();
-                list.updateProgress(player);
-            }
-        });
+        if (list == null || ++ticksSinceProgress < PROGRESS_TICKS) {
+            return;
+        }
+        ticksSinceProgress = 0;
+        try {
+            player = snapshot();
+            list.updateProgress(player);
+        } catch (RuntimeException | LinkageError e) {
+            Guard.report("updating condition progress", e);
+        }
     }
 
     private PlayerSnapshot snapshot() {

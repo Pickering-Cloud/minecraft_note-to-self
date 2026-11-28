@@ -43,7 +43,13 @@ final class LoginScreenTrigger {
             return;
         }
         Minecraft minecraft = Minecraft.getInstance();
-        if (minecraft.player == null || minecraft.level == null || minecraft.screen != null) {
+        try {
+            if (minecraft.player == null || minecraft.level == null || minecraft.screen != null) {
+                return;
+            }
+        } catch (RuntimeException | LinkageError e) {
+            pending = false;
+            Guard.report("waiting to open the welcome-back screen", e);
             return;
         }
         pending = false;

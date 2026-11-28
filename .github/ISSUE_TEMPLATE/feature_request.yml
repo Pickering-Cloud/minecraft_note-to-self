@@ -1,0 +1,21 @@
+name: Feature request
+description: An idea for something Remind Me! could do.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do?
+      description: Describe the situation or problem, not just the solution.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea
+    validations:
+      required: true
+  - type: markdown
+    attributes:
+      value: |
+        Remind Me! is client-side only and makes no network connections, so ideas that need a server component, cloud sync or sharing between players are out of scope.

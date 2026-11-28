@@ -1,5 +1,6 @@
 package io.github.bpickering2108.remindme.client.screen;
 
+import io.github.bpickering2108.remindme.client.Guard;
 import io.github.bpickering2108.remindme.core.model.FiringPolicy;
 import io.github.bpickering2108.remindme.core.model.Reminder;
 import io.github.bpickering2108.remindme.core.model.WorldData;
@@ -109,16 +110,21 @@ final class ReminderList extends ObjectSelectionList<ReminderList.Entry> {
         @Override
         public void render(GuiGraphics graphics, int index, int top, int left, int width, int height,
                 int mouseX, int mouseY, boolean hovering, float partialTick) {
-            Font font = minecraft.font;
-            int x = left + 2;
-            int right = left + width - 2;
-            int messageColour = reminder.enabled() ? -1 : DISABLED_COLOUR;
-            graphics.drawString(font, font.plainSubstrByWidth(reminder.message(), right - x), x, top + 2,
-                    messageColour);
-            int detailY = top + 3 + font.lineHeight;
-            int afterStatus = graphics.drawString(font, status, x, detailY, -1) + font.width(" ");
-            graphics.drawString(font, font.plainSubstrByWidth(details, Math.max(0, right - afterStatus)),
-                    afterStatus, detailY, DETAIL_COLOUR);
+            try {
+                Font font = minecraft.font;
+                int x = left + 2;
+                int right = left + width - 2;
+                int messageColour = reminder.enabled() ? -1 : DISABLED_COLOUR;
+                graphics.drawString(font, font.plainSubstrByWidth(reminder.message(), right - x), x, top + 2,
+                        messageColour);
+                int detailY = top + 3 + font.lineHeight;
+                int afterStatus = graphics.drawString(font, status, x, detailY, -1) + font.width(" ");
+                graphics.drawString(font, font.plainSubstrByWidth(details, Math.max(0, right - afterStatus)),
+                        afterStatus, detailY, DETAIL_COLOUR);
+            } catch (RuntimeException | LinkageError e) {
+                // Drawing errors would otherwise crash the game.
+                Guard.report("drawing ReminderList", e);
+            }
         }
 
         @Override

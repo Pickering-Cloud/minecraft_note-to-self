@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.
 
 ## [Unreleased]
 
+## [0.9.0] - 2026-11-28
+
+First public beta.
+
 ### Added
 
 - Project skeleton for Minecraft 1.21.1 and NeoForge 21.1, based on the official NeoForge ModDevGradle MDK.
@@ -34,6 +38,13 @@ The format is based on [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.
 - Progress for reminders: the list shows the percentage of conditions currently met, and the editor marks each condition as met or not yet, with item counts.
 - Notes and the goal load when joining a world and save automatically after each change, on leaving the world and on closing the game. Singleplayer worlds and multiplayer servers each have their own notebook.
 
+### Changed
+
+- Hardening: every event handler, command, screen update and drawing method now catches errors, logs them once and carries on. If reminder checking fails, it pauses until you next join a world instead of retrying every second.
+- The README is now a player guide: features, getting started, commands, settings and FAQ.
+- Modpacks may include the unmodified mod without asking (see LICENSE).
+- Bug report and feature request forms for GitHub issues.
+
 ### Fixed
 
 - The mod required NeoForge 21.1.267 or newer, so it would not load in modpacks on older builds (for example All the Mods 10 on 21.1.266). It now accepts any NeoForge 21.1 build.
@@ -41,4 +52,5 @@ The format is based on [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.
 
 - CI failed on Linux because the Gradle wrapper script had Windows line endings.
 
-[Unreleased]: https://github.com/BPickering2108/minecraft_remind-me/commits/main
+[Unreleased]: https://github.com/BPickering2108/minecraft_remind-me/compare/v0.9.0...HEAD
+[0.9.0]: https://github.com/BPickering2108/minecraft_remind-me/releases/tag/v0.9.0

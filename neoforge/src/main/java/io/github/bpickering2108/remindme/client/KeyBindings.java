@@ -32,25 +32,29 @@ public final class KeyBindings {
     }
 
     static void register(RegisterKeyMappingsEvent event) {
-        event.register(OPEN_NOTEBOOK);
-        event.register(QUICK_CAPTURE);
+        Guard.run("registering keybinds", () -> {
+            event.register(OPEN_NOTEBOOK);
+            event.register(QUICK_CAPTURE);
+        });
     }
 
     /** Checks for key presses once per tick. Does no work and allocates nothing when no key was pressed. */
     static void onClientTick(ClientTickEvent.Post event) {
-        boolean notebook = consumeAll(OPEN_NOTEBOOK);
-        boolean capture = consumeAll(QUICK_CAPTURE);
-        if (!notebook && !capture) {
-            return;
-        }
-        Guard.run("opening the notebook", () -> {
+        try {
+            boolean notebook = consumeAll(OPEN_NOTEBOOK);
+            boolean capture = consumeAll(QUICK_CAPTURE);
+            if (!notebook && !capture) {
+                return;
+            }
             Minecraft minecraft = Minecraft.getInstance();
             NotebookSession session = ClientState.session();
             if (session == null || minecraft.player == null || minecraft.screen != null) {
                 return;
             }
             minecraft.setScreen(capture ? new QuickCaptureScreen(session) : new NotebookScreen(session));
-        });
+        } catch (RuntimeException | LinkageError e) {
+            Guard.report("opening the notebook", e);
+        }
     }
 
     /**

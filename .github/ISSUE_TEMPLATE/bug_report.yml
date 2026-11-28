@@ -1,0 +1,72 @@
+name: Bug report
+description: Something in Remind Me! does not work as expected, or the game crashed.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. The details below let the bug be reproduced; without them it is often impossible to fix.
+  - type: input
+    id: mod-version
+    attributes:
+      label: Remind Me! version
+      description: From the jar name or the Mods screen, for example 0.9.0.
+    validations:
+      required: true
+  - type: input
+    id: neoforge-version
+    attributes:
+      label: NeoForge version
+      description: For example 21.1.266. Shown on the title screen and in the Mods screen.
+    validations:
+      required: true
+  - type: input
+    id: modpack
+    attributes:
+      label: Modpack and version
+      description: For example "All the Mods 10, 2.30", or "none".
+    validations:
+      required: true
+  - type: textarea
+    id: mod-list
+    attributes:
+      label: Mod list
+      description: Only needed if you are not using a published modpack, or have added or removed mods. A list of jar names from your mods folder is fine.
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where did it happen?
+      options:
+        - Singleplayer
+        - Multiplayer server
+        - Both
+        - Not sure
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open the notebook with N
+        2. ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected and what happened instead
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Log
+      description: Attach `logs/latest.log` from your game folder (drag the file into this box), or a link to it on a paste site such as https://mclo.gs. If the game crashed, also attach the newest file from `crash-reports/`.
+    validations:
+      required: true
+  - type: textarea
+    id: notes-file
+    attributes:
+      label: Notes file (optional)
+      description: If the problem is about saved notes or reminders, attach the world's file from `remindme/worlds/`. Remove anything private first.

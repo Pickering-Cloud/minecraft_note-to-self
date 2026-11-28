@@ -1,5 +1,6 @@
 package io.github.bpickering2108.remindme.client.screen;
 
+import io.github.bpickering2108.remindme.client.Guard;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.client.gui.Font;
@@ -69,15 +70,20 @@ final class CardListWidget extends AbstractScrollWidget {
 
     @Override
     protected void renderContents(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
-        int left = getX() + innerPadding();
-        int right = getX() + width - innerPadding();
-        int originY = getY() + innerPadding();
-        for (Laid card : laid) {
-            int top = originY + card.top();
-            if (!withinContentAreaTopBottom(top, top + card.height())) {
-                continue;
+        try {
+            int left = getX() + innerPadding();
+            int right = getX() + width - innerPadding();
+            int originY = getY() + innerPadding();
+            for (Laid card : laid) {
+                int top = originY + card.top();
+                if (!withinContentAreaTopBottom(top, top + card.height())) {
+                    continue;
+                }
+                renderCard(graphics, card, left, right, top);
             }
-            renderCard(graphics, card, left, right, top);
+        } catch (RuntimeException | LinkageError e) {
+            // Drawing errors would otherwise crash the game.
+            Guard.report("drawing CardListWidget", e);
         }
     }
 
