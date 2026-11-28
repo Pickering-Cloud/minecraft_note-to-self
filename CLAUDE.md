@@ -10,11 +10,15 @@ Remind Me! is a **client-side-only Minecraft mod**: a per-world notebook plus co
 
 Update this section at the end of each milestone.
 
-- Current milestone: M0 (code complete on branch `m0-skeleton`, PR awaiting review; not done until the manual tests below pass and CI is green)
-- Last completed milestone: none
-- Known issues: the build fails if the project folder name contains `!` (see `docs/decisions.md`). The local folder must be `Remind-Me`, not `Remind-Me!`.
-- Manual tests outstanding: M0 checklist in `docs/testing.md` (dev client log line, real modpack instance, joining a server without the mod).
-- Pull requests: `gh` is not installed. Push the branch and give the author a compare link; the author opens and merges the PR.
+- Current milestone: M1 (code complete on branch `m1-storage`, stacked on `m0-skeleton`; 66 core tests pass locally; awaiting review and CI)
+- M0: code complete on branch `m0-skeleton`, PR awaiting review; not done until its manual tests pass and CI is green
+- Last completed milestone: none (M0 and M1 are both waiting on the author)
+- Known issues:
+  - The build fails if the project folder name contains `!` (see `docs/decisions.md`). The local folder must be `Remind-Me`, not `Remind-Me!`.
+  - The project lives in OneDrive. OneDrive can turn `build/` folders into read-only cloud placeholders, and Gradle then fails with "Unable to delete directory". Fix: delete `core/build` and `neoforge/build` and build again. Better: mark the `build` folders "Always keep on this device", or move the project out of OneDrive.
+  - Gson reflection on the model records is unit tested on a plain JVM but not yet inside the game (check in M2).
+- Manual tests outstanding: M0 checklist in `docs/testing.md` (dev client log line, real modpack instance, joining a server without the mod). M1 has no manual tests.
+- Pull requests: `gh` is not installed. Push the branch and give the author a compare link; the author opens and merges the PR. Merge `m0-skeleton` before `m1-storage`.
 
 ## Locked decisions
 
@@ -52,13 +56,15 @@ Data flow for reminders: the loader adapter builds a `PlayerSnapshot` (plain dat
 
 The login screen is built from generic **cards** (goal, pinned note, fired reminder). v2 adds an auto-summary card, so do not hard-code the card list into the screen.
 
-## Data model (sketch, refine in M1)
+## Data model (settled in M1; full format in `docs/data-format.md`)
 
-- `WorldData { schemaVersion, goal, notes[], reminders[], firedState }`
+- `WorldData { schemaVersion, goal, notes[], reminders[], firedState{reminderId -> ReminderState} }`, immutable records in `core.model`.
 - `Note { id, text, pinned, order, createdAt, updatedAt }`
-- `Reminder { id, message, conditions[], policy (oneShot | repeating + cooldown), enabled }`
-- `Condition` sealed variants: `Inventory(itemOrTag, minCount)`, `Dimension(id)`, `Biome(id)`, `XpLevel(n)`, `Proximity(dimension, x, y, z, radius)`, `OnLogin`
-- World key: singleplayer by save identity, multiplayer by normalised server address. Document rename behaviour in `docs/decisions.md`.
+- `Reminder { id, message, conditions[], policy { mode: oneShot | repeating, cooldownSeconds }, enabled }`
+- `ReminderState { lastFiredAt, lastMet, unseen }`
+- `Condition` sealed variants: `Inventory(item, minCount)` (tag if `item` starts with `#`), `Dimension(id)`, `Biome(id)`, `XpLevel(level)`, `Proximity(dimension, x, y, z, radius)`, `OnLogin`, plus `Unknown(type, rawJson)` for anything unreadable (kept, never matches).
+- `Config { loginScreen, toastDurationSeconds, checkIntervalTicks }`, filled by the adapter from NeoForge's `ModConfigSpec`.
+- Storage: `core.storage.WorldStore` (load, debounced `requestSave`, `flush`, `close`), files at `<game dir>/remindme/worlds/<key>.json`. Keys from `WorldKey.singleplayer(saveFolder)` and `WorldKey.multiplayer(address)`. Rules in `docs/decisions.md`.
 
 Unknown or missing IDs (for example a removed mod) are data, not errors. Display them as "unknown item" and keep them.
 
